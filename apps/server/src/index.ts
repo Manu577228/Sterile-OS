@@ -1,3 +1,6 @@
+import { createDatabaseAuthorization } from './twilio/database-authorization.js';
+import { WorkspaceAccess } from './auth/workspace-access.js';
+import { createAuth } from './auth/auth.js';
 import { PostgresLedgerReader } from './repositories/postgres-ledger-reader.js';
 
 import { createDatabasePool } from './database/pool.js';
@@ -38,6 +41,29 @@ const persistentRepository =
   persistenceMode === 'postgres' && pool ? new PostgresSessionRepository(pool) : undefined;
 
 const { server, io } = createApplication({
+
+  // DATABASE_TELEPHONE_AUTH_V1
+  telephoneAuthorization:
+    process.env.ENABLE_AUTH === 'true' && pool
+      ? createDatabaseAuthorization(
+          pool,
+          new WorkspaceAccess(pool)
+        )
+      : undefined,
+
+  workspaceAccess:
+    process.env.ENABLE_AUTH === 'true' && pool ? new WorkspaceAccess(pool) : undefined,
+
+  auth:
+    process.env.ENABLE_AUTH === 'true'
+      ? createAuth(
+          pool ??
+            (() => {
+              throw new Error('Authentication requires PostgreSQL');
+            })(),
+        )
+      : undefined,
+
   ledgerReader: persistenceMode === 'postgres' && pool ? new PostgresLedgerReader(pool) : undefined,
 
   persistentRepository,

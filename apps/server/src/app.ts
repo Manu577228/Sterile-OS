@@ -1,3 +1,11 @@
+import type { CallAuthorizationDependencies } from './twilio/call-authorization.js';
+import { createTelephoneBridge } from './twilio/internal-bridge.js';
+import { registerWorkspaceConnections } from './realtime/workspace-connections.js';
+import type { WorkspaceAccess } from './auth/workspace-access.js';
+import { createWorkspaceRouter } from './routes/workspaces.js';
+
+import type { SterileAuth } from './auth/auth.js';
+import { toNodeHandler, fromNodeHeaders } from 'better-auth/node';
 import type { LedgerReader } from './repositories/postgres-ledger-reader.js';
 
 import type { PersistentRepository } from './repositories/persistent-repository.js';
@@ -32,6 +40,12 @@ import { MemorySessionRepository } from './repositories/memory-session-repositor
 import { RepositoryError, type SessionRepository } from './repositories/session-repository.js';
 
 interface ApplicationOptions {
+  workspaceAccess?: WorkspaceAccess;
+
+  // DATABASE_TELEPHONE_AUTH_V1
+  telephoneAuthorization?: CallAuthorizationDependencies;
+
+  auth?: SterileAuth;
   ledgerReader?: LedgerReader;
   persistentRepository?: PersistentRepository;
   origin?: string;
@@ -65,11 +79,23 @@ export function createApplication(options: ApplicationOptions = {}) {
       const requestOrigin = request.headers.origin;
 
       const permitted =
-        simulationEnabled() && (requestOrigin === undefined || requestOrigin === origin);
+        (simulationEnabled() ||
+          Boolean(options.auth && options.workspaceAccess && options.persistentRepository)) &&
+        (requestOrigin === undefined || requestOrigin === origin);
 
       callback(null, permitted);
     },
   });
+
+  if (options.auth && options.workspaceAccess && options.persistentRepository) {
+    registerWorkspaceConnections(
+      io,
+      options.auth,
+      origin,
+      options.workspaceAccess,
+      options.persistentRepository,
+    );
+  }
 
   app.disable('x-powered-by');
 
@@ -81,11 +107,73 @@ export function createApplication(options: ApplicationOptions = {}) {
     }),
   );
 
+  if (options.auth) {
+    if (options.workspaceAccess && options.persistentRepository && options.ledgerReader) {
+      app.use(
+        '/api/workspaces',
+        createWorkspaceRouter({
+          auth: options.auth,
+          access: options.workspaceAccess,
+          repository: options.persistentRepository,
+          ledgerReader: options.ledgerReader,
+          onWorkspaceChanged: () => {
+            io.of('/workspace').emit('workspace:changed');
+          },
+        }),
+      );
+    }
+
+    const auth = options.auth;
+
+    app.all(/^\/api\/auth(?:\/.*)?$/, toNodeHandler(auth));
+
+    app.get('/api/me', async (req, res, next) => {
+      try {
+        res.setHeader('Cache-Control', 'no-store');
+
+        const session = await auth.api.getSession({
+          headers: fromNodeHeaders(req.headers),
+        });
+
+        if (!session) {
+          res.status(401).json({
+            error: {
+              code: 'UNAUTHENTICATED',
+              message: 'Authentication required',
+            },
+          });
+          return;
+        }
+
+        res.json({
+          user: {
+            id: session.user.id,
+            name: session.user.name,
+            email: session.user.email,
+            emailVerified: session.user.emailVerified,
+          },
+        });
+      } catch (error) {
+        next(error);
+      }
+    });
+  }
+
   app.use(
     express.json({
       limit: '16kb',
     }),
   );
+
+  // TWILIO_INTERNAL_BRIDGE_V1
+  app.use(
+    '/internal/twilio',
+    createTelephoneBridge(
+      options.telephoneAuthorization,
+      options.persistentRepository
+    )
+  );
+
 
   // Prevent browser requests from unexpected origins.
   app.use('/api/demo', (req, _res, next) => {
@@ -212,6 +300,11 @@ export function createApplication(options: ApplicationOptions = {}) {
   });
 
   io.on('connection', (socket) => {
+    if (!simulationEnabled()) {
+      socket.disconnect();
+      return;
+    }
+
     registerSubscriptions(socket, sessionReader);
   });
 

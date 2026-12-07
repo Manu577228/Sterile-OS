@@ -13,5 +13,6 @@ export interface PersistentRepository {
     input: unknown,
     actor: Actor,
     requestKey: string,
+    authenticatedUserId?: string,
   ): Promise<PersistentCommandResult>;
 }

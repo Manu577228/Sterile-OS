@@ -1,3 +1,6 @@
+import ProtectedRoute from '../components/auth/ProtectedRoute';
+import LoginPage from '../pages/auth/LoginPage';
+
 import { lazy, Suspense } from 'react';
 
 import { Routes, Route, Navigate, useLocation } from 'react-router';
@@ -35,7 +38,10 @@ const TeamDispatchPage = lazy(() => import('../pages/dispatch/TeamDispatchPage')
 
 const CommunicationsPage = lazy(() => import('../pages/communications/CommunicationsPage'));
 
+const VoicePlaygroundPage = lazy(() => import('../pages/voice/VoicePlaygroundPage'));
+
 const implemented = new Set([
+  '/voice-playground',
   '/communications',
   '/implants',
   '/dispatch',
@@ -59,10 +65,19 @@ export default function AppRouter() {
       }
     >
       <Routes>
-        <Route element={<WorkspaceLayout />}>
+        <Route path="/login" element={<LoginPage />} />
+        <Route
+          element={
+            <ProtectedRoute>
+              <WorkspaceLayout />
+            </ProtectedRoute>
+          }
+        >
           <Route index element={<LegacyRedirect />} />
 
           <Route path="command-center" element={<CommandCenter />} />
+
+          <Route path="voice-playground" element={<VoicePlaygroundPage />} />
 
           <Route path="design-system" element={<DesignSystem />} />
 

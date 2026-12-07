@@ -1,3 +1,4 @@
+import AccountControl from '../auth/AccountControl';
 import { ChevronRight, Menu, Command } from 'lucide-react';
 
 import { useLocation } from 'react-router';
@@ -54,12 +55,7 @@ export default function WorkspaceHeader({ onMenu, onSearch }: WorkspaceHeaderPro
           <StatusBadge status="neutral">Simulation</StatusBadge>
         </div>
 
-        <div
-          className="flex size-9 shrink-0 items-center justify-center rounded-full border border-border bg-secondary font-display text-xs font-semibold"
-          title="Demo workspace"
-        >
-          OR
-        </div>
+        <AccountControl />
       </div>
     </div>
   );

@@ -4,3 +4,24 @@ dist/
 .env.*
 !.env.example
 *.tsbuildinfo
+
+# Local demonstration credentials
+.sterile-demo-credentials.json
+services/mithi-voice/.venv/
+services/mithi-voice/model/
+services/mithi-voice/__pycache__/
+
+# Local secrets and development artifacts
+.DS_Store
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.log
+.cache/
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.pem
+*.key

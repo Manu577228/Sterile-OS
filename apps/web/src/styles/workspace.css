@@ -69,3 +69,18 @@ a:focus-visible {
 #root {
   min-height: 100vh;
 }
+
+/* Overview primary command center button */
+a[href="/command-center"]:has(svg):not(nav a):not(aside a) {
+  background-color: #111111 !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+a[href="/command-center"]:has(svg):not(nav a):not(aside a) * {
+  color: #ffffff !important;
+}
+
+a[href="/command-center"]:has(svg):not(nav a):not(aside a):hover {
+  background-color: #262626 !important;
+}

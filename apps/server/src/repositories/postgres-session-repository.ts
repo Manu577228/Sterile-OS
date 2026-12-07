@@ -1,3 +1,4 @@
+import { lockWorkspaceActor } from '../auth/transaction-access.js';
 import type pg from 'pg';
 
 import {
@@ -76,6 +77,7 @@ export class PostgresSessionRepository implements PersistentRepository {
     input: unknown,
     actor: Actor,
     requestKey: string,
+    authenticatedUserId?: string,
   ): Promise<PersistentCommandResult> {
     const id = parseSessionId(sessionId);
 
@@ -119,6 +121,16 @@ export class PostgresSessionRepository implements PersistentRepository {
       await client.query("SET LOCAL lock_timeout = '5s'");
 
       await client.query("SET LOCAL statement_timeout = '15s'");
+
+      if (authenticatedUserId !== undefined) {
+        const trustedActor = await lockWorkspaceActor(client, id, authenticatedUserId);
+
+        if (!trustedActor || trustedActor.id !== actor.id || trustedActor.role !== actor.role) {
+          throw new ApiError(403, 'FORBIDDEN', 'Workspace authorization denied');
+        }
+
+        actor = trustedActor;
+      }
 
       // Create the initial session row if needed.
       // Concurrent inserts are resolved by the PK.

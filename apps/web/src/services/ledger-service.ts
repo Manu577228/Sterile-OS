@@ -6,7 +6,7 @@ export async function fetchLedger(
   sessionId: string,
   signal?: AbortSignal,
 ): Promise<LedgerSnapshot> {
-  const response = await fetch(`${api}/api/demo/${encodeURIComponent(sessionId)}/ledger`, {
+  const response = await fetch(`${api}/api/workspaces/${encodeURIComponent(sessionId)}/ledger`, {
     signal,
     cache: 'no-store',
   });

@@ -11,7 +11,8 @@
     "build": "npm run build -w @sterile/core && npm run build -w @sterile/server && npm run build -w @sterile/web",
     "test": "npm run test -w @sterile/core && npm run test -w @sterile/server",
     "dev:memory": "NODE_ENV=development ENABLE_LOCAL_SIMULATION=true PERSISTENCE_MODE=memory npm run dev -w @sterile/server",
-    "dev:postgres": "NODE_ENV=development ENABLE_LOCAL_SIMULATION=true PERSISTENCE_MODE=postgres npm run dev -w @sterile/server"
+    "dev:postgres": "NODE_ENV=development ENABLE_LOCAL_SIMULATION=true PERSISTENCE_MODE=postgres npm run dev -w @sterile/server",
+    "nova:dev": "bash services/mithi-voice/start.sh"
   },
   "devDependencies": {
     "concurrently": "^9.1.2",

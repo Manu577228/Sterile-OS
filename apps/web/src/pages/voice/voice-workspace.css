@@ -1,0 +1,124 @@
+/* Voice workspace — responsive editorial layout */
+
+.nova-workspace-grid {
+  --panel-gap: 20px;
+  --panel-radius: 16px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--panel-gap);
+
+  width: 100%;
+  min-width: 0;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+.nova-workspace-grid > * {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  grid-column: auto;
+}
+
+/* Assistant column */
+
+.nova-workspace-grid > :first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.nova-workspace-grid > :first-child > * {
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+}
+
+/* Documentation column */
+
+.nova-workspace-grid > :nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.nova-workspace-grid > :nth-child(2) form {
+  margin-top: auto;
+  padding: 18px;
+}
+
+.nova-workspace-grid form input {
+  min-width: 0;
+  min-height: 46px;
+  font-size: 14px;
+}
+
+.nova-workspace-grid form button {
+  flex-shrink: 0;
+}
+
+/* Technical diagnostics */
+
+.nova-workspace-grid > .nova-diagnostics {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+}
+
+.nova-diagnostics-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  padding: 0 20px 20px;
+}
+
+.nova-diagnostics summary {
+  font-size: 13px;
+  padding: 18px 20px;
+}
+
+/* Use the available content width, not viewport width */
+
+.workspace-content {
+  container-name: voice-content;
+  container-type: inline-size;
+}
+
+@container voice-content (min-width: 780px) {
+  .nova-workspace-grid {
+    grid-template-columns:
+      minmax(260px, 0.75fr)
+      minmax(0, 1.4fr);
+  }
+}
+
+@container voice-content (min-width: 1100px) {
+  .nova-workspace-grid {
+    grid-template-columns:
+      minmax(320px, 0.85fr)
+      minmax(0, 1.65fr);
+
+    --panel-gap: 24px;
+  }
+
+  .nova-diagnostics-grid {
+    grid-template-columns:
+      minmax(0, 1.5fr)
+      minmax(0, 1fr);
+  }
+}
+
+@container voice-content (max-width: 480px) {
+  .nova-workspace-grid {
+    --panel-gap: 14px;
+  }
+
+  .nova-workspace-grid form {
+    padding: 12px;
+  }
+}
