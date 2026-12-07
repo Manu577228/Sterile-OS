@@ -40,11 +40,7 @@ export const navigation = [
         path: '/command-center',
         icon: Activity,
       },
-      {
-        title: 'Procedures',
-        path: '/procedures',
-        icon: CalendarDays,
-      },
+      
     ],
   },
   {
@@ -55,61 +51,32 @@ export const navigation = [
         path: '/implants',
         icon: Layers3,
       },
-      {
-        title: 'Implant catalog',
-        path: '/catalog',
-        icon: Database,
-      },
+      
       {
         title: '3D anatomy',
         path: '/anatomy',
         icon: Box,
       },
-      {
-        title: 'UDI scanner',
-        path: '/scanner',
-        icon: ScanBarcode,
-      },
+      
     ],
   },
   {
     label: 'Clinical safety',
     items: [
-      {
-        title: 'Patient context',
-        path: '/patients',
-        icon: HeartPulse,
-      },
-      {
-        title: 'Safety center',
-        path: '/safety',
-        icon: ShieldCheck,
-      },
-      {
-        title: 'Clinical reviews',
-        path: '/reviews',
-        icon: ShieldAlert,
-      },
+
+      
     ],
   },
   {
     label: 'Team coordination',
     items: [
-      {
-        title: 'Staff directory',
-        path: '/staff',
-        icon: Users,
-      },
+      
       {
         title: 'Team dispatch',
         path: '/dispatch',
         icon: Send,
       },
-      {
-        title: 'Communications',
-        path: '/communications',
-        icon: MessageSquare,
-      },
+      
     ],
   },
   {
@@ -120,43 +87,32 @@ export const navigation = [
         path: '/voice-playground',
         icon: AudioLines,
       },
-      {
-        title: 'Conversation inspector',
-        path: '/conversations',
-        icon: Terminal,
-      },
-      {
-        title: 'System architecture',
-        path: '/architecture',
-        icon: Network,
-      },
+
     ],
   },
   {
     label: 'Administration',
     items: [
-      {
-        title: 'Analytics',
-        path: '/analytics',
-        icon: ChartNoAxesCombined,
-      },
-      {
-        title: 'Audit trail',
-        path: '/audit',
-        icon: ClipboardList,
-      },
-      {
-        title: 'Design system',
-        path: '/design-system',
-        icon: Palette,
-      },
-      {
-        title: 'Settings',
-        path: '/settings',
-        icon: Settings,
-      },
+
+      
+      
     ],
   },
 ];
 
-export const navigationItems = navigation.flatMap((group) => group.items);
+const allNavigationItems = navigation.flatMap((group) => group.items);
+
+// Release navigation: expose only supported modules.
+const releasePaths = new Set([
+  '/',
+  '/command-center',
+  '/operating-room',
+  '/voice-playground',
+  '/implants',
+  '/anatomy',
+  '/dispatch',
+]);
+
+export const navigationItems = allNavigationItems.filter(
+  (item) => releasePaths.has(item.path),
+);
