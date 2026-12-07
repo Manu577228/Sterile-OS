@@ -31,6 +31,11 @@ export const navigation = [
         icon: LayoutDashboard,
       },
       {
+        title: 'Operating room',
+        path: '/operating-room',
+        icon: Box,
+      },
+      {
         title: 'Command center',
         path: '/command-center',
         icon: Activity,

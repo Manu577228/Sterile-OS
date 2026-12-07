@@ -15,6 +15,8 @@ const DesignSystem = lazy(() => import('@/pages/design-system/DesignSystem'));
 
 const AnatomyPage = lazy(() => import('@/pages/anatomy/AnatomyPage'));
 
+const OperatingRoomPage = lazy(() => import('@/pages/operating-room/OperatingRoomPage'));
+
 function LegacyRedirect() {
   const location = useLocation();
 
@@ -27,7 +29,13 @@ function LegacyRedirect() {
   return <Overview />;
 }
 
-const implemented = new Set(['/', '/command-center', '/anatomy', '/design-system']);
+const implemented = new Set([
+  '/operating-room',
+  '/',
+  '/command-center',
+  '/anatomy',
+  '/design-system',
+]);
 
 export default function AppRouter() {
   return (
@@ -50,6 +58,8 @@ export default function AppRouter() {
           <Route path="design-system" element={<DesignSystem />} />
 
           <Route path="anatomy" element={<AnatomyPage />} />
+
+          <Route path="operating-room" element={<OperatingRoomPage />} />
 
           {navigationItems
             .filter((item) => !implemented.has(item.path))

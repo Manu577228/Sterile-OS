@@ -3,7 +3,7 @@ import { Box, Layers3, MousePointer2, ShieldCheck } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { StatusBadge } from '@/components/ui/status-badge';
 
-import ImplantExplorer from '@/components/three/implant/ImplantExplorer';
+import AnatomyStudio from '@/components/three/anatomy/AnatomyStudio';
 
 import { useFont } from '@/hooks/useFont';
 
@@ -90,7 +90,7 @@ export default function AnatomyPage() {
         </Card>
       </div>
 
-      <ImplantExplorer />
+      <AnatomyStudio />
 
       <div className="flex items-start gap-3 rounded-lg border border-border bg-card p-5">
         <ShieldCheck size={22} className="shrink-0 text-sage" />
