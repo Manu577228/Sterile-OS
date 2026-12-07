@@ -240,3 +240,98 @@ test('memory mode explicitly rejects persistent ledger access', async () => {
     assert.equal((await response.json()).code, 'LEDGER_UNAVAILABLE');
   }, false);
 });
+
+test('ledger includes persisted notification jobs', async () => {
+  await withServer(async ({ execute, read }) => {
+    const id = randomUUID();
+
+    await execute(id, 'capture', 0);
+    await execute(id, 'correct', 1);
+    await execute(id, 'verify', 2);
+    await execute(id, 'dispatch', 3);
+
+    const response = await read(id);
+
+    assert.equal(response.status, 200);
+
+    const ledger = await response.json();
+
+    assert.equal(ledger.notifications.length, 1);
+    assert.equal(ledger.totals.notifications, 1);
+
+    const event = ledger.notifications[0];
+
+    assert.equal(event.status, 'pending');
+    assert.equal(event.transport, 'mock');
+    assert.equal(event.attempts, 0);
+
+    assert.equal(event.requestId, ledger.staffRequests[0].id);
+
+    assert.equal(Object.hasOwn(event, 'leaseToken'), false);
+
+    assert.equal(Object.hasOwn(event, 'leaseOwner'), false);
+  });
+});
+
+test('notification records are isolated by session', async () => {
+  await withServer(async ({ execute, read }) => {
+    const first = randomUUID();
+    const second = randomUUID();
+
+    await execute(first, 'capture', 0);
+    await execute(first, 'correct', 1);
+    await execute(first, 'verify', 2);
+    await execute(first, 'dispatch', 3);
+
+    await execute(second, 'capture', 0);
+
+    const firstLedger = await (await read(first)).json();
+
+    const secondLedger = await (await read(second)).json();
+
+    assert.equal(firstLedger.notifications.length, 1);
+
+    assert.deepEqual(secondLedger.notifications, []);
+
+    assert.equal(secondLedger.totals.notifications, 0);
+  });
+});
+
+test('ledger displays suppressed notification after acknowledgement', async () => {
+  await withServer(async ({ execute, read }) => {
+    const id = randomUUID();
+
+    await execute(id, 'capture', 0);
+    await execute(id, 'correct', 1);
+    await execute(id, 'verify', 2);
+    await execute(id, 'dispatch', 3);
+
+    await execute(id, 'acknowledge', 4, nurse);
+
+    const ledger = await (await read(id)).json();
+
+    assert.equal(ledger.notifications.length, 1);
+
+    assert.equal(ledger.notifications[0].status, 'failed');
+
+    assert.equal(ledger.notifications[0].lastErrorCode, 'REQUEST_CLOSED');
+
+    assert.equal(ledger.staffRequests[0].status, 'acknowledged');
+
+    assert.equal(ledger.implants[0].status, 'review_required');
+  });
+});
+
+test('unknown session returns an empty notification ledger', async () => {
+  await withServer(async ({ read }) => {
+    const response = await read(randomUUID());
+
+    assert.equal(response.status, 200);
+
+    const ledger = await response.json();
+
+    assert.deepEqual(ledger.notifications, []);
+
+    assert.equal(ledger.totals.notifications, 0);
+  });
+});

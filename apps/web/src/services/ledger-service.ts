@@ -23,7 +23,8 @@ export async function fetchLedger(
     result.revision < 0 ||
     !Array.isArray(result.implants) ||
     !Array.isArray(result.staffRequests) ||
-    !Array.isArray(result.runs)
+    !Array.isArray(result.runs) ||
+    !Array.isArray(result.notifications)
   ) {
     throw new Error('Invalid ledger response');
   }

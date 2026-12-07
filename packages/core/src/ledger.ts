@@ -48,12 +48,32 @@ export interface LedgerSnapshot {
   runs: SimulationRunRecord[];
   implants: ImplantLedgerRecord[];
   staffRequests: StaffRequestRecord[];
+  notifications: NotificationRecord[];
 
   totals: {
     runs: number;
     implants: number;
     staffRequests: number;
+    notifications: number;
   };
 
   limit: number;
+}
+
+export type NotificationStatus = 'pending' | 'processing' | 'delivered' | 'failed';
+
+export interface NotificationRecord {
+  id: string;
+  requestId: string;
+  runId: string;
+  eventType: string;
+  status: NotificationStatus;
+  transport: 'mock';
+  attempts: number;
+  availableAt: string;
+  lockedUntil: string | null;
+  deliveredAt: string | null;
+  providerReceipt: string | null;
+  lastErrorCode: string | null;
+  createdAt: string;
 }

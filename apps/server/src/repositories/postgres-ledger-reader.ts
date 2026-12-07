@@ -109,7 +109,48 @@ export class PostgresLedgerReader implements LedgerReader {
           FROM staff_page q
         ), '[]'::jsonb),
 
-        'totals', jsonb_build_object(
+        
+        'notifications', COALESCE((
+          SELECT jsonb_agg(
+            jsonb_build_object(
+              'id', o.id,
+              'requestId', o.payload ->> 'requestId',
+              'runId', o.payload ->> 'runId',
+              'eventType', o.event_type,
+              'status', o.status,
+              'transport', o.transport,
+              'attempts', o.attempts,
+              'availableAt', o.available_at,
+              'lockedUntil', o.locked_until,
+              'deliveredAt', o.delivered_at,
+              'providerReceipt', o.provider_receipt,
+              'lastErrorCode', o.last_error_code,
+              'createdAt', o.created_at
+            )
+            ORDER BY o.created_at DESC, o.id
+          )
+          FROM (
+            SELECT e.*
+            FROM sterile.outbox_events e
+            JOIN sterile.audit_events a
+              ON a.id = e.audit_event_id
+            WHERE a.session_id = $1
+              AND e.event_type = 'staff.review_requested'
+            ORDER BY e.created_at DESC, e.id
+            LIMIT $2
+          ) o
+        ), '[]'::jsonb),
+
+'totals', jsonb_build_object(
+          'notifications', (
+            SELECT COUNT(*)
+            FROM sterile.outbox_events o
+            JOIN sterile.audit_events a
+              ON a.id = o.audit_event_id
+            WHERE a.session_id = $1
+              AND o.event_type = 'staff.review_requested'
+          ),
+
           'runs', (
             SELECT COUNT(*)
             FROM sterile.simulation_runs
@@ -140,10 +181,12 @@ export class PostgresLedgerReader implements LedgerReader {
         runs: [],
         implants: [],
         staffRequests: [],
+        notifications: [],
         totals: {
           runs: 0,
           implants: 0,
           staffRequests: 0,
+          notifications: 0,
         },
         limit: RECORD_LIMIT,
       };
