@@ -44,6 +44,7 @@ export interface NeuralSpeech {
   latencyMs: number;
   audioBase64: string;
   cacheHit?: boolean;
+  recorded?: boolean;
 }
 
 export interface AIResponse {
@@ -79,6 +80,39 @@ const errorMessages: Record<number, string> = {
   503: 'AI intelligence is temporarily unavailable.',
 };
 
+async function loadRecordedSpeech(decision: AIDecision, signal?: AbortSignal): Promise<NeuralSpeech | null> {
+  let key: string;
+  switch (decision.status) {
+    case 'proposal':
+      if (!['capture', 'correct', 'verify', 'confirm', 'dispatch', 'acknowledge'].includes(decision.command)) return null;
+      key = decision.command;
+      break;
+    case 'query': key = 'query'; break;
+    case 'clarification': key = 'clarification'; break;
+    case 'rejected':
+      key = decision.code === 'CATALOG_MISMATCH' ? 'catalog' :
+        decision.code === 'ROLE_FORBIDDEN' ? 'forbidden' : 'rejected';
+      break;
+    default: return null;
+  }
+  try {
+    const timeout = AbortSignal.timeout(5000);
+    const response = await fetch('/nova/malini/' + key + '.json', {
+      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+      credentials: 'omit',
+      redirect: 'error',
+    });
+    if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) return null;
+    const clip = await response.json();
+    if (clip.provider !== 'mithi' || clip.voice !== 'Malini' || clip.recorded !== true ||
+        clip.contentType !== 'audio/wav' || typeof clip.audioBase64 !== 'string' ||
+        clip.audioBase64.length > 7000000) return null;
+    return clip as NeuralSpeech;
+  } catch {
+    return null;
+  }
+}
+
 export async function interpretUtterance(
   workspaceId: string,
   utterance: string,
@@ -94,7 +128,7 @@ export async function interpretUtterance(
   const timeout = AbortSignal.timeout(50000);
 
   const response = await fetch(
-    `/api/workspaces/${encodeURIComponent(workspaceId)}/ai/interpret?voice=${voiceEnabled}`,
+    `/api/workspaces/${encodeURIComponent(workspaceId)}/ai/interpret?voice=${voiceEnabled && !import.meta.env.PROD}`,
     {
       method: 'POST',
       credentials: 'same-origin',
@@ -135,5 +169,8 @@ export async function interpretUtterance(
     throw new Error('Invalid AI response.');
   }
 
+  if (import.meta.env.PROD && voiceEnabled) {
+    result.speech = await loadRecordedSpeech(result.decision, signal);
+  }
   return result as AIResponse;
 }

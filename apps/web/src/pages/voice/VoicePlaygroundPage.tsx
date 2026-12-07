@@ -157,7 +157,7 @@ function VoiceWorkspace({ workspaceId, role }: { workspaceId: string; role?: str
 
             {speech && (
               <p className="font-mono text-[10px] text-neutral-500">
-                {speech.cacheHit
+                {speech.recorded ? 'Pre-generated Malini audio / no live inference' : speech.cacheHit
                   ? 'Cached audio / 0 additional credits'
                   : `Audio generation: ${speech.latencyMs} ms`}
               </p>
