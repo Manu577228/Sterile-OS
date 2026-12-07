@@ -7,7 +7,7 @@ export interface NovaAudio {
 }
 
 export class MithiProvider {
-  constructor(private readonly token: string) {
+  constructor(private readonly token: string, private readonly endpoint = 'http://127.0.0.1:8765/synthesize') {
     if (token.length < 32) {
       throw new Error('NOVA_LOCAL_TOKEN_REQUIRED');
     }
@@ -23,7 +23,7 @@ export class MithiProvider {
     const started = performance.now();
     const timeout = AbortSignal.timeout(30000);
 
-    const response = await fetch('http://127.0.0.1:8765/synthesize', {
+    const response = await fetch(this.endpoint, {
       method: 'POST',
       redirect: 'error',
       headers: {
@@ -47,7 +47,23 @@ export class MithiProvider {
       throw new Error('INVALID_AUDIO_RESPONSE');
     }
 
-    const audio = Buffer.from(await response.arrayBuffer());
+    const reader = response.body?.getReader();
+    if (!reader) throw new Error('EMPTY_AUDIO_RESPONSE');
+    const chunks: Buffer[] = [];
+    let total = 0;
+    try {
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        total += value.byteLength;
+        if (total > 5000000) throw new Error('AUDIO_TOO_LARGE');
+        chunks.push(Buffer.from(value));
+      }
+    } finally {
+      await reader.cancel().catch(() => {});
+      reader.releaseLock();
+    }
+    const audio = Buffer.concat(chunks, total);
 
     if (
       audio.length < 44 ||
@@ -73,5 +89,12 @@ export function createVoiceProvider() {
     throw new Error('NOVA_PROVIDER_DISABLED');
   }
 
-  return new MithiProvider(process.env.NOVA_LOCAL_TOKEN ?? '');
+  const configured = process.env.NOVA_TTS_URL?.trim() || 'http://127.0.0.1:8765';
+  const url = new URL(configured);
+  const local = url.origin === 'http://127.0.0.1:8765';
+  const tunnel = url.protocol === 'https:' && /^[a-z0-9-]+\.trycloudflare\.com$/.test(url.hostname) && !url.port;
+  if ((!local && !tunnel) || url.username || url.password || url.pathname !== '/' || url.search || url.hash) {
+    throw new Error('INVALID_NOVA_TTS_URL');
+  }
+  return new MithiProvider(process.env.NOVA_LOCAL_TOKEN ?? '', new URL('/synthesize', url).href);
 }

@@ -44,7 +44,6 @@ function VoiceWorkspace({ workspaceId, role }: { workspaceId: string; role?: str
 
   const voice = useNeuralAudio();
 
-  const hosted = import.meta.env.PROD;
   const speech = session.latest?.speech;
   const fallbackText = session.latest ? formatAIResponse(session.latest) : '';
   const speakText = voice.speakText;
@@ -67,7 +66,7 @@ function VoiceWorkspace({ workspaceId, role }: { workspaceId: string; role?: str
     }
 
     setInput('');
-    void session.send(text, voice.enabled && !hosted);
+    void session.send(text, voice.enabled);
   }
 
   return (
@@ -115,7 +114,7 @@ function VoiceWorkspace({ workspaceId, role }: { workspaceId: string; role?: str
 
           <div className="mb-5 space-y-3 rounded-xl border border-neutral-200 p-4">
             <p className="font-mono text-[10px] tracking-widest text-neutral-500">
-              {hosted ? 'BROWSER / LOCAL SPEECH' : 'MITHI EDGE / NEURAL VOICE'}
+              {speech ? 'MITHI EDGE / NEURAL VOICE' : 'NOVA / NEURAL OR LOCAL SPEECH'}
             </p>
 
             <div className="flex items-center justify-between">
