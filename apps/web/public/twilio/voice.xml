@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+  <Gather input="dtmf" numDigits="6"
+    timeout="10" method="POST"
+    action="https://sterile-os.onrender.com/twilio/pair">
+    <Say>
+      Welcome to Sterile O S. I am Nova.
+      Please enter your six digit pairing code.
+    </Say>
+  </Gather>
+  <Say>No pairing code received. Goodbye.</Say>
+  <Hangup/>
+</Response>
