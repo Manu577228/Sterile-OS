@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci --include=dev",
+  "buildCommand": "npm run build -w @sterile/core && npm run build -w @sterile/web",
+  "outputDirectory": "apps/web/dist",
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://sterile-os.onrender.com/api/:path*"
+    },
+    {
+      "source": "/health",
+      "destination": "https://sterile-os.onrender.com/health"
+    },
+    {
+      "source": "/ready",
+      "destination": "https://sterile-os.onrender.com/ready"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}
