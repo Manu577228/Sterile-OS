@@ -56,6 +56,34 @@ export function useNeuralAudio() {
       if (!enabled) return;
 
       try {
+        if (speech.provider === 'avni' && speech.recorded && speech.contentType === 'audio/mpeg') {
+          const url = speech.audioUrl;
+          if (!url || !/^\/nova\/avni\/(capture|correct|verify|confirm|dispatch|acknowledge|query|clarification|catalog|forbidden|rejected)\.mp3$/.test(url)) {
+            throw new Error('Invalid Avni audio path.');
+          }
+          const audio = new Audio(url);
+          audioRef.current = audio;
+          audio.onended = () => { if (audioRef.current === audio) stop(); };
+          audio.onerror = () => {
+            if (audioRef.current === audio) {
+              stop();
+              setError('Avni recording unavailable. Text response remains available.');
+            }
+          };
+          try {
+            await audio.play();
+            if (audioRef.current === audio) {
+              setSpeaking(true);
+              setLevel(0.2);
+            }
+          } catch {
+            if (audioRef.current === audio) {
+              stop();
+              setError('Avni playback failed or was blocked. Try Replay.');
+            }
+          }
+          return;
+        }
         if (
           speech.contentType !== 'audio/wav' ||
           typeof speech.audioBase64 !== 'string' ||

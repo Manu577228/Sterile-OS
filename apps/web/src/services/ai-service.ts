@@ -38,11 +38,12 @@ export type AIDecision =
     };
 
 export interface NeuralSpeech {
-  provider: 'mithi';
+  provider: 'mithi' | 'avni';
   voice: string;
-  contentType: 'audio/wav';
+  contentType: 'audio/wav' | 'audio/mpeg';
   latencyMs: number;
   audioBase64: string;
+  audioUrl?: string;
   cacheHit?: boolean;
   recorded?: boolean;
 }
@@ -95,22 +96,16 @@ async function loadRecordedSpeech(decision: AIDecision, signal?: AbortSignal): P
       break;
     default: return null;
   }
-  try {
-    const timeout = AbortSignal.timeout(5000);
-    const response = await fetch('/nova/malini/' + key + '.json', {
-      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
-      credentials: 'omit',
-      redirect: 'error',
-    });
-    if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) return null;
-    const clip = await response.json();
-    if (clip.provider !== 'mithi' || clip.voice !== 'Malini' || clip.recorded !== true ||
-        clip.contentType !== 'audio/wav' || typeof clip.audioBase64 !== 'string' ||
-        clip.audioBase64.length > 7000000) return null;
-    return clip as NeuralSpeech;
-  } catch {
-    return null;
-  }
+  if (signal?.aborted) return null;
+  return {
+    provider: 'avni',
+    voice: 'Avni',
+    contentType: 'audio/mpeg',
+    latencyMs: 0,
+    recorded: true,
+    audioBase64: '',
+    audioUrl: '/nova/avni/' + key + '.mp3',
+  };
 }
 
 export async function interpretUtterance(

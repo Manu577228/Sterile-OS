@@ -114,7 +114,7 @@ function VoiceWorkspace({ workspaceId, role }: { workspaceId: string; role?: str
 
           <div className="mb-5 space-y-3 rounded-xl border border-neutral-200 p-4">
             <p className="font-mono text-[10px] tracking-widest text-neutral-500">
-              {speech ? 'MITHI EDGE / NEURAL VOICE' : 'NOVA / NEURAL OR LOCAL SPEECH'}
+              {speech?.provider === 'avni' ? 'AVNI / RECORDED VOICE' : speech ? 'MITHI EDGE / NEURAL VOICE' : import.meta.env.PROD ? 'NOVA / AVNI VOICE' : 'NOVA / NEURAL OR LOCAL SPEECH'}
             </p>
 
             <div className="flex items-center justify-between">
@@ -157,7 +157,7 @@ function VoiceWorkspace({ workspaceId, role }: { workspaceId: string; role?: str
 
             {speech && (
               <p className="font-mono text-[10px] text-neutral-500">
-                {speech.recorded ? 'Pre-generated Malini audio / no live inference' : speech.cacheHit
+                {speech.recorded ? 'Recorded Avni audio / no live inference' : speech.cacheHit
                   ? 'Cached audio / 0 additional credits'
                   : `Audio generation: ${speech.latencyMs} ms`}
               </p>
