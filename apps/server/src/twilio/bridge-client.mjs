@@ -1,3 +1,9 @@
+function bridgeUrl(path) {
+  const port = process.env.RENDER === 'true' ? Number(process.env.PORT) : 4000;
+  if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('INVALID_BRIDGE_PORT');
+  return `http://127.0.0.1:${port}/internal/twilio/${path}`;
+}
+
 export async function redeemTelephoneCode(callSid, code) {
   const secret = process.env.TWILIO_INTERNAL_SECRET;
 
@@ -15,7 +21,7 @@ export async function redeemTelephoneCode(callSid, code) {
   }
 
   const response = await fetch(
-    'http://127.0.0.1:4000/internal/twilio/redeem',
+    bridgeUrl('redeem'),
     {
       method: 'POST',
       redirect: 'error',
@@ -56,7 +62,7 @@ export async function validateTelephoneCall(callSid) {
 
   try {
     const response = await fetch(
-      'http://127.0.0.1:4000/internal/twilio/validate',
+      bridgeUrl('validate'),
       {
         method: 'POST',
         redirect: 'error',
@@ -89,7 +95,7 @@ export async function submitTelephoneProposal(callSid, intent) {
   }
 
   const response = await fetch(
-    'http://127.0.0.1:4000/internal/twilio/proposal',
+    bridgeUrl('proposal'),
     {
       method: 'POST',
       redirect: 'error',
