@@ -5,15 +5,9 @@ import { interpretTelephoneSpeech, formatTelephoneResponse } from './telephone-i
 import express from 'express';
 import twilio from 'twilio';
 import dotenv from 'dotenv';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
-dotenv.config({
-  path: fileURLToPath(
-    new URL('../../../../.env', import.meta.url)
-  ),
-  quiet: true,
-});
-
+export function createTelephoneVoiceApp() {
 const token = process.env.TWILIO_AUTH_TOKEN?.trim();
 const sid = process.env.TWILIO_ACCOUNT_SID?.trim();
 const publicUrl = process.env.TWILIO_PUBLIC_URL?.trim();
@@ -340,10 +334,19 @@ app.use((error, _req, res, _next) => {
   res.sendStatus(error.status || 500);
 });
 
-app.listen(4001, '127.0.0.1', () => {
-  console.log('STERILE OS / TWILIO VOICE');
-  console.log('Local server: http://127.0.0.1:4001');
-  console.log('Webhook:', origin + '/twilio/voice');
-  console.log('Signature verification: ENABLED');
-  console.log('Database mutations: DISABLED');
+return app;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+dotenv.config({
+  path: fileURLToPath(
+    new URL('../../../../.env', import.meta.url)
+  ),
+  quiet: true,
 });
+
+const app = createTelephoneVoiceApp();
+app.listen(4001, '127.0.0.1', () => {
+  console.log('STERILE OS / TWILIO VOICE listening on 127.0.0.1:4001');
+});
+}
