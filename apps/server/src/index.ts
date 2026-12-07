@@ -17,7 +17,9 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
 
 const { server, io, pool, persistenceMode } = bootstrap();
 
-server.listen(port, '127.0.0.1', () => {
+server.listen(
+  port,
+  process.env.RENDER === 'true' ? '0.0.0.0' : '127.0.0.1', () => {
   console.log(`STERILE OS API: http://127.0.0.1:${port}`);
 
   console.log(`Local simulation: ${simulationEnabled() ? 'enabled' : 'disabled'}`);
