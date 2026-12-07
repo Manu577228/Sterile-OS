@@ -1,3 +1,5 @@
+import type { PersistentRepository } from './repositories/persistent-repository.js';
+
 import { parseCommand, CommandValidationError } from '@sterile/core';
 
 import { resolveSimulationActor } from './security/simulation-identity.js';
@@ -28,6 +30,7 @@ import { MemorySessionRepository } from './repositories/memory-session-repositor
 import { RepositoryError, type SessionRepository } from './repositories/session-repository.js';
 
 interface ApplicationOptions {
+  persistentRepository?: PersistentRepository;
   origin?: string;
   repository?: SessionRepository;
   databaseProbe?: () => Promise<unknown>;
@@ -42,6 +45,12 @@ export function createApplication(options: ApplicationOptions = {}) {
   const repository = options.repository ?? new MemorySessionRepository();
 
   const idempotency = new MemoryIdempotencyStore();
+
+  const persistentRepository = options.persistentRepository;
+
+  const sessionReader = persistentRepository ?? repository;
+
+  const persistenceMode = persistentRepository ? 'postgres' : 'memory';
 
   const io = new Server(server, {
     cors: {
@@ -99,7 +108,7 @@ export function createApplication(options: ApplicationOptions = {}) {
       mode: 'simulation',
       simulationEnabled: simulationEnabled(),
       databaseConfigured: !!options.databaseProbe,
-      persistence: 'memory',
+      persistence: persistenceMode,
     });
   });
 
@@ -120,19 +129,19 @@ export function createApplication(options: ApplicationOptions = {}) {
     }
   });
 
-  app.get('/api/demo/:id', (req, res, next) => {
+  app.get('/api/demo/:id', async (req, res, next) => {
     try {
       const id = parseSessionId(req.params.id);
 
       res.setHeader('Cache-Control', 'no-store');
 
-      res.json(repository.get(id) ?? initial());
+      res.json((await sessionReader.get(id)) ?? initial());
     } catch (error) {
       next(error);
     }
   });
 
-  app.post('/api/demo/:id', (req, res, next) => {
+  app.post('/api/demo/:id', async (req, res, next) => {
     try {
       requireSimulation();
 
@@ -141,14 +150,19 @@ export function createApplication(options: ApplicationOptions = {}) {
 
       const actor = resolveSimulationActor(command.type);
 
-      const result = executeIdempotentCommand(
-        repository,
-        idempotency,
-        id,
-        command,
-        actor,
-        req.get('Idempotency-Key'),
-      );
+      const key = req.get('Idempotency-Key');
+
+      if (persistentRepository && !key) {
+        throw new ApiError(
+          400,
+          'INVALID_IDEMPOTENCY_KEY',
+          'Persistent commands require an idempotency key',
+        );
+      }
+
+      const result = persistentRepository
+        ? await persistentRepository.execute(id, command, actor, key!)
+        : executeIdempotentCommand(repository, idempotency, id, command, actor, key);
 
       if (!result.replayed) {
         io.to(`demo:${id}`).emit('state', result.state);
@@ -170,7 +184,7 @@ export function createApplication(options: ApplicationOptions = {}) {
   });
 
   io.on('connection', (socket) => {
-    registerSubscriptions(socket, repository);
+    registerSubscriptions(socket, sessionReader);
   });
 
   const handleError: ErrorRequestHandler = (error, _req, res, next) => {

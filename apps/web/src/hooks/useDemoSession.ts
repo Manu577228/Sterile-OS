@@ -1,13 +1,19 @@
-import { useEffect, useRef, useState } from 'react';
-import { initial, type State, type Action } from '@sterile/core';
+import { useState, useEffect, useRef, useCallback } from 'react';
+
 import { io } from 'socket.io-client';
 
-const API_URL = import.meta.env.VITE_API_URL || '';
+import { initial, type State, type Action } from '@sterile/core';
+
+const api = import.meta.env.VITE_API_URL || '';
 
 function getSessionId(): string {
   const existing = sessionStorage.getItem('sterile-demo');
 
-  if (existing) return existing;
+  const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+  if (existing && uuidPattern.test(existing)) {
+    return existing.toLowerCase();
+  }
 
   const id = crypto.randomUUID();
 
@@ -18,6 +24,7 @@ function getSessionId(): string {
 
 export function useDemoSession() {
   const [sessionId] = useState(getSessionId);
+
   const [state, setState] = useState<State>(initial);
 
   const [online, setOnline] = useState(false);
@@ -26,132 +33,211 @@ export function useDemoSession() {
   const [error, setError] = useState('');
 
   const busyRef = useRef(false);
+  const onlineRef = useRef(false);
+  const readyRef = useRef(false);
   const revisionRef = useRef(state.revision);
+
+  const requestRef = useRef<AbortController | null>(null);
+
+  const applySnapshot = useCallback((snapshot: State): boolean => {
+    if (!snapshot || !Number.isSafeInteger(snapshot.revision) || snapshot.revision < 0) {
+      return false;
+    }
+
+    // Never restore an older transaction snapshot.
+    if (snapshot.revision < revisionRef.current) {
+      return false;
+    }
+
+    revisionRef.current = snapshot.revision;
+
+    setState(snapshot);
+
+    return true;
+  }, []);
+
+  const clearError = useCallback(() => {
+    setError('');
+  }, []);
 
   useEffect(() => {
     let active = true;
-    let receivedEvent = 0;
     let connectionVersion = 0;
+    let acceptedSnapshot = false;
 
-    const socket = io(API_URL || undefined);
+    const socket = io(api || undefined, {
+      reconnection: true,
+    });
 
-    function applyState(next: State) {
-      revisionRef.current = next.revision;
-      setState(next);
+    function updateReady(value: boolean) {
+      readyRef.current = value;
+      setReady(value);
     }
 
-    socket.on('connect', async () => {
+    function handleState(snapshot: State) {
+      if (!active || !socket.connected) return;
+
+      if (applySnapshot(snapshot)) {
+        acceptedSnapshot = true;
+      }
+    }
+
+    async function handleConnect() {
       if (!active) return;
 
-      const connection = ++connectionVersion;
-      const eventVersion = receivedEvent;
+      const version = ++connectionVersion;
 
+      onlineRef.current = true;
       setOnline(true);
-      setReady(false);
+
+      updateReady(false);
       setError('');
 
-      socket.emit('subscribe', sessionId);
+      acceptedSnapshot = false;
 
       try {
-        const response = await fetch(`${API_URL}/api/demo/${sessionId}`);
+        const result = await socket.timeout(10000).emitWithAck('subscribe', sessionId);
 
-        if (!response.ok) {
-          throw new Error('Unable to load demo session');
-        }
-
-        const data: State = await response.json();
-
-        if (!active || connection !== connectionVersion) {
+        if (!active || version !== connectionVersion || !socket.connected) {
           return;
         }
 
-        if (receivedEvent === eventVersion) {
-          applyState(data);
+        if (result?.ok !== true || result.sessionId !== sessionId || !acceptedSnapshot) {
+          throw new Error('Unable to synchronize authoritative session');
         }
 
-        setReady(true);
-      } catch (cause) {
-        if (active && connection === connectionVersion) {
-          setError(cause instanceof Error ? cause.message : 'Session loading failed');
+        updateReady(true);
+      } catch {
+        if (active && version === connectionVersion) {
+          updateReady(false);
+
+          setError('Session synchronization failed. Refresh the page to reconnect.');
         }
       }
-    });
+    }
 
-    socket.on('state', (next: State) => {
+    function handleDisconnect() {
       if (!active) return;
 
-      receivedEvent++;
-
-      applyState(next);
-      setReady(true);
-    });
-
-    socket.on('disconnect', () => {
       connectionVersion++;
 
+      onlineRef.current = false;
+      setOnline(false);
+
+      updateReady(false);
+    }
+
+    function handleConnectionError() {
       if (!active) return;
 
+      onlineRef.current = false;
       setOnline(false);
-      setReady(false);
-    });
 
-    socket.on('connect_error', () => {
-      if (!active) return;
+      updateReady(false);
 
-      setOnline(false);
-      setReady(false);
       setError('Backend connection unavailable');
-    });
+    }
+
+    socket.on('state', handleState);
+    socket.on('connect', handleConnect);
+    socket.on('disconnect', handleDisconnect);
+
+    socket.on('connect_error', handleConnectionError);
 
     return () => {
       active = false;
+
+      connectionVersion++;
+
+      onlineRef.current = false;
+      readyRef.current = false;
+
+      requestRef.current?.abort();
+
       socket.disconnect();
     };
-  }, [sessionId]);
+  }, [sessionId, applySnapshot]);
 
-  async function execute(type: Action['type']) {
-    if (!online || !ready || busyRef.current) {
-      return;
-    }
+  const execute = useCallback(
+    async (type: Action['type']) => {
+      if (busyRef.current || !onlineRef.current || !readyRef.current) {
+        return;
+      }
 
-    busyRef.current = true;
+      busyRef.current = true;
 
-    setBusy(true);
-    setError('');
+      setBusy(true);
+      setError('');
 
-    const expectedVersion = revisionRef.current;
+      const controller = new AbortController();
 
-    try {
-      const response = await fetch(`${API_URL}/api/demo/${sessionId}`, {
-        method: 'POST',
+      requestRef.current = controller;
 
-        headers: {
-          'Content-Type': 'application/json',
-        },
+      // One key per logical user operation.
+      const requestKey = crypto.randomUUID();
 
-        body: JSON.stringify({
-          type,
-          expectedVersion,
-        }),
+      const payload = JSON.stringify({
+        type,
+        expectedVersion: revisionRef.current,
       });
 
-      const data = await response.json();
-
-      if (!response.ok) {
-        throw new Error(data.error || 'Action could not be completed');
+      async function send(): Promise<Response> {
+        return fetch(`${api}/api/demo/${sessionId}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Idempotency-Key': requestKey,
+          },
+          body: payload,
+          signal: controller.signal,
+        });
       }
 
-      if (revisionRef.current === expectedVersion || revisionRef.current === data.revision) {
-        revisionRef.current = data.revision;
-        setState(data);
+      try {
+        let response: Response;
+
+        try {
+          response = await send();
+        } catch (firstError) {
+          if (controller.signal.aborted) {
+            throw firstError;
+          }
+
+          // Retry using the SAME key and payload.
+          response = await send();
+        }
+
+        const result = await response.json();
+
+        if (controller.signal.aborted) return;
+
+        if (!response.ok) {
+          setError(result.error || 'Command rejected');
+
+          return;
+        }
+
+        applySnapshot(result as State);
+      } catch {
+        if (!controller.signal.aborted) {
+          readyRef.current = false;
+          setReady(false);
+
+          setError(
+            'Command result uncertain. Refresh to synchronize before issuing another command.',
+          );
+        }
+      } finally {
+        if (requestRef.current === controller) {
+          requestRef.current = null;
+
+          busyRef.current = false;
+          setBusy(false);
+        }
       }
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : 'Unexpected transaction error');
-    } finally {
-      busyRef.current = false;
-      setBusy(false);
-    }
-  }
+    },
+    [sessionId, applySnapshot],
+  );
 
   return {
     state,
@@ -161,6 +247,6 @@ export function useDemoSession() {
     busy,
     error,
     execute,
-    clearError: () => setError(''),
+    clearError,
   };
 }

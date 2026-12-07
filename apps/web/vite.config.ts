@@ -14,12 +14,12 @@ export default defineConfig({
 
   server: {
     proxy: {
-      '/api': 'http://localhost:4000',
-      '/health': 'http://localhost:4000',
-      '/ready': 'http://localhost:4000',
+      '/api': 'http://127.0.0.1:4000',
+      '/health': 'http://127.0.0.1:4000',
+      '/ready': 'http://127.0.0.1:4000',
 
       '/socket.io': {
-        target: 'http://localhost:4000',
+        target: 'http://127.0.0.1:4000',
         ws: true,
       },
     },

@@ -5,7 +5,11 @@ import { parseSessionId } from '../security/session-id.js';
 
 import { requireSimulation } from '../security/simulation-identity.js';
 
-import type { SessionRepository } from '../repositories/session-repository.js';
+import type { State } from '@sterile/core';
+
+interface SessionReader {
+  get(id: string): State | undefined | Promise<State | undefined>;
+}
 
 type SubscriptionResult =
   | {
@@ -17,7 +21,7 @@ type SubscriptionResult =
       code: string;
     };
 
-export function registerSubscriptions(socket: Socket, repository: SessionRepository): void {
+export function registerSubscriptions(socket: Socket, repository: SessionReader): void {
   let queue: Promise<void> = Promise.resolve();
 
   let closed = false;
@@ -57,7 +61,9 @@ export function registerSubscriptions(socket: Socket, repository: SessionReposit
           return;
         }
 
-        const snapshot = repository.get(id) ?? initial();
+        const snapshot = (await repository.get(id)) ?? initial();
+
+        if (closed || !socket.connected) return;
 
         socket.emit('state', snapshot);
 

@@ -1,5 +1,8 @@
+import { createDatabasePool } from './database/pool.js';
+
+import { PostgresSessionRepository } from './repositories/postgres-session-repository.js';
+
 import dotenv from 'dotenv';
-import pg from 'pg';
 
 import { createApplication } from './app.js';
 
@@ -17,14 +20,23 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
   throw new Error('Invalid server port');
 }
 
-const pool = process.env.DATABASE_URL
-  ? new pg.Pool({
-      connectionString: process.env.DATABASE_URL,
-      max: 3,
-    })
-  : null;
+const persistenceMode = process.env.PERSISTENCE_MODE ?? 'memory';
+
+if (persistenceMode !== 'memory' && persistenceMode !== 'postgres') {
+  throw new Error('Invalid persistence mode');
+}
+
+if (persistenceMode === 'postgres' && !process.env.DATABASE_URL) {
+  throw new Error('PostgreSQL mode requires DATABASE_URL');
+}
+
+const pool = process.env.DATABASE_URL ? createDatabasePool() : null;
+
+const persistentRepository =
+  persistenceMode === 'postgres' && pool ? new PostgresSessionRepository(pool) : undefined;
 
 const { server, io } = createApplication({
+  persistentRepository,
   origin: process.env.WEB_ORIGIN || 'http://localhost:5173',
 
   databaseProbe: pool ? () => pool.query('select 1') : undefined,
@@ -35,7 +47,7 @@ server.listen(port, '127.0.0.1', () => {
 
   console.log(`Local simulation: ${simulationEnabled() ? 'enabled' : 'disabled'}`);
 
-  console.log('Persistence: in-memory');
+  console.log(`Persistence: ${persistenceMode}`);
 });
 
 let shuttingDown = false;
