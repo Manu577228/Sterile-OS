@@ -5,6 +5,7 @@ import ProposalApproval from '../../components/voice/ProposalApproval';
 import './voice-workspace.css';
 import NovaAvatar from '../../components/nova/NovaAvatar';
 import { useState, useEffect } from 'react';
+import { formatAIResponse } from '../../components/voice/format-ai-response';
 import { useNeuralAudio } from '../../hooks/useNeuralAudio';
 import { Volume2, VolumeX, Headphones } from 'lucide-react';
 
@@ -43,18 +44,22 @@ function VoiceWorkspace({ workspaceId, role }: { workspaceId: string; role?: str
 
   const voice = useNeuralAudio();
 
+  const hosted = import.meta.env.PROD;
   const speech = session.latest?.speech;
+  const fallbackText = session.latest ? formatAIResponse(session.latest) : '';
+  const speakText = voice.speakText;
   const playVoice = voice.play;
   const stopVoice = voice.stop;
 
   useEffect(() => {
-    if (session.busy || !speech) {
+    if (session.busy || !session.latest) {
       stopVoice();
       return;
     }
 
-    void playVoice(speech);
-  }, [speech, session.busy, playVoice, stopVoice]);
+    if (speech) void playVoice(speech);
+    else speakText(fallbackText);
+  }, [speech, session.latest, fallbackText, session.busy, playVoice, speakText, stopVoice]);
 
   function submit(text: string) {
     if (!text.trim() || session.busy || !workspaceId) {
@@ -62,7 +67,7 @@ function VoiceWorkspace({ workspaceId, role }: { workspaceId: string; role?: str
     }
 
     setInput('');
-    void session.send(text, voice.enabled);
+    void session.send(text, voice.enabled && !hosted);
   }
 
   return (
@@ -110,7 +115,7 @@ function VoiceWorkspace({ workspaceId, role }: { workspaceId: string; role?: str
 
           <div className="mb-5 space-y-3 rounded-xl border border-neutral-200 p-4">
             <p className="font-mono text-[10px] tracking-widest text-neutral-500">
-              MITHI EDGE / NEURAL VOICE
+              {hosted ? 'BROWSER / LOCAL SPEECH' : 'MITHI EDGE / NEURAL VOICE'}
             </p>
 
             <div className="flex items-center justify-between">
@@ -135,8 +140,8 @@ function VoiceWorkspace({ workspaceId, role }: { workspaceId: string; role?: str
             <div className="flex gap-2">
               <button
                 type="button"
-                disabled={!speech || !voice.enabled || session.busy}
-                onClick={() => speech && void voice.play(speech)}
+                disabled={(!speech && !fallbackText) || !voice.enabled || session.busy}
+                onClick={() => speech ? void voice.play(speech) : voice.speakText(fallbackText)}
                 className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-neutral-200 p-2 text-xs disabled:opacity-40"
               >
                 <Headphones size={14} /> Replay
@@ -159,7 +164,7 @@ function VoiceWorkspace({ workspaceId, role }: { workspaceId: string; role?: str
               </p>
             )}
 
-            {(voice.error || session.latest?.speechError) && (
+            {(voice.error || (session.latest?.speechError && !fallbackText)) && (
               <p role="alert" className="text-xs text-red-600">
                 {voice.error || 'Neural voice unavailable. Text response remains available.'}
               </p>

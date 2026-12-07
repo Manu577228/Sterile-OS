@@ -14,7 +14,17 @@ export function useNeuralAudio() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const urlRef = useRef<string | null>(null);
 
+  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+
   const stop = useCallback(() => {
+    const utterance = utteranceRef.current;
+    utteranceRef.current = null;
+    if (utterance) {
+      utterance.onstart = null;
+      utterance.onend = null;
+      utterance.onerror = null;
+      window.speechSynthesis.cancel();
+    }
     cancelAnimationFrame(energyFrame.current);
     setLevel(0);
 
@@ -114,6 +124,44 @@ export function useNeuralAudio() {
     [enabled, stop],
   );
 
+  const speakText = useCallback((text: string) => {
+    stop();
+    setError('');
+    if (!enabled || !text.trim()) return;
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+      setError('Browser voice unavailable. Text response remains available.');
+      return;
+    }
+    try {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-IN';
+      utterance.rate = 0.95;
+      // Prefer a local voice; never send synthetic workspace details to a remote voice service.
+      const voices = window.speechSynthesis.getVoices().filter(v => v.localService);
+      const selected = voices.find(v => v.lang === 'en-IN') ?? voices.find(v => v.lang.startsWith('en'));
+      if (!selected) {
+        setError('No local English voice available. Text response remains available.');
+        return;
+      }
+      utterance.voice = selected;
+      utteranceRef.current = utterance;
+      utterance.onstart = () => {
+        if (utteranceRef.current === utterance) { setSpeaking(true); setLevel(0.2); }
+      };
+      utterance.onend = () => { if (utteranceRef.current === utterance) stop(); };
+      utterance.onerror = () => {
+        if (utteranceRef.current === utterance) {
+          stop();
+          setError('Browser playback unavailable. Try Replay.');
+        }
+      };
+      window.speechSynthesis.speak(utterance);
+    } catch {
+      stop();
+      setError('Browser voice unavailable. Text response remains available.');
+    }
+  }, [enabled, stop]);
+
   const toggle = useCallback(() => {
     if (enabled) stop();
     setEnabled((previous) => !previous);
@@ -129,6 +177,7 @@ export function useNeuralAudio() {
     speaking,
     error,
     play,
+    speakText,
     stop,
     toggle,
   };
