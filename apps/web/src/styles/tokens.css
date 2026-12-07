@@ -1,0 +1,40 @@
+@theme {
+  /* Primary surfaces */
+  --color-canvas: #ffffff;
+  --color-porcelain: #f7f7f5;
+  --color-surface: #fafaf9;
+  --color-ink: #111111;
+  --color-carbon: #262626;
+
+  /* Functional accents */
+  --color-electric: #2457ff;
+  --color-electric-soft: #edf1ff;
+  --color-surgical: #e22335;
+  --color-surgical-soft: #fff1f2;
+
+  /* Natural colors */
+  --color-sage: #34846b;
+  --color-eucalyptus: #a8bba5;
+  --color-amber: #d89b42;
+  --color-stone: #b9b1a5;
+  --color-sand: #ded8cd;
+  --color-slate: #64748b;
+
+  /* Interface colors */
+  --color-line: #e5e5e3;
+  --color-muted-text: #737373;
+
+  /* Typography */
+  --font-sans: 'Inter', Arial, sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  /* Border radius */
+  --radius-control: 8px;
+  --radius-panel: 12px;
+  --radius-feature: 20px;
+
+  /* Shadows */
+  --shadow-panel: 0 2px 8px rgb(0 0 0 / 0.035);
+  --shadow-floating: 0 12px 40px rgb(0 0 0 / 0.08);
+}

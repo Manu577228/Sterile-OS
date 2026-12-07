@@ -1,0 +1,19 @@
+{
+  "name": "sterile-os",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run build -w @sterile/core && concurrently -n API,WEB \"npm run dev -w @sterile/server\" \"npm run dev -w @sterile/web\"",
+    "build": "npm run build -w @sterile/core && npm run build -w @sterile/server && npm run build -w @sterile/web",
+    "test": "npm run test -w @sterile/core"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "prettier": "^3.10.2",
+    "typescript": "^5.8.3"
+  }
+}

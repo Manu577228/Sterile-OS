@@ -1,0 +1,302 @@
+.legacy-workspace {
+  font-family: Inter, Arial, sans-serif;
+  color: #151515;
+  background: #f7f7f5;
+  font-synthesis: none;
+  scroll-behavior: smooth;
+}
+.legacy-workspace * {
+  box-sizing: border-box;
+}
+.legacy-workspace {
+  margin: 0;
+}
+.legacy-workspace header {
+  height: 76px;
+  background: white;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 36px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.legacy-workspace .brand {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font:
+    600 28px 'Space Grotesk',
+    sans-serif;
+  letter-spacing: -1.5px;
+}
+.legacy-workspace .brand svg {
+  margin-right: 10px;
+}
+.legacy-workspace .brand span,
+.legacy-workspace h1 span,
+.legacy-workspace .blue {
+  color: #2457ff;
+}
+.legacy-workspace .brand small {
+  margin-left: 12px;
+  letter-spacing: 0;
+}
+.legacy-workspace .connection {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font:
+    11px 'IBM Plex Mono',
+    monospace;
+}
+.legacy-workspace .connection i {
+  width: 8px;
+  height: 8px;
+  background: #aaa;
+  border-radius: 50%;
+}
+.legacy-workspace .connection i.on {
+  background: #34846b;
+}
+.legacy-workspace .connection b {
+  border: 1px solid #ccc;
+  padding: 6px;
+}
+.legacy-workspace .layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  max-width: 1600px;
+  margin: auto;
+}
+.legacy-workspace aside {
+  background: #fff;
+  border-right: 1px solid #ddd;
+  padding: 30px 20px;
+  min-height: calc(100vh - 76px);
+}
+.legacy-workspace aside a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 8px;
+  color: #292929;
+  text-decoration: none;
+  font-size: 13px;
+}
+.legacy-workspace aside a:hover {
+  color: #2457ff;
+  background: #f4f6ff;
+}
+.legacy-workspace aside footer {
+  margin-top: 60px;
+  color: #777;
+  font:
+    11px/1.8 'IBM Plex Mono',
+    monospace;
+}
+.legacy-workspace main {
+  padding: 38px;
+  min-width: 0;
+  max-width: 1250px;
+}
+.legacy-workspace small,
+.legacy-workspace .eyebrow {
+  font:
+    11px 'IBM Plex Mono',
+    monospace;
+  color: #646464;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.legacy-workspace .heading,
+.legacy-workspace .label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.legacy-workspace h1 {
+  font:
+    600 clamp(32px, 5vw, 58px)/1.1 'Space Grotesk',
+    sans-serif;
+  letter-spacing: -2px;
+  margin: 12px 0;
+}
+.legacy-workspace h2 {
+  font:
+    600 19px 'Space Grotesk',
+    sans-serif;
+  margin: 0;
+}
+.legacy-workspace h3 {
+  font-size: 14px;
+}
+.legacy-workspace p {
+  color: #646464;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.legacy-workspace article {
+  border: 1px solid #dededb;
+  background: white;
+  padding: 22px;
+  min-width: 0;
+  scroll-margin-top: 90px;
+}
+.legacy-workspace main > article {
+  margin-top: 14px;
+}
+.legacy-workspace .metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 24px 0 14px;
+}
+.legacy-workspace .metrics strong {
+  display: block;
+  font:
+    600 50px 'Space Grotesk',
+    sans-serif;
+  letter-spacing: -3px;
+  margin-top: 8px;
+}
+.legacy-workspace .red {
+  color: #c51d32;
+}
+.legacy-workspace .columns {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 14px;
+}
+.legacy-workspace .wave {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 100px;
+}
+.legacy-workspace .wave i {
+  width: 3px;
+  background: #2457ff;
+  border-radius: 4px;
+}
+.legacy-workspace button {
+  font: inherit;
+  font-size: 12px;
+  padding: 11px 13px;
+  background: white;
+  color: #151515;
+  border: 1px solid #d5d5d5;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.legacy-workspace button:hover:not(:disabled) {
+  border-color: #2457ff;
+  color: #2457ff;
+}
+.legacy-workspace button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.legacy-workspace button:focus-visible,
+.legacy-workspace a:focus-visible {
+  outline: 2px solid #2457ff;
+  outline-offset: 3px;
+}
+.legacy-workspace .commands {
+  display: grid;
+  gap: 7px;
+}
+.legacy-workspace .commands button {
+  justify-content: space-between;
+  text-align: left;
+}
+.legacy-workspace .anatomy {
+  height: 260px;
+  background: #f8f8f5;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 24px;
+  color: #2457ff;
+  margin-top: 12px;
+}
+.legacy-workspace .alert {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border-left: 4px solid #2457ff;
+}
+.legacy-workspace .danger {
+  background: #fff4f4;
+  border-left-color: #e22335;
+  color: #b91c32;
+}
+.legacy-workspace .record {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 18px;
+  font:
+    12px 'IBM Plex Mono',
+    monospace;
+}
+.legacy-workspace .event {
+  border-top: 1px solid #eee;
+  padding: 12px 0;
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+}
+.legacy-workspace hr {
+  border: 0;
+  border-top: 1px solid #ddd;
+}
+@media (max-width: 850px) {
+  .legacy-workspace .layout {
+    grid-template-columns: 1fr;
+  }
+  .legacy-workspace aside {
+    display: none;
+  }
+  .legacy-workspace main {
+    padding: 20px;
+  }
+  .legacy-workspace header {
+    padding: 0 16px;
+  }
+  .legacy-workspace .brand small {
+    display: none;
+  }
+  .legacy-workspace .columns {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .legacy-workspace .metrics {
+    gap: 6px;
+  }
+  .legacy-workspace .metrics article {
+    padding: 10px;
+  }
+  .legacy-workspace .metrics strong {
+    font-size: 34px;
+  }
+  .legacy-workspace .connection {
+    font-size: 9px;
+  }
+  .legacy-workspace .heading {
+    align-items: flex-start;
+  }
+  .legacy-workspace .heading button {
+    flex-shrink: 0;
+  }
+  .legacy-workspace .brand {
+    font-size: 22px;
+  }
+}

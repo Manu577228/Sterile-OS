@@ -1,0 +1,2 @@
+# Architecture
+React/Vite -> Express REST -> shared deterministic transaction engine -> Socket.IO -> dashboard. The Phase 1 session state is in memory. Neon connectivity is optional; durable storage is the next milestone. Planned: Twilio native WebSocket transport, Grok provider, Neon/Drizzle transactional persistence, Better Auth, Render hosting. Keep simulated and live transports separate. All patient and device data must remain synthetic. No clinical decision or implant suitability claim is authorized by demo checks.
