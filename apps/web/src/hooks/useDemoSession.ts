@@ -64,6 +64,7 @@ export function useDemoSession() {
     const controller = new AbortController();
 
     let refreshing = false;
+    const hostedDeployment = import.meta.env.PROD;
 
     async function refresh() {
       if (refreshing || controller.signal.aborted) return;
@@ -75,10 +76,15 @@ export function useDemoSession() {
 
         if (!controller.signal.aborted && generation.current === currentGeneration) {
           applySnapshot(snapshot);
+          if (hostedDeployment) {
+            setOnline(true);
+            setError('');
+          }
         }
       } catch (failure) {
         if (!controller.signal.aborted) {
           setReady(false);
+          if (hostedDeployment) setOnline(false);
 
           setError(
             failure instanceof Error ? failure.message : 'Workspace synchronization failed.',
@@ -89,29 +95,29 @@ export function useDemoSession() {
       }
     }
 
-    const socket = io('/workspace', {
+    const socket = hostedDeployment ? null : io('/workspace', {
       withCredentials: true,
       reconnection: true,
       timeout: 10000,
     });
 
-    socket.on('connect', () => {
+    socket?.on('connect', () => {
       setOnline(true);
       void refresh();
     });
 
-    socket.on('disconnect', () => {
+    socket?.on('disconnect', () => {
       setOnline(false);
       setReady(false);
     });
 
-    socket.on('connect_error', () => {
+    socket?.on('connect_error', () => {
       setOnline(false);
       setReady(false);
       setError('Authenticated connection unavailable.');
     });
 
-    socket.on('workspace:changed', () => {
+    socket?.on('workspace:changed', () => {
       void refresh();
     });
 
@@ -131,8 +137,8 @@ export function useDemoSession() {
       requestRef.current = null;
 
       window.clearInterval(timer);
-      socket.removeAllListeners();
-      socket.disconnect();
+      socket?.removeAllListeners();
+      socket?.disconnect();
     };
   }, [sessionId, applySnapshot]);
 
