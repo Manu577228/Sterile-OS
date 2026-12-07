@@ -3,6 +3,7 @@ import {
   executeAuthorized,
   CommandValidationError,
   AuthorizationError,
+  TransactionError,
   type Actor,
   type State,
 } from '@sterile/core';
@@ -12,10 +13,6 @@ import { ApiError } from '../errors/api-error.js';
 export function executeCommand(state: State, input: unknown, actor: Actor): State {
   try {
     const command = parseCommand(input);
-
-    if (command.expectedVersion !== state.revision) {
-      throw new ApiError(409, 'STALE_REVISION', 'Session has changed. Refresh before retrying.');
-    }
 
     return executeAuthorized(state, command, actor);
   } catch (error) {
@@ -29,6 +26,10 @@ export function executeCommand(state: State, input: unknown, actor: Actor): Stat
 
     if (error instanceof AuthorizationError) {
       throw new ApiError(403, 'FORBIDDEN', 'Action is not permitted');
+    }
+
+    if (error instanceof TransactionError) {
+      throw new ApiError(409, error.code, error.message);
     }
 
     throw error;

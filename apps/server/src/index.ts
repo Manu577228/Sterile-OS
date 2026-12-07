@@ -1,14 +1,70 @@
-import express from 'express';import cors from 'cors';import helmet from 'helmet';import dotenv from 'dotenv';import {createServer} from 'node:http';import {Server} from 'socket.io';import {initial,apply,type Action,type State} from '@sterile/core';
+import dotenv from 'dotenv';
 import pg from 'pg';
-dotenv.config({path:'../../.env'});dotenv.config();
-const app=express(), server=createServer(app),origin=process.env.WEB_ORIGIN||'http://localhost:5173';
-const io=new Server(server,{cors:{origin}});app.use(helmet());app.use(cors({origin}));app.use(express.json({limit:'16kb'}));
-const pool=process.env.DATABASE_URL?new pg.Pool({connectionString:process.env.DATABASE_URL,max:3}):null;
-const sessions=new Map<string,State>();
-app.get('/health',(_req,res)=>res.json({status:'ok',mode:'simulation',databaseConfigured:!!pool}));
-app.get('/ready',async(_req,res)=>{try{if(pool)await pool.query('select 1');res.json({ready:true,database:pool?'reachable':'not configured'})}catch{res.status(503).json({ready:false})}});
-const valid=(id:string)=>/^[a-f0-9-]{36}$/.test(id);
-app.get('/api/demo/:id',(req,res)=>{if(!valid(req.params.id)){res.sendStatus(400);return}res.json(sessions.get(req.params.id)||initial())});
-app.post('/api/demo/:id',(req,res)=>{const id=req.params.id;if(!valid(id)){res.sendStatus(400);return}if(sessions.size>=200&&!sessions.has(id)){res.sendStatus(503);return}try{const a=req.body as Action;if(!a||!['capture','correct','verify','confirm','dispatch','acknowledge','reset'].includes(a.type))throw Error('Invalid action');const next=apply(sessions.get(id)||initial(),a);sessions.set(id,next);io.to(id).emit('state',next);res.json(next)}catch(e){res.status(409).json({error:e instanceof Error?e.message:'Invalid action'})}});
-io.on('connection',socket=>{socket.on('subscribe',(id:unknown)=>{if(typeof id==='string'&&valid(id))socket.join(id)})});
-server.listen(Number(process.env.PORT||4000),'0.0.0.0');
+
+import { createApplication } from './app.js';
+
+import { simulationEnabled } from './security/simulation-identity.js';
+
+dotenv.config({
+  path: '../../.env',
+});
+
+dotenv.config();
+
+const port = Number(process.env.PORT || 4000);
+
+if (!Number.isInteger(port) || port < 1 || port > 65535) {
+  throw new Error('Invalid server port');
+}
+
+const pool = process.env.DATABASE_URL
+  ? new pg.Pool({
+      connectionString: process.env.DATABASE_URL,
+      max: 3,
+    })
+  : null;
+
+const { server, io } = createApplication({
+  origin: process.env.WEB_ORIGIN || 'http://localhost:5173',
+
+  databaseProbe: pool ? () => pool.query('select 1') : undefined,
+});
+
+server.listen(port, '127.0.0.1', () => {
+  console.log(`STERILE OS API: http://127.0.0.1:${port}`);
+
+  console.log(`Local simulation: ${simulationEnabled() ? 'enabled' : 'disabled'}`);
+
+  console.log('Persistence: in-memory');
+});
+
+let shuttingDown = false;
+
+function shutdown() {
+  if (shuttingDown) return;
+
+  shuttingDown = true;
+
+  io.close(() => {
+    void (async () => {
+      try {
+        if (pool) {
+          await pool.end();
+        }
+
+        process.exit(0);
+      } catch {
+        process.exit(1);
+      }
+    })();
+  });
+
+  const deadline = setTimeout(() => {
+    process.exit(1);
+  }, 10000);
+
+  deadline.unref();
+}
+
+process.on('SIGINT', shutdown);
+process.on('SIGTERM', shutdown);

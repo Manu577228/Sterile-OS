@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "npm run build -w @sterile/core && concurrently -n API,WEB \"npm run dev -w @sterile/server\" \"npm run dev -w @sterile/web\"",
     "build": "npm run build -w @sterile/core && npm run build -w @sterile/server && npm run build -w @sterile/web",
-    "test": "npm run test -w @sterile/core"
+    "test": "npm run test -w @sterile/core && npm run test -w @sterile/server"
   },
   "devDependencies": {
     "concurrently": "^9.1.2",
