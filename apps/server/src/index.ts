@@ -15,7 +15,25 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
   throw new Error('Invalid server port');
 }
 
-const { server, io, pool, persistenceMode } = bootstrap();
+const { app, server, io, pool, persistenceMode } = bootstrap();
+
+if (process.env.RENDER === 'true' && process.env.ENABLE_TWILIO === 'true') {
+  if (process.env.ENABLE_AUTH !== 'true' || persistenceMode !== 'postgres' ||
+      simulationEnabled() || !/^[a-f0-9]{64}$/.test(process.env.TWILIO_INTERNAL_SECRET ?? '')) {
+    throw new Error('Hosted telephone requires authenticated PostgreSQL and a valid bridge secret');
+  }
+  const voiceModule: { createTelephoneVoiceApp: () => import('express').Express } =
+    await import(new URL('../src/twilio/voice-server.mjs', import.meta.url).href);
+  const voiceApp = voiceModule.createTelephoneVoiceApp();
+  app.use((req, res, next) => {
+    if (req.path === '/twilio' || req.path.startsWith('/twilio/')) {
+      voiceApp(req, res, next);
+      return;
+    }
+    next();
+  });
+  console.log('Signed hosted telephone webhooks enabled');
+}
 
 server.listen(
   port,
