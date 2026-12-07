@@ -1,3 +1,5 @@
+import { PostgresLedgerReader } from './repositories/postgres-ledger-reader.js';
+
 import { createDatabasePool } from './database/pool.js';
 
 import { PostgresSessionRepository } from './repositories/postgres-session-repository.js';
@@ -36,6 +38,8 @@ const persistentRepository =
   persistenceMode === 'postgres' && pool ? new PostgresSessionRepository(pool) : undefined;
 
 const { server, io } = createApplication({
+  ledgerReader: persistenceMode === 'postgres' && pool ? new PostgresLedgerReader(pool) : undefined,
+
   persistentRepository,
   origin: process.env.WEB_ORIGIN || 'http://localhost:5173',
 

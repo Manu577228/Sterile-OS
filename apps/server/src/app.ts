@@ -1,3 +1,5 @@
+import type { LedgerReader } from './repositories/postgres-ledger-reader.js';
+
 import type { PersistentRepository } from './repositories/persistent-repository.js';
 
 import { parseCommand, CommandValidationError } from '@sterile/core';
@@ -30,6 +32,7 @@ import { MemorySessionRepository } from './repositories/memory-session-repositor
 import { RepositoryError, type SessionRepository } from './repositories/session-repository.js';
 
 interface ApplicationOptions {
+  ledgerReader?: LedgerReader;
   persistentRepository?: PersistentRepository;
   origin?: string;
   repository?: SessionRepository;
@@ -126,6 +129,31 @@ export function createApplication(options: ApplicationOptions = {}) {
       res.status(503).json({
         ready: false,
       });
+    }
+  });
+
+  app.get('/api/demo/:id/ledger', async (req, res, next) => {
+    try {
+      requireSimulation();
+
+      const id = parseSessionId(req.params.id);
+
+      res.setHeader('Cache-Control', 'no-store');
+
+      if (!options.ledgerReader) {
+        res.status(503).json({
+          error: 'Persistent ledger is unavailable in memory mode',
+          code: 'LEDGER_UNAVAILABLE',
+        });
+
+        return;
+      }
+
+      const ledger = await options.ledgerReader.getLedger(id);
+
+      res.json(ledger);
+    } catch (error) {
+      next(error);
     }
   });
 

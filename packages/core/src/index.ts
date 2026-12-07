@@ -110,3 +110,5 @@ export {
 export { executeAuthorized } from './authorized-transaction.js';
 
 export { TransactionError } from './transaction-error.js';
+
+export * from './ledger.js';

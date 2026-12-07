@@ -1,28 +1,17 @@
 import dotenv from 'dotenv';
 import pg from 'pg';
 
-import {
-  fileURLToPath,
-} from 'node:url';
+import { fileURLToPath } from 'node:url';
 
 dotenv.config({
-  path: fileURLToPath(
-    new URL('../../../.env', import.meta.url),
-  ),
+  path: fileURLToPath(new URL('../../../.env', import.meta.url)),
   quiet: true,
 });
 
-const connectionString =
-  process.env.DATABASE_DIRECT_URL;
+const connectionString = process.env.DATABASE_DIRECT_URL;
 
-if (
-  !connectionString ||
-  new URL(connectionString)
-    .searchParams.get('sslmode') !== 'verify-full'
-) {
-  throw new Error(
-    'Secure direct database configuration required',
-  );
+if (!connectionString || new URL(connectionString).searchParams.get('sslmode') !== 'verify-full') {
+  throw new Error('Secure direct database configuration required');
 }
 
 const client = new pg.Client({
@@ -32,6 +21,7 @@ const client = new pg.Client({
 
 const expectedTables = [
   'simulation_sessions',
+  'simulation_runs',
   'implant_records',
   'staff_requests',
   'audit_events',
@@ -43,9 +33,7 @@ const expectedTables = [
 try {
   await client.connect();
 
-  console.log(
-    '\nSTERILE OS / SCHEMA VERIFICATION\n',
-  );
+  console.log('\nSTERILE OS / SCHEMA VERIFICATION\n');
 
   const tables = await client.query(`
     SELECT table_name
@@ -55,15 +43,11 @@ try {
     ORDER BY table_name
   `);
 
-  const names = new Set(
-    tables.rows.map((row) => row.table_name),
-  );
+  const names = new Set(tables.rows.map((row) => row.table_name));
 
   for (const table of expectedTables) {
     if (!names.has(table)) {
-      throw new Error(
-        `Missing required table: ${table}`,
-      );
+      throw new Error(`Missing required table: ${table}`);
     }
 
     console.log(`PASS  ${table}`);
@@ -102,18 +86,11 @@ try {
       AND tgenabled IN ('O', 'A')
   `);
 
-  const triggerNames = new Set(
-    triggers.rows.map((row) => row.tgname),
-  );
+  const triggerNames = new Set(triggers.rows.map((row) => row.tgname));
 
-  for (const name of [
-    'audit_events_immutable',
-    'audit_events_no_truncate',
-  ]) {
+  for (const name of ['audit_events_immutable', 'audit_events_no_truncate']) {
     if (!triggerNames.has(name)) {
-      throw new Error(
-        `Missing audit protection: ${name}`,
-      );
+      throw new Error(`Missing audit protection: ${name}`);
     }
 
     console.log(`PASS  ${name}`);
@@ -137,10 +114,7 @@ try {
     migrationsApplied: migrations.rowCount,
   });
 
-  console.log(
-    '\nSUCCESS: Database schema objects verified.',
-  );
-
+  console.log('\nSUCCESS: Database schema objects verified.');
 } catch (error) {
   console.error('\nFAILED: Schema verification failed.');
 
@@ -150,7 +124,6 @@ try {
   });
 
   process.exitCode = 1;
-
 } finally {
   await client.end();
 }

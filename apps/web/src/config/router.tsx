@@ -29,7 +29,13 @@ function LegacyRedirect() {
   return <Overview />;
 }
 
+const ImplantLedgerPage = lazy(() => import('../pages/implants/ImplantLedgerPage'));
+
+const TeamDispatchPage = lazy(() => import('../pages/dispatch/TeamDispatchPage'));
+
 const implemented = new Set([
+  '/implants',
+  '/dispatch',
   '/operating-room',
   '/',
   '/command-center',
@@ -58,6 +64,8 @@ export default function AppRouter() {
           <Route path="design-system" element={<DesignSystem />} />
 
           <Route path="anatomy" element={<AnatomyPage />} />
+          <Route path="implants" element={<ImplantLedgerPage />} />
+          <Route path="dispatch" element={<TeamDispatchPage />} />
 
           <Route path="operating-room" element={<OperatingRoomPage />} />
 
