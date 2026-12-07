@@ -1,0 +1,49 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "server": {
+      "root": "apps/server",
+      "framework": "express",
+      "entrypoint": "src/vercel.ts",
+      "buildCommand": "npm run build -w @sterile/core && npm run build -w @sterile/server"
+    },
+    "web": {
+      "root": "apps/web",
+      "framework": "vite",
+      "buildCommand": "npm run build -w @sterile/core && npm run build -w @sterile/web",
+      "outputDirectory": "dist",
+      "rewrites": [
+        {
+          "source": "/(login|command-center|operating-room|voice-playground|implants|anatomy|dispatch)",
+          "destination": "/index.html"
+        }
+      ]
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "server"
+      }
+    },
+    {
+      "source": "/health",
+      "destination": {
+        "service": "server"
+      }
+    },
+    {
+      "source": "/ready",
+      "destination": {
+        "service": "server"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "web"
+      }
+    }
+  ]
+}
