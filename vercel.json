@@ -5,7 +5,8 @@
       "root": "apps/server",
       "framework": "express",
       "entrypoint": "src/vercel.ts",
-      "buildCommand": "npm run build -w @sterile/core && npm run build -w @sterile/server"
+      "buildCommand": "npm run build -w @sterile/core && npm run build -w @sterile/server",
+      "installCommand": "npm ci --include=dev"
     },
     "web": {
       "root": "apps/web",
@@ -17,7 +18,8 @@
           "source": "/(login|command-center|operating-room|voice-playground|implants|anatomy|dispatch)",
           "destination": "/index.html"
         }
-      ]
+      ],
+      "installCommand": "npm ci --include=dev"
     }
   },
   "rewrites": [
