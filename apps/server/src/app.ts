@@ -1,3 +1,12 @@
+import { parseCommand, CommandValidationError } from '@sterile/core';
+
+import { resolveSimulationActor } from './security/simulation-identity.js';
+
+import { MemoryIdempotencyStore } from './idempotency/idempotency-store.js';
+
+import { executeIdempotentCommand } from './services/idempotent-command-service.js';
+
+import { registerSubscriptions } from './realtime/subscription-handler.js';
 import express, { type ErrorRequestHandler } from 'express';
 
 import cors from 'cors';
@@ -13,8 +22,6 @@ import { ApiError, errorResponse } from './errors/api-error.js';
 import { parseSessionId } from './security/session-id.js';
 
 import { requireSimulation, simulationEnabled } from './security/simulation-identity.js';
-
-import { executeSimulationCommand } from './services/simulation-service.js';
 
 import { MemorySessionRepository } from './repositories/memory-session-repository.js';
 
@@ -33,6 +40,8 @@ export function createApplication(options: ApplicationOptions = {}) {
   const origin = options.origin ?? 'http://localhost:5173';
 
   const repository = options.repository ?? new MemorySessionRepository();
+
+  const idempotency = new MemoryIdempotencyStore();
 
   const io = new Server(server, {
     cors: {
@@ -125,49 +134,43 @@ export function createApplication(options: ApplicationOptions = {}) {
 
   app.post('/api/demo/:id', (req, res, next) => {
     try {
+      requireSimulation();
+
       const id = parseSessionId(req.params.id);
+      const command = parseCommand(req.body);
 
-      const current = repository.get(id) ?? initial();
+      const actor = resolveSimulationActor(command.type);
 
-      const updated = executeSimulationCommand(current, req.body);
+      const result = executeIdempotentCommand(
+        repository,
+        idempotency,
+        id,
+        command,
+        actor,
+        req.get('Idempotency-Key'),
+      );
 
-      repository.commit(id, current.revision, updated);
-
-      // Broadcast only after a successful commit.
-      io.to(`demo:${id}`).emit('state', updated);
+      if (!result.replayed) {
+        io.to(`demo:${id}`).emit('state', result.state);
+      }
 
       res.setHeader('Cache-Control', 'no-store');
 
-      res.json(updated);
+      res.setHeader('Idempotency-Replayed', String(result.replayed));
+
+      res.json(result.state);
     } catch (error) {
+      if (error instanceof CommandValidationError) {
+        next(new ApiError(400, 'INVALID_COMMAND', error.message));
+        return;
+      }
+
       next(error);
     }
   });
 
   io.on('connection', (socket) => {
-    socket.on('subscribe', async (input: unknown) => {
-      try {
-        requireSimulation();
-
-        const id = parseSessionId(input);
-
-        // A socket subscribes to one simulation
-        // session at a time.
-        for (const room of socket.rooms) {
-          if (room.startsWith('demo:')) {
-            await socket.leave(room);
-          }
-        }
-
-        await socket.join(`demo:${id}`);
-
-        socket.emit('state', repository.get(id) ?? initial());
-      } catch {
-        socket.emit('subscription_error', {
-          code: 'INVALID_SUBSCRIPTION',
-        });
-      }
-    });
+    registerSubscriptions(socket, repository);
   });
 
   const handleError: ErrorRequestHandler = (error, _req, res, next) => {
