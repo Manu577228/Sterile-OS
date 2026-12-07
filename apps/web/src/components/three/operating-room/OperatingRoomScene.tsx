@@ -1,3 +1,4 @@
+import type { RoomSignals } from './room-intelligence';
 import { useEffect, useRef } from 'react';
 
 import { Canvas, useThree } from '@react-three/fiber';
@@ -9,6 +10,7 @@ import RoomModel from './RoomModel';
 import { roomCameraPositions, type RoomView, type ZoneId } from './room-data';
 
 interface SceneProps {
+  signals: RoomSignals;
   selected: ZoneId | null;
   showWalls: boolean;
   showFloorGrid: boolean;
@@ -114,6 +116,8 @@ export default function OperatingRoomScene(props: SceneProps) {
       </Environment>
 
       <RoomModel
+        signals={props.signals}
+        reducedMotion={props.reducedMotion}
         selected={props.selected}
         showWalls={props.showWalls}
         showFloorGrid={props.showFloorGrid}

@@ -1,3 +1,5 @@
+import RoomSignal from './RoomSignal';
+import type { RoomSignals } from './room-intelligence';
 import { Html } from '@react-three/drei';
 
 import RoomArchitecture from './RoomArchitecture';
@@ -6,6 +8,8 @@ import SurgicalEquipment from './SurgicalEquipment';
 import { roomZones, type ZoneId } from './room-data';
 
 interface RoomModelProps {
+  signals: RoomSignals;
+  reducedMotion: boolean;
   selected: ZoneId | null;
   showWalls: boolean;
   showFloorGrid: boolean;
@@ -14,6 +18,8 @@ interface RoomModelProps {
 }
 
 export default function RoomModel({
+  signals,
+  reducedMotion,
   selected,
   showWalls,
   showFloorGrid,
@@ -25,6 +31,19 @@ export default function RoomModel({
       <RoomArchitecture showWalls={showWalls} showFloorGrid={showFloorGrid} />
 
       <SurgicalEquipment selected={selected} onSelect={onSelect} />
+
+      {(['implants', 'nurse', 'documentation'] as const).map((id) => {
+        const zone = roomZones.find((item) => item.id === id)!;
+
+        return (
+          <RoomSignal
+            key={id}
+            position={[zone.position[0], 0, zone.position[2]]}
+            signal={signals[id]}
+            reducedMotion={reducedMotion}
+          />
+        );
+      })}
 
       {showHotspots &&
         roomZones.map((zone) => (
@@ -43,7 +62,12 @@ export default function RoomModel({
                 height: 30,
                 borderRadius: '50%',
                 border: '2px solid white',
-                background: selected === zone.id ? '#111111' : zone.color,
+                background:
+                  selected === zone.id
+                    ? '#111111'
+                    : signals[zone.id].status === 'idle'
+                      ? zone.color
+                      : signals[zone.id].color,
                 color: '#ffffff',
                 boxShadow: '0 3px 12px #00000025',
                 fontFamily: 'IBM Plex Mono, monospace',
