@@ -1,3 +1,4 @@
+import { addRelayTwiML, relayEnabled } from './conversation-relay.mjs';
 import { submitTelephoneProposal } from './bridge-client.mjs';
 import { validateTelephoneCall } from './bridge-client.mjs';
 import { redeemTelephoneCode } from './bridge-client.mjs';
@@ -127,6 +128,12 @@ app.post('/twilio/pair', async (req, res) => {
     }
 
     console.log('[Telephone] Pairing code accepted');
+
+    if (relayEnabled()) {
+      addRelayTwiML(response, req.body.CallSid);
+      response.hangup();
+      return respond(res, response);
+    }
 
     const gather = response.gather({
       input: ['speech'],
