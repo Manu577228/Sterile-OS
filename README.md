@@ -1,21 +1,50 @@
-# sterile.os — Phase 1 foundation
-White-first surgical workflow simulation. Not for clinical use. Synthetic data only.
+# STERILE OS — Voice-first surgical workflow simulation
 
-## Run locally
-Node 22 and npm required.
+**AI proposes. Humans authorize. The system executes.**
+
+A synthetic surgical operations workspace for the Twilio Voice AI Hackathon, Track 1 (Voice AI Agent). Nova turns spoken documentation and staff coordination requests into structured proposals. The authenticated dashboard remains the decision boundary. This is a demonstration, not a medical device or clinical system. Never enter real patient information.
+
+## Product
+
+- Surgical Command Center, interactive 3D Anatomical Studio and virtual Operating Room.
+- Implant Ledger: capture, correct, verify and document synthetic records.
+- Nova: Groq-backed intent extraction, browser audio, six-digit telephone pairing, signed Twilio Voice webhooks and opt-in ConversationRelay.
+- Team Dispatch and Communications: approved staff review requests, persistent notification outbox, mock transport and opt-in Twilio SMS delivery tracking.
+- Better Auth, role-based permissions, revision checks, audit history, Neon PostgreSQL and authenticated workspace synchronization.
+
+## Architecture
+
+React / TypeScript / Vite / Three.js frontend → Express / Socket.IO backend → deterministic transaction engine → PostgreSQL. ConversationRelay exchanges speech transcripts and validated text replies over a signed WebSocket. Nova stages proposals through the authenticated internal bridge; only authorized dashboard approval executes transactions. A separate, consent-scoped worker can send generic synthetic SMS notifications and record signed provider delivery statuses.
+
+## Start locally
+
+Node 22 and npm required. From the repository root:
 
 ```sh
-npm install
+npm ci
+npm run build
 npm test
-npm run dev
+npm run dev:memory
 ```
-Open http://localhost:5173. API: http://localhost:4000/health. Optional: copy `.env.example` to `.env` and configure Neon DATABASE_URL for readiness checks. The demo itself intentionally uses memory; restart clears records. Do not enter actual patient data or expose this unauthenticated development server publicly.
 
-## Try the workflow
-Capture size 4, verify, correct to size 5, verify again, attempt confirmation (blocked), dispatch a simulated request, acknowledge it. Open interactive 3D to inspect generic illustrative geometry. Reset and capture size 4, verify and confirm to demonstrate the non-conflict path. The rules are fictional and do not establish suitability of any device.
+In another terminal: `npm run dev -w @sterile/web`. Open http://localhost:5173. API health: http://localhost:4000/health. Memory mode is a local-only simulation. For the authenticated PostgreSQL deployment, use the existing environment and database migration scripts. Do not expose local simulation publicly or commit secrets.
 
-## Status
-Implemented source: React/Vite dashboard, Express API, Socket.IO event sync, shared pure state transition engine, three core tests, initial generic Three.js scene, optional Neon connectivity check, proposed SQL schema. No real voice, SMS, LLM, durable persistence, authentication, production idempotency, or deployment yet. Three fonts initially; remaining fonts and screens are deferred. Full dependency install and frontend/backend build not verified in the authoring environment. No dependency lockfile generated. npm workspaces chosen for initial simplicity; migration to pnpm/Turborepo is optional.
+## Judge walkthrough (synthetic data only)
 
-## Next quality gate
-Install dependencies, run full build, inspect dashboard in browser, test WebSocket reconnect and API validation, then implement Neon-backed atomic transactions and authentication before public deployment. Next integrate Twilio Conversation Relay and xAI Grok (usage-based) with optional Groq adapter. Render cold-start readiness and actual hackathon compliance remain to be tested.
+1. Sign in as a demo surgeon and open the Command Center.
+2. Pair a call using the short-lived six-digit dashboard code.
+3. Ask Nova to capture size 4, lot 8842-A. Review and approve the staged proposal; verify the ledger.
+4. Correct to size 5, lot 8849-B and verify. The fictional catalog raises a review requirement; confirmation is blocked.
+5. Request staff review via Nova and approve dispatch. If the scoped SMS demo worker is enabled, a consenting configured recipient receives a generic reminder.
+6. Inspect the Communications delivery state and acknowledge the request as a demo nurse. SMS receipt itself is never authorization.
+
+## Twilio and deployment
+
+- [ConversationRelay configuration and live test runbook](docs/conversation-relay.md)
+- [SMS setup, migration and safe delivery runbook](docs/twilio-sms.md)
+- [Vercel frontend configuration](vercel.json); backend: https://sterile-os.onrender.com/health
+- Keep both new Twilio feature flags disabled until account upgrade, configuration, migration and validation are complete.
+
+## Verification boundaries
+
+Source implementation is present. Unit tests and the full build must pass before release. Live ConversationRelay, telephone latency, SMS sender/destination eligibility, production database migration and end-to-end provider delivery require separate verification. Current telephone call context is intentionally limited; validated replies are emitted as text frames, not unvalidated incremental model JSON. SMS is a controlled single-recipient demo with a durable attempt cap, no automatic retry of uncertain submissions, and no inbound acknowledgement. This prototype is not production clinical software.

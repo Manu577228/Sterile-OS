@@ -148,6 +148,29 @@ export function createTelephoneBridge(
   });
 
 
+  // Read-only, minimal status; identity and workspace are resolved server-side.
+  router.post('/status', async (req, res, next) => {
+    if (!authorization || !repository) return res.sendStatus(503);
+    if (!req.is('application/json')) return res.sendStatus(415);
+    const body = req.body;
+    if (!body || typeof body !== 'object' || Array.isArray(body) ||
+        Object.keys(body).length !== 1 || typeof body.callSid !== 'string' ||
+        !/^CA[a-fA-F0-9]{32}$/.test(body.callSid)) return res.sendStatus(400);
+    try {
+      const actor = await authorizeTelephoneCall(body.callSid, authorization);
+      if (!actor) return res.sendStatus(401);
+      const state = await repository.get(actor.workspaceId);
+      if (!state) return res.sendStatus(404);
+      const current = await authorizeTelephoneCall(body.callSid, authorization);
+      if (!current || current.userId !== actor.userId || current.workspaceId !== actor.workspaceId ||
+          current.sessionId !== actor.sessionId || current.role !== actor.role) return res.sendStatus(401);
+      return res.json({
+        draftStatus: state.draft?.status ?? 'none',
+        pendingRequests: Math.max(0, state.requests - state.acknowledged),
+      });
+    } catch (error) { next(error); }
+  });
+
   // TELEPHONE_PROPOSAL_BRIDGE_V1
 
   router.post('/proposal', async (req, res, next) => {

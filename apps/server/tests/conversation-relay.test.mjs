@@ -75,3 +75,32 @@ test('interruption during staging cannot execute or falsely say it was canceled'
   assert.equal(f.sent.length,0);await f.session.receive(prompt('what now'));
   assert.match(f.sent.map(f=>f.token).join(''),/proposal was prepared/);
 });
+
+test('call cleanup revokes a consumed binding exactly once',async()=>{
+  const calls=[];const f=fixture({onFinish:id=>calls.push(id)});
+  await f.session.receive(setup);f.session.finish();f.session.finish();
+  assert.deepEqual(calls,[sid]);
+});
+test('invalid setup cannot revoke another call binding',async()=>{
+  const calls=[];const f=fixture({onFinish:id=>calls.push(id)});
+  await f.session.receive({...setup,customParameters:{relayTicket:'bad'}});
+  f.session.finish();assert.deepEqual(calls,[]);
+});
+test('latest final prompt is processed after interrupting a busy classification',async()=>{
+  let entered;const first=new Promise(r=>{entered=r;});
+  let count=0;
+  const f=fixture({interpret:(speech,{signal})=>{
+    if(++count===1){entered();return new Promise((_,reject)=>signal.addEventListener('abort',()=>reject(Error('aborted')),{once:true}));}
+    return Promise.resolve(capture);
+  }});
+  await f.session.receive(setup);const running=f.session.receive(prompt('old capture'));
+  await first;await f.session.receive({type:'interrupt'});
+  await f.session.receive(prompt('capture size 4 lot 8842-A'));await running;
+  assert.equal(count,2);assert.equal(f.staged.length,1);
+});
+test('authorized status query uses read-only status provider and never stages',async()=>{
+  const reads=[];const f=fixture({readStatus:async id=>{reads.push(id);return 'Synthetic record: review required.';}});
+  await f.session.receive(setup);await f.session.receive(prompt('status'));
+  assert.deepEqual(reads,[sid]);assert.equal(f.staged.length,0);
+  assert.match(f.sent.map(f=>f.token).join(''),/review required/);
+});

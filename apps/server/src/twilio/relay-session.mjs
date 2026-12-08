@@ -21,11 +21,16 @@ export function textFrames(message) {
 }
 
 export function createRelaySession({ accountSid, consumeTicket, validateCall, interpret,
-  stage, format, send, close, maxTurns = 8, now = Date.now }) {
+  stage, format, send, close, onFinish = () => {}, readStatus, maxTurns = 8, now = Date.now }) {
   let callSid = null, phase = 'new', generation = 0, turns = 0;
-  let busy = false, lastOutcome = null, staged = false;
+  let busy = false, lastOutcome = null, staged = false, abort = null;
+  let queued = null, bound = false;
   const started = now();
-  const finish = () => { phase = 'closed'; generation++; };
+  const finish = () => {
+    if (phase === 'closed') return;
+    phase = 'closed'; generation++; queued = null; abort?.abort();
+    if (bound) { bound = false; onFinish(callSid); }
+  };
   const terminate = () => { finish(); close(); };
   const current = g => phase === 'ready' && generation === g;
   const say = (message, g) => {
@@ -38,7 +43,7 @@ export function createRelaySession({ accountSid, consumeTicket, validateCall, in
 
   async function receive(message) {
     if (phase === 'closed' || !message || typeof message !== 'object') return;
-    if (now() - started > 15 * 60 * 1000) { terminate(); return; }
+    if (now() - started > 10 * 60 * 1000) { terminate(); return; }
     if (message.type === 'setup') {
       if (phase !== 'new' || message.accountSid !== accountSid ||
           typeof message.callSid !== 'string' || !callPattern.test(message.callSid) ||
@@ -47,6 +52,7 @@ export function createRelaySession({ accountSid, consumeTicket, validateCall, in
       }
       phase = 'authenticating';
       callSid = message.callSid;
+      bound = true;
       try {
         const ok = await validateCall(callSid);
         if (phase !== 'authenticating') return;
@@ -58,6 +64,8 @@ export function createRelaySession({ accountSid, consumeTicket, validateCall, in
     if (message.type === 'interrupt') {
       // Stop stale speech or interpretation; a proposal already submitted may remain pending.
       generation++;
+      queued = null;
+      abort?.abort();
       return;
     }
     if (message.type !== 'prompt' || message.last !== true || phase !== 'ready') return;
@@ -65,12 +73,14 @@ export function createRelaySession({ accountSid, consumeTicket, validateCall, in
     const g = ++generation;
     if (!speech || speech.length > 1000) { say('Please speak one short instruction.', g); return; }
     if (busy) {
-      say('The previous instruction is still being checked. Please review your dashboard and repeat your request in a moment.', g);
+      queued = message;
+      abort?.abort();
       return;
     }
     if (turns >= maxTurns) { say('The demo call limit has been reached. Please hang up and pair again.', g); return; }
     turns++;
     busy = true;
+    abort = new AbortController();
     try {
       const authorized = await validateCall(callSid);
       if (!current(g)) return;
@@ -78,6 +88,11 @@ export function createRelaySession({ accountSid, consumeTicket, validateCall, in
       // Deliberately bounded conversational context: no implicit execution or stale parameter reuse.
       const normalized = speech.toLowerCase().replace(/[?.!]+$/g, '').trim();
       if (/^(what (now|next|happened|did you do)|did you (save|change) it|status|what is the status)$/.test(normalized)) {
+        if (readStatus && /^(status|what is the status)$/.test(normalized)) {
+          const summary = await readStatus(callSid);
+          say(summary + ' ' + guidance, g);
+          return;
+        }
         say(staged ? 'A proposal was prepared earlier in this call. ' + guidance :
           lastOutcome === 'clarify' ? 'Please repeat one complete instruction, with size and lot when needed.' :
           'Nova is ready for synthetic documentation instructions. ' + guidance, g);
@@ -88,12 +103,13 @@ export function createRelaySession({ accountSid, consumeTicket, validateCall, in
         say('No new instruction was submitted. ' + (staged ? 'Reject any pending proposal on your dashboard if you no longer want it.' : 'Please speak a new complete instruction.'), g);
         return;
       }
-      const intent = await interpret(speech);
+      const intent = await interpret(speech, { signal: abort.signal });
       if (!current(g)) return;
       if (!intent || typeof intent.intent !== 'string') throw new Error('INVALID_INTENT');
       lastOutcome = intent.intent;
       if (!actions.has(intent.intent)) {
-        say(intent.intent === 'query_status' ? 'Nova is ready. ' + guidance : format(intent), g);
+        const summary = intent.intent === 'query_status' && readStatus ? await readStatus(callSid) : null;
+        say(summary ? summary + ' ' + guidance : intent.intent === 'query_status' ? 'Nova is ready. ' + guidance : format(intent), g);
         return;
       }
       // Recheck after the model returns. The bridge also reauthorizes and validates revision/role.
@@ -109,7 +125,11 @@ export function createRelaySession({ accountSid, consumeTicket, validateCall, in
       }
     } catch {
       say('Intelligence is temporarily unavailable. Check your dashboard for any pending proposal before retrying.', g);
-    } finally { busy = false; }
+    } finally {
+      busy = false; abort = null;
+      const next = queued; queued = null;
+      if (next && phase === 'ready') await receive(next);
+    }
   }
   return { receive, finish, isReady: () => phase === 'ready' };
 }
