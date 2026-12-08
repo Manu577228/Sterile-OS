@@ -1,14 +1,15 @@
 <p align="center"><img src="docs/assets/readme-showcase/hero.svg" width="100%" alt="STERILE OS — voice-first surgical workflow simulation, by Manu Bharadwaj."></p>
 
 <h1 align="center">STERILE OS</h1>
-<h3 align="center">The operating system for the spoken workflow.</h3>
+<h3 align="center"><i>Voice-first surgical intelligence. Human-authorized by design.</i></h3>
+<p align="center">An accountable surgical workflow simulation powered by Twilio Voice, ConversationRelay, SMS, Groq and Neon PostgreSQL.</p>
 <p align="center"><b>AI proposes. Humans authorize. The system executes.</b></p>
 <p align="center"><img src="apps/web/public/nova/nova.webp" width="110" alt="Nova, the STERILE OS voice assistant"></p>
 <p align="center">Designed and built by <a href="https://github.com/Manu577228"><b>Manu Bharadwaj</b></a><br>Twilio Voice AI Hackathon · Track 1 · Synthetic workflow simulation</p>
 
 <p align="center"><a href="https://sterile-os.vercel.app/"><b>Open STERILE OS</b></a> · <a href="#judge-walkthrough">Judge walkthrough</a> · <a href="#engineering-atlas">Engineering atlas</a> · <a href="#six-language-edition">Six languages</a> · <a href="https://sterile-os.onrender.com/health">API health</a></p>
 
-<p align="center"><a href="https://github.com/Manu577228/Sterile-OS/actions/workflows/verify.yml"><img alt="GitHub build and tests" src="https://github.com/Manu577228/Sterile-OS/actions/workflows/verify.yml/badge.svg?branch=main"></a> <img alt="Twilio Voice" src="https://img.shields.io/badge/Twilio-Voice%20%2B%20Relay%20%2B%20SMS-F22F46?style=flat-square"> <img alt="Node 22" src="https://img.shields.io/badge/Node-22-12213b?style=flat-square"> <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square"> <img alt="Data" src="https://img.shields.io/badge/Data-Synthetic%20only-2563eb?style=flat-square"></p>
+<p align="center"><a href="https://github.com/Manu577228/Sterile-OS/actions/workflows/verify.yml"><img alt="Build and tests" src="https://github.com/Manu577228/Sterile-OS/actions/workflows/verify.yml/badge.svg?branch=main"></a> <img alt="Twilio Voice, Relay and SMS" src="https://img.shields.io/badge/Twilio-Voice%20%2B%20Relay%20%2B%20SMS-D71920?style=flat-square"> <img alt="Groq AI" src="https://img.shields.io/badge/AI-Groq-111111?style=flat-square"> <img alt="Neon PostgreSQL" src="https://img.shields.io/badge/Database-Neon%20PostgreSQL-111111?style=flat-square"> <img alt="TypeScript" src="https://img.shields.io/badge/Language-TypeScript-111111?style=flat-square"> <img alt="Synthetic data only" src="https://img.shields.io/badge/Scope-Synthetic%20only-D71920?style=flat-square"></p>
 
 > [!IMPORTANT]
 > **A finished feature implementation is not a clinical product or a verified live call.** The voice, approval and SMS integrations are implemented in the repository; the default CI build and test command passed on December 8, 2026. Live Twilio call/SMS verification, production migration and provider configuration are separate release gates. No patient information, clinical recommendations or real implant selection belong in this simulation.
@@ -63,6 +64,21 @@ The most important moment in STERILE OS is not when Nova understands the caller.
 <p align="center"><img src="docs/assets/readme-showcase/section-02.svg" width="100%" alt="02 — SYSTEM ARCHITECTURE: Voice, intelligence, human approval and committed state"></p>
 
 ## System architecture
+
+<details>
+<summary><b>Visual intelligence — typography and motion</b></summary>
+
+| Role | Typeface | Treatment |
+| --- | --- | --- |
+| Display headings | DejaVu Serif / Georgia | Bold editorial titles |
+| Supporting text | DejaVu Serif / Georgia | Italic explanatory notes |
+| Component labels | DejaVu Sans / Arial | Bold, legible architecture nodes |
+| Technical metadata | DejaVu Sans Mono / Courier New | Monospaced identifiers and annotations |
+| Connecting lines | Signal red | Animated pulses, black and white canvas |
+
+The 4K GIFs rasterize the vector sources with the DejaVu type family installed by CI. SVG previews use available local fonts and fallbacks. Each diagram retains a static vector source for zooming and accessibility.
+
+</details>
 
 ![System architecture — voice and browser paths converge at human authorization](docs/assets/architecture/system-architecture.gif)
 
