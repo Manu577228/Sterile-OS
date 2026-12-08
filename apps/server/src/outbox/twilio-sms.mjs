@@ -17,11 +17,11 @@ export class SmsRepository {
           JOIN sterile.staff_requests q ON q.id::text = o.payload ->> 'requestId'
           WHERE o.transport = 'mock' AND o.status = 'pending' AND o.attempts = 0
             AND o.event_type = 'staff.review_requested' AND o.payload ->> 'synthetic' = 'true'
-            AND q.session_id = $1::uuid AND o.payload ->> 'sessionId' = $1
+            AND q.session_id = ($1::text)::uuid AND o.payload ->> 'sessionId' = $1::text
             AND q.status = 'pending' AND o.created_at >= $2::timestamptz
             AND o.available_at <= clock_timestamp()
             AND (SELECT count(*) FROM sterile.outbox_events x
-              WHERE x.transport = 'twilio_sms' AND x.payload ->> 'sessionId' = $1) < 5
+              WHERE x.transport = 'twilio_sms' AND x.payload ->> 'sessionId' = $1::text) < 5
           ORDER BY o.created_at, o.id FOR UPDATE OF o SKIP LOCKED LIMIT 1
         )
         UPDATE sterile.outbox_events o SET transport='twilio_sms', status='processing',
@@ -99,7 +99,7 @@ export function startTwilioSms(app, pool) {
     if (!req.is('application/x-www-form-urlencoded') || !uuidPattern.test(req.params.id) ||
         req.originalUrl !== '/twilio/sms/status/' + req.params.id ||
         !signature || !twilio.validateRequest(config.authToken,signature,config.origin+req.originalUrl,req.body) ||
-        req.body.AccountSid !== config.accountSid) return res.sendStatus(403);
+        req.body?.AccountSid !== config.accountSid) return res.sendStatus(403);
     const state = normalizeSmsState(req.body.MessageStatus);
     const sid = req.body.MessageSid;
     if (!state || !smsSidPattern.test(typeof sid === 'string' ? sid : '')) return res.sendStatus(400);
