@@ -17,6 +17,18 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
 
 const { app, server, io, pool, persistenceMode } = bootstrap();
 
+let closeSms: (() => void) | undefined;
+if (process.env.ENABLE_TWILIO_SMS === 'true') {
+  if (process.env.RENDER !== 'true' || process.env.ENABLE_AUTH !== 'true' ||
+      persistenceMode !== 'postgres' || !pool || simulationEnabled()) {
+    throw new Error('SMS requires hosted authenticated PostgreSQL');
+  }
+  const smsModule: { startTwilioSms: (app: typeof import('express').application, pool: NonNullable<typeof pool>) => () => void } =
+    await import(new URL('../src/outbox/twilio-sms.mjs', import.meta.url).href);
+  closeSms = smsModule.startTwilioSms(app, pool);
+  console.log('Opt-in synthetic SMS demo worker enabled');
+}
+
 let closeRelay: (() => void) | undefined;
 if (process.env.ENABLE_CONVERSATION_RELAY === 'true' &&
     (process.env.RENDER !== 'true' || process.env.ENABLE_TWILIO !== 'true')) {
@@ -63,6 +75,7 @@ function shutdown() {
   if (shuttingDown) return;
 
   shuttingDown = true;
+  closeSms?.();
   closeRelay?.();
 
   io.close(() => {

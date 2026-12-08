@@ -119,6 +119,7 @@ export class PostgresLedgerReader implements LedgerReader {
               'eventType', o.event_type,
               'status', o.status,
               'transport', o.transport,
+              'smsState', to_jsonb(o) ->> 'sms_state',
               'attempts', o.attempts,
               'availableAt', o.available_at,
               'lockedUntil', o.locked_until,
