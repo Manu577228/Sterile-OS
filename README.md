@@ -55,7 +55,7 @@ The most important moment in STERILE OS is not when Nova understands the caller.
 | Interrupted speech may race the next request | Generation invalidation and cancellation suppress stale interpretation and speech |
 | Dashboard is only a visualization | The dashboard is the human approval and audit boundary |
 
-![Illustrated trace of paired voice input becoming a validated proposal](docs/assets/architecture/voice-to-proposal.svg)
+![Illustrated trace of paired voice input becoming a validated proposal](docs/assets/architecture/voice-to-proposal.gif)
 
 [4K vector source](docs/assets/architecture/voice-to-proposal.svg)
 ![Illustrated fictional discrepancy path: capture, correction, verification and blocked confirmation](docs/assets/readme-showcase/discrepancy-trace.svg)
@@ -64,7 +64,7 @@ The most important moment in STERILE OS is not when Nova understands the caller.
 
 ## System architecture
 
-![System architecture — voice and browser paths converge at human authorization](docs/assets/architecture/system-architecture.svg)
+![System architecture — voice and browser paths converge at human authorization](docs/assets/architecture/system-architecture.gif)
 
 [4K vector source](docs/assets/architecture/system-architecture.svg)
 
@@ -237,7 +237,7 @@ A six-digit code expires after two minutes, and a successfully redeemed call bin
 
 ### 5. Interruption-aware turn scheduling
 
-![Illustrative interruption and replacement prompt trace](docs/assets/architecture/interruption-handling.svg)
+![Illustrative interruption and replacement prompt trace](docs/assets/architecture/interruption-handling.gif)
 
 [4K vector source](docs/assets/architecture/interruption-handling.svg)
 
@@ -247,7 +247,7 @@ The latest final prompt can replace an in-flight classification. An AbortControl
 
 ### 6. Durable outbox and bounded delivery
 
-![Illustrated notification outbox and delivery status trace](docs/assets/architecture/sms-lifecycle.svg)
+![Illustrated notification outbox and delivery status trace](docs/assets/architecture/sms-lifecycle.gif)
 
 [4K vector source](docs/assets/architecture/sms-lifecycle.svg)
 
