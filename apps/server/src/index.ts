@@ -23,7 +23,7 @@ if (process.env.ENABLE_TWILIO_SMS === 'true') {
       persistenceMode !== 'postgres' || !pool || simulationEnabled()) {
     throw new Error('SMS requires hosted authenticated PostgreSQL');
   }
-  const smsModule: { startTwilioSms: (app: typeof import('express').application, pool: NonNullable<typeof pool>) => () => void } =
+  const smsModule: { startTwilioSms: (app: import('express').Express, pool: NonNullable<typeof pool>) => () => void } =
     await import(new URL('../src/outbox/twilio-sms.mjs', import.meta.url).href);
   closeSms = smsModule.startTwilioSms(app, pool);
   console.log('Opt-in synthetic SMS demo worker enabled');
