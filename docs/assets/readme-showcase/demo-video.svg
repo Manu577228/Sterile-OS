@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="330" viewBox="0 0 1280 330" role="img" aria-labelledby="title desc">
+<title id="title">Watch the STERILE OS product demo</title>
+<desc id="desc">Three-minute illustrative product walkthrough. Click the banner to watch the video on Google Drive.</desc>
+<rect x="1" y="1" width="1278" height="328" rx="16" fill="#fff" stroke="#111" stroke-width="2"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="44" y="29" width="10" height="10" rx="2" fill="#d71920"/>
+<text x="66" y="40" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" letter-spacing="2" font-weight="700" fill="#444">STERILE.OS / PRODUCT FILM / 01</text>
+<text x="1234" y="40" text-anchor="end" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="12" letter-spacing="1.5" font-weight="700" fill="#444">TWILIO VOICE AI HACKATHON</text>
+<path d="M44 58H1236" stroke="#111"/>
+<text x="44" y="116" font-family="DejaVu Serif, Georgia, serif" font-size="50" font-weight="700" fill="#111" letter-spacing="-1">Watch the demo.</text>
+<text x="46" y="151" font-family="DejaVu Serif, Georgia, serif" font-style="italic" font-size="22" fill="#444">From conversation to coordination.</text>
+<text x="46" y="191" font-size="15" fill="#333">Nova AI  /  Twilio Voice + Relay  /  Human approval  /  SMS</text>
+<rect x="44" y="217" width="338" height="54" rx="6" fill="#111"/>
+<circle cx="72" cy="244" r="15" fill="#d71920"/>
+<path d="M68 236L80 244L68 252Z" fill="#fff"/>
+<text x="98" y="250" font-size="16" font-weight="700" fill="#fff">PLAY ON GOOGLE DRIVE</text>
+<path d="M349 249L360 238M350 238H360V248" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="765" y="77" width="471" height="194" rx="10" fill="#111"/>
+<g stroke="#777" opacity=".24" stroke-width=".7"><path d="M785 103H1216M785 130H1216M785 157H1216M785 184H1216M785 211H1216M785 238H1216"/><path d="M810 88V258M850 88V258M890 88V258M930 88V258M970 88V258M1010 88V258M1050 88V258M1090 88V258M1130 88V258M1170 88V258M1210 88V258"/></g>
+<g stroke="#d71920" stroke-width="3" stroke-linecap="round"><path d="M839 111v10"/><path d="M848 92.5v47"/><path d="M857 101v30"/><path d="M866 106v20"/><path d="M875 108.5v15"/><path d="M884 110.5v11"/><path d="M893 100.5v31"/><path d="M902 98.5v35"/><path d="M911 102.5v27"/><path d="M920 90v52"/><path d="M929 106.5v19"/><path d="M938 99v34"/><path d="M947 104.5v23"/><path d="M956 111v10"/><path d="M965 104v24"/><path d="M974 106v20"/><path d="M983 97.5v37"/><path d="M992 93v46"/><path d="M1001 107.5v17"/><path d="M1010 93.5v45"/><path d="M1019 105v22"/><path d="M1028 107v18"/><path d="M1037 109.5v13"/><path d="M1046 110.5v11"/><path d="M1055 96.5v39"/><path d="M1064 100v32"/><path d="M1073 99v34"/><path d="M1082 91.5v49"/><path d="M1091 110v12"/><path d="M1100 101v30"/><path d="M1109 108v16"/><path d="M1118 109.5v13"/><path d="M1127 100.5v31"/></g>
+<circle cx="1000" cy="179" r="43" fill="#d71920"/>
+<circle cx="1000" cy="179" r="51" stroke="#fff" stroke-width="1" opacity=".45" fill="none"/>
+<path d="M989 161L1018 179L989 197Z" fill="#fff"/>
+<text x="790" y="248" font-family="DejaVu Sans Mono, Courier New, monospace" font-weight="700" font-size="12" fill="#fff">PRODUCT WALKTHROUGH</text>
+<text x="1212" y="248" font-family="DejaVu Sans Mono, Courier New, monospace" text-anchor="end" font-weight="700" font-size="12" fill="#fff">~03:00 / HD</text>
+<path d="M44 287H1236" stroke="#111"/>
+<text x="44" y="310" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="11" letter-spacing="1" font-weight="700" fill="#444">AI PROPOSES. HUMANS AUTHORIZE. SYSTEM EXECUTES.</text>
+<text x="1236" y="310" text-anchor="end" font-family="DejaVu Sans Mono, Courier New, monospace" font-size="11" letter-spacing="1" fill="#444">ILLUSTRATIVE DEMONSTRATION / SYNTHETIC DATA</text>
+</g></svg>

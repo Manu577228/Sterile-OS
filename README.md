@@ -7,12 +7,20 @@
 <p align="center"><img src="apps/web/public/nova/nova.webp" width="110" alt="Nova, the STERILE OS voice assistant"></p>
 <p align="center">Designed and built by <a href="https://github.com/Manu577228"><b>Manu Bharadwaj</b></a><br>Twilio Voice AI Hackathon · Track 1 · Synthetic workflow simulation</p>
 
-<p align="center"><a href="https://sterile-os.vercel.app/"><b>Open STERILE OS</b></a> · <a href="#judge-walkthrough">Judge walkthrough</a> · <a href="#engineering-atlas">Engineering atlas</a> · <a href="#six-language-edition">Six languages</a> · <a href="https://sterile-os.onrender.com/health">API health</a></p>
+<p align="center"><a href="https://sterile-os.vercel.app/"><b>Open STERILE OS</b></a> · <a href="#product-demo">Watch demo</a> · <a href="#judge-walkthrough">Judge walkthrough</a> · <a href="#engineering-atlas">Engineering atlas</a> · <a href="#six-language-edition">Six languages</a> · <a href="https://sterile-os.onrender.com/health">API health</a></p>
 
 <p align="center"><a href="https://github.com/Manu577228/Sterile-OS/actions/workflows/verify.yml"><img alt="Build and tests" src="https://github.com/Manu577228/Sterile-OS/actions/workflows/verify.yml/badge.svg?branch=main"></a> <img alt="Twilio Voice, Relay and SMS" src="https://img.shields.io/badge/Twilio-Voice%20%2B%20Relay%20%2B%20SMS-D71920?style=flat-square"> <img alt="Groq AI" src="https://img.shields.io/badge/AI-Groq-111111?style=flat-square"> <img alt="Neon PostgreSQL" src="https://img.shields.io/badge/Database-Neon%20PostgreSQL-111111?style=flat-square"> <img alt="TypeScript" src="https://img.shields.io/badge/Language-TypeScript-111111?style=flat-square"> <img alt="Synthetic data only" src="https://img.shields.io/badge/Scope-Synthetic%20only-D71920?style=flat-square"></p>
 
 > [!IMPORTANT]
 > **A finished feature implementation is not a clinical product or a verified live call.** The voice, approval and SMS integrations are implemented in the repository; the default CI build and test command passed on December 8, 2026. Live Twilio call/SMS verification, production migration and provider configuration are separate release gates. No patient information, clinical recommendations or real implant selection belong in this simulation.
+
+## Product demo
+
+<p align="center"><a href="https://drive.google.com/file/d/1iTUBhvpwl0gY4h4G3aaU8mRHXBICM4EE/view?usp=drive_link"><img src="docs/assets/readme-showcase/demo-video.svg" width="100%" alt="Watch the STERILE OS product demonstration on Google Drive"></a></p>
+
+<p align="center"><a href="https://drive.google.com/file/d/1iTUBhvpwl0gY4h4G3aaU8mRHXBICM4EE/view?usp=drive_link"><b>Watch the three-minute product demo on Google Drive</b></a></p>
+
+The video illustrates the intended Nova, telephone pairing, human-approval and SMS workflow with synthetic data. Live Twilio provider validation remains pending.
 
 ## One principle. Six languages.
 
