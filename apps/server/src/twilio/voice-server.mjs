@@ -1,5 +1,6 @@
 import { addRelayTwiML, relayEnabled } from './conversation-relay.mjs';
 import { submitTelephoneProposal } from './bridge-client.mjs';
+import { readTelephoneStatus } from './bridge-client.mjs';
 import { validateTelephoneCall } from './bridge-client.mjs';
 import { redeemTelephoneCode } from './bridge-client.mjs';
 import { interpretTelephoneSpeech, formatTelephoneResponse } from './telephone-intelligence.mjs';
@@ -251,7 +252,7 @@ app.post('/twilio/speech', async (req, res) => {
     ].includes(result.intent);
 
     if (!actionable) {
-      message = formatTelephoneResponse(result);
+      message = result.intent === 'query_status' ? await readTelephoneStatus(callSid) : formatTelephoneResponse(result);
     } else {
       const proposal = await submitTelephoneProposal(
         callSid,

@@ -1,5 +1,6 @@
 import dotenv from 'dotenv';
 
+import { pairingStore } from './twilio/pairing-store.js';
 import { bootstrap } from './bootstrap.js';
 import { simulationEnabled } from './security/simulation-identity.js';
 
@@ -44,9 +45,9 @@ if (process.env.RENDER === 'true' && process.env.ENABLE_TWILIO === 'true') {
     await import(new URL('../src/twilio/voice-server.mjs', import.meta.url).href);
   const voiceApp = voiceModule.createTelephoneVoiceApp();
   if (process.env.ENABLE_CONVERSATION_RELAY === 'true') {
-    const relayModule: { attachConversationRelay: (server: typeof import('node:http').Server.prototype) => () => void } =
+    const relayModule: { attachConversationRelay: (server: import('node:http').Server, revokeCall: (callSid: string) => void) => () => void } =
       await import(new URL('../src/twilio/conversation-relay.mjs', import.meta.url).href);
-    closeRelay = relayModule.attachConversationRelay(server);
+    closeRelay = relayModule.attachConversationRelay(server, (callSid) => pairingStore.revoke(callSid));
     console.log('Signed ConversationRelay WebSocket enabled');
   }
   app.use((req, res, next) => {

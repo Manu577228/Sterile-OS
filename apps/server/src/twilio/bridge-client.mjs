@@ -123,3 +123,27 @@ export async function submitTelephoneProposal(callSid, intent) {
 
   return result;
 }
+
+export async function readTelephoneStatus(callSid) {
+  const secret = process.env.TWILIO_INTERNAL_SECRET;
+  if (!secret || !/^[a-f0-9]{64}$/.test(secret) || !/^CA[a-fA-F0-9]{32}$/.test(callSid)) {
+    throw new Error('STATUS_NOT_AUTHORIZED');
+  }
+  const response = await fetch(bridgeUrl('status'), {
+    method:'POST', redirect:'error', signal:AbortSignal.timeout(1500),
+    headers:{'Content-Type':'application/json','X-Internal-Secret':secret},
+    body:JSON.stringify({callSid}),
+  });
+  if (!response.ok) throw new Error('STATUS_UNAVAILABLE');
+  const data = await response.json();
+  const statuses = new Map([
+    ['none','No current implant draft'],['draft','A draft is awaiting verification'],
+    ['review_required','The synthetic record requires review'],
+    ['pending_confirmation','The synthetic record awaits human confirmation'],
+    ['documented','The synthetic record is documented'],
+  ]);
+  if (!statuses.has(data.draftStatus) || !Number.isSafeInteger(data.pendingRequests) || data.pendingRequests < 0) {
+    throw new Error('INVALID_STATUS');
+  }
+  return statuses.get(data.draftStatus) + '. Pending staff requests: ' + data.pendingRequests + '.';
+}

@@ -74,6 +74,7 @@ export function createApplication(options: ApplicationOptions = {}) {
       origin,
     },
     maxHttpBufferSize: 16 * 1024,
+    destroyUpgrade: false,
 
     allowRequest(request, callback) {
       const requestOrigin = request.headers.origin;
@@ -85,6 +86,16 @@ export function createApplication(options: ApplicationOptions = {}) {
 
       callback(null, permitted);
     },
+  });
+
+  // Explicitly dispatch upgrade paths; Engine.IO must not destroy Relay sockets.
+  server.on('upgrade', (request, socket) => {
+    const url = request.url ?? '';
+    if (url.startsWith('/socket.io/')) return;
+    if (url === '/twilio/relay' && process.env.RENDER === 'true' &&
+        process.env.ENABLE_TWILIO === 'true' &&
+        process.env.ENABLE_CONVERSATION_RELAY === 'true') return;
+    socket.destroy();
   });
 
   if (options.auth && options.workspaceAccess && options.persistentRepository) {

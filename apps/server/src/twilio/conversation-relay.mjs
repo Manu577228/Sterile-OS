@@ -1,7 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import twilio from 'twilio';
 import { WebSocketServer, WebSocket } from 'ws';
-import { validateTelephoneCall, submitTelephoneProposal } from './bridge-client.mjs';
+import { validateTelephoneCall, submitTelephoneProposal, readTelephoneStatus } from './bridge-client.mjs';
 import { interpretTelephoneSpeech, formatTelephoneResponse } from './telephone-intelligence.mjs';
 import { createRelaySession } from './relay-session.mjs';
 
@@ -48,7 +48,7 @@ export function addRelayTwiML(response, callSid) {
   relay.parameter({ name: 'relayTicket', value: issueRelayTicket(callSid) });
 }
 
-export function attachConversationRelay(server) {
+export function attachConversationRelay(server, revokeCall = () => {}) {
   if (!relayEnabled()) return () => {};
   const origin = publicOrigin();
   const authToken = process.env.TWILIO_AUTH_TOKEN?.trim();
@@ -74,7 +74,7 @@ export function attachConversationRelay(server) {
   server.on('upgrade', onUpgrade);
   wss.on('connection', ws => {
     const session = createRelaySession({
-      accountSid, consumeTicket, validateCall: validateTelephoneCall,
+      accountSid, consumeTicket, validateCall: validateTelephoneCall, onFinish: revokeCall, readStatus: readTelephoneStatus,
       interpret: interpretTelephoneSpeech, stage: submitTelephoneProposal, format: formatTelephoneResponse,
       send(frame) {
         if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify(frame));
@@ -82,7 +82,7 @@ export function attachConversationRelay(server) {
       close() { ws.close(1008, 'Session ended'); },
     });
     const setupTimer = setTimeout(() => { if (!session.isReady()) ws.close(1008, 'Setup timeout'); }, 8000);
-    const durationTimer = setTimeout(() => ws.close(1000, 'Demo duration limit'), 15 * 60 * 1000);
+    const durationTimer = setTimeout(() => { session.finish(); ws.close(1000, 'Demo duration limit'); }, 10 * 60 * 1000);
     let alive = true;
     ws.on('pong', () => { alive = true; });
     const heartbeat = setInterval(() => {
@@ -91,13 +91,17 @@ export function attachConversationRelay(server) {
       if (ws.readyState === WebSocket.OPEN) ws.ping();
     }, 30_000);
     ws.on('message', (data, binary) => {
-      if (binary) { ws.close(1003, 'Text only'); return; }
+      if (binary) { session.finish(); ws.close(1003, 'Text only'); return; }
       let message;
       try { message = JSON.parse(data.toString()); }
-      catch { ws.close(1007, 'Invalid JSON'); return; }
-      void session.receive(message).catch(() => ws.close(1011, 'Session error'));
+      catch { session.finish(); ws.close(1007, 'Invalid JSON'); return; }
+      if (message?.type === 'error') {
+        console.warn('[Relay] Provider reported a protocol error');
+        session.finish(); ws.close(1011, 'Provider error'); return;
+      }
+      void session.receive(message).catch(() => { session.finish(); ws.close(1011, 'Session error'); });
     });
-    ws.on('error', () => ws.terminate());
+    ws.on('error', () => { session.finish(); ws.terminate(); });
     ws.on('close', () => {
       clearTimeout(setupTimer); clearTimeout(durationTimer); clearInterval(heartbeat); session.finish();
     });

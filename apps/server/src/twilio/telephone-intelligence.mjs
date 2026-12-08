@@ -14,7 +14,8 @@ const intents = [
   'unsupported'
 ];
 
-export async function interpretTelephoneSpeech(speech) {
+export async function interpretTelephoneSpeech(speech, { signal } = {}) {
+  signal?.throwIfAborted();
   const apiKey = process.env.GROQ_API_KEY?.trim();
 
   if (!apiKey) {
@@ -50,7 +51,7 @@ export async function interpretTelephoneSpeech(speech) {
       {
         method: 'POST',
         redirect: 'error',
-        signal: AbortSignal.timeout(3000),
+        signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(3000)]) : AbortSignal.timeout(3000),
         headers: {
           Authorization: `Bearer ${apiKey}`,
           'Content-Type': 'application/json'
