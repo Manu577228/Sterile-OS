@@ -68,7 +68,8 @@ export interface NotificationRecord {
   runId: string;
   eventType: string;
   status: NotificationStatus;
-  transport: 'mock';
+  transport: 'mock' | 'twilio_sms';
+  smsState?: string | null;
   attempts: number;
   availableAt: string;
   lockedUntil: string | null;

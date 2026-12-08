@@ -234,11 +234,11 @@ export default function TeamDispatchPage() {
             <h2 className="mt-4 text-xl font-semibold">Communication channel</h2>
 
             <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs font-medium text-amber-800">
-              Twilio SMS integration pending
+              Opt-in Twilio SMS
             </div>
 
             <p className="text-sm leading-relaxed text-neutral-500">
-              The request ledger is persistent. External message delivery has not been enabled yet.
+              Approved synthetic review requests may notify a configured, consenting demo recipient when the SMS worker is enabled. Acknowledge requests in the authenticated dashboard.
             </p>
           </div>
 
@@ -274,7 +274,7 @@ export default function TeamDispatchPage() {
       </section>
 
       <footer className="text-xs text-neutral-500">
-        Synthetic staff records only. No external messages sent.
+        Synthetic staff records only. SMS requires explicit server-side opt-in.
       </footer>
     </main>
   );

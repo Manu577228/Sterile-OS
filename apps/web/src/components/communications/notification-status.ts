@@ -1,6 +1,13 @@
 import type { NotificationRecord } from '@sterile/core';
 
 export function notificationLabel(record: NotificationRecord): string {
+  if (record.transport === 'twilio_sms') {
+    if (record.status === 'delivered') return 'SMS delivered';
+    if (record.status === 'failed') return record.smsState === 'unknown' ? 'SMS outcome unknown' : record.lastErrorCode === 'REQUEST_CLOSED' ? 'Suppressed' : 'SMS failed';
+    if (record.smsState === 'sent') return 'SMS sent · awaiting receipt';
+    if (record.smsState === 'accepted' || record.smsState === 'queued') return 'SMS accepted · not delivered';
+    return 'SMS submitting';
+  }
   if (record.status === 'delivered') {
     return 'Mock delivered';
   }
@@ -49,7 +56,7 @@ export function notificationTone(record: NotificationRecord): string {
 }
 
 export function isExpiredLease(record: NotificationRecord, now = Date.now()): boolean {
-  if (record.status !== 'processing' || !record.lockedUntil) {
+  if (record.transport !== 'mock' || record.status !== 'processing' || !record.lockedUntil) {
     return false;
   }
 

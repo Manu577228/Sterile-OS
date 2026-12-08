@@ -34,7 +34,7 @@ const filters = [
   { value: 'all', label: 'All notifications' },
   { value: 'pending', label: 'Queued' },
   { value: 'processing', label: 'Processing' },
-  { value: 'delivered', label: 'Mock delivered' },
+  { value: 'delivered', label: 'Delivered' },
   { value: 'failed', label: 'Failed / suppressed' },
 ];
 
@@ -99,7 +99,8 @@ export default function CommunicationsPage() {
 
   const processing = records.filter((record) => record.status === 'processing').length;
 
-  const mockDelivered = records.filter((record) => record.status === 'delivered').length;
+  const mockDelivered = records.filter((record) => record.transport === 'mock' && record.status === 'delivered').length;
+  const smsDelivered = records.filter((record) => record.transport === 'twilio_sms' && record.status === 'delivered').length;
 
   const expired = records.filter((record) => isExpiredLease(record, now)).length;
 
@@ -163,7 +164,7 @@ export default function CommunicationsPage() {
           tone="success"
         />
 
-        <LedgerMetric label="External SMS" value="00" description="External transport disabled" />
+        <LedgerMetric label="SMS delivered" value={ledger ? smsDelivered : "—"} description="Provider-confirmed receipts" />
       </section>
 
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-neutral-200 bg-white p-4">
@@ -322,7 +323,8 @@ export default function CommunicationsPage() {
                   ['Created', formatLedgerDate(selected.createdAt)],
                   ['Available', formatLedgerDate(selected.availableAt)],
                   ['Lease expires', formatLedgerDate(selected.lockedUntil)],
-                  ['Mock completed', formatLedgerDate(selected.deliveredAt)],
+                  ['Delivered at', formatLedgerDate(selected.deliveredAt)],
+                  ['SMS provider state', selected.smsState ?? '—'],
                   ['Receipt', selected.providerReceipt ?? '—'],
                   ['Outcome code', selected.lastErrorCode ?? '—'],
                 ].map(([label, value]) => (
@@ -361,12 +363,11 @@ export default function CommunicationsPage() {
             <h2 className="mt-4 text-xl font-semibold">Transport safety</h2>
 
             <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs font-semibold text-amber-800">
-              Mock transport only
+              Opt-in synthetic SMS / mock
             </div>
 
             <p className="text-sm leading-relaxed text-neutral-500">
-              External SMS delivery is disabled. Notification completion does not acknowledge a
-              staff request or authorize implant documentation.
+              SMS requires explicitly scoped server configuration and recipient consent. Delivery does not acknowledge a staff request or authorize implant documentation.
             </p>
           </div>
 
@@ -374,15 +375,14 @@ export default function CommunicationsPage() {
             <h2 className="m-0 text-lg font-semibold">Twilio integration</h2>
 
             <p className="text-sm leading-relaxed text-neutral-500">
-              Provider acceptance, delivery callbacks and verified inbound acknowledgements will be
-              introduced separately.
+              Provider acceptance and signed delivery callbacks are tracked separately. Acknowledgement remains in the authenticated dashboard.
             </p>
           </div>
         </aside>
       </section>
 
       <footer className="text-xs text-neutral-500">
-        Synthetic notification records only. No external messages are sent by this workspace.
+        Synthetic notifications only. SMS delivery requires explicit server-side opt-in.
       </footer>
     </main>
   );
