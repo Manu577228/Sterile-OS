@@ -1,0 +1,21 @@
+# Nova ConversationRelay (opt-in)
+
+Synthetic data only. No clinical use. This adapter keeps the current signed Twilio Gather/Say flow as the default when ENABLE_CONVERSATION_RELAY=false. No phone charges are required for the protocol unit tests.
+
+## Before receiving the promo code
+- From the repository root: npm ci; npm run build; npm test.
+- Focused protocol test: node --test apps/server/tests/conversation-relay.test.mjs.
+- Review the mock tests for authorization, interruptions, and staging.
+- No secrets should be committed.
+
+## After the promo code
+1. Redeem it and complete Twilio account upgrade/ConversationRelay onboarding. Accept the applicable AI/ML terms in the Twilio Voice console.
+2. Configure a voice-capable number for inbound POST to https://sterile-os.onrender.com/twilio/voice. Preserve the existing public trial XML only for fallback.
+3. On Render, confirm ENABLE_AUTH=true, PERSISTENCE_MODE=postgres, ENABLE_LOCAL_SIMULATION=false, ENABLE_TWILIO=true, TWILIO_PUBLIC_URL=https://sterile-os.onrender.com, valid TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_INTERNAL_SECRET (64 lowercase hex characters), DATABASE_URL, and GROQ_API_KEY. Set ENABLE_CONVERSATION_RELAY=true and deploy this branch after review.
+4. Open the hosted authenticated dashboard as a surgeon, generate a pairing code, call the configured number and enter the code. Verify signed WebSocket upgrade and setup, speak a single synthetic capture instruction (size 4, lot 8842-A), and verify that a proposal appears. Approve on dashboard and verify persisted records. Test correction, verification, blocked confirmation and nurse acknowledgement with correct role. Test interruption, invalid/expired code, stale authorization, rate limiting, unsupported requests and disconnects.
+5. Disable ENABLE_CONVERSATION_RELAY to return to Gather/Say if needed.
+
+## Boundaries
+Twilio handles transcription and speech synthesis. The adapter sends deterministic text frames only after structured Groq intent validation, not raw streamed LLM JSON. Call-local context is limited to last outcome and whether a proposal was staged; full free-form memory and incremental model generation are not implemented. Interruptions suppress stale replies and block staging that has not begun. A staging request already sent cannot be recalled, so the dashboard remains the authority and the caller is told to review or reject pending proposals. No call can directly execute a transaction. The adapter is single-instance (one-time tickets in memory), capped at 16 sockets, 8 final turns and 15 minutes per connection; real Twilio, provider latency, signature behavior and deployment still require live validation. Use only fictional data.
+
+References: https://www.twilio.com/docs/voice/conversationrelay/onboarding and https://www.twilio.com/docs/voice/conversationrelay/websocket-messages.

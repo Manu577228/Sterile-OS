@@ -17,6 +17,12 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
 
 const { app, server, io, pool, persistenceMode } = bootstrap();
 
+let closeRelay: (() => void) | undefined;
+if (process.env.ENABLE_CONVERSATION_RELAY === 'true' &&
+    (process.env.RENDER !== 'true' || process.env.ENABLE_TWILIO !== 'true')) {
+  throw new Error('ConversationRelay requires the hosted Twilio service');
+}
+
 if (process.env.RENDER === 'true' && process.env.ENABLE_TWILIO === 'true') {
   if (process.env.ENABLE_AUTH !== 'true' || persistenceMode !== 'postgres' ||
       simulationEnabled() || !/^[a-f0-9]{64}$/.test(process.env.TWILIO_INTERNAL_SECRET ?? '')) {
@@ -25,6 +31,12 @@ if (process.env.RENDER === 'true' && process.env.ENABLE_TWILIO === 'true') {
   const voiceModule: { createTelephoneVoiceApp: () => import('express').Express } =
     await import(new URL('../src/twilio/voice-server.mjs', import.meta.url).href);
   const voiceApp = voiceModule.createTelephoneVoiceApp();
+  if (process.env.ENABLE_CONVERSATION_RELAY === 'true') {
+    const relayModule: { attachConversationRelay: (server: typeof import('node:http').Server.prototype) => () => void } =
+      await import(new URL('../src/twilio/conversation-relay.mjs', import.meta.url).href);
+    closeRelay = relayModule.attachConversationRelay(server);
+    console.log('Signed ConversationRelay WebSocket enabled');
+  }
   app.use((req, res, next) => {
     if (req.path === '/twilio' || req.path.startsWith('/twilio/')) {
       voiceApp(req, res, next);
@@ -51,6 +63,7 @@ function shutdown() {
   if (shuttingDown) return;
 
   shuttingDown = true;
+  closeRelay?.();
 
   io.close(() => {
     void (async () => {

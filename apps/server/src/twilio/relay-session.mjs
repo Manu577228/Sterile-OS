@@ -1,0 +1,115 @@
+// ConversationRelay protocol logic; independent of Twilio, sockets and credentials.
+const actions = new Set(['capture','correct','verify','confirm','dispatch','acknowledge']);
+const callPattern = /^CA[a-fA-F0-9]{32}$/;
+const guidance = 'Review any pending proposal on your dashboard. No implant record is changed without authorized human approval.';
+const replies = {
+  PENDING_APPROVAL_EXISTS: 'A proposal already awaits dashboard approval. Review or reject it before making another request.',
+  INVALID_TRANSITION: 'That instruction is not valid for the current workflow state.',
+  STALE_REVISION: 'The workspace has changed. Refresh the dashboard and try again.',
+  UNAUTHORIZED_CALL: 'Your telephone authorization is no longer valid.',
+  AUTHORIZATION_CHANGED: 'Your telephone authorization has changed.',
+  CATALOG_MISMATCH: 'Those details do not match the synthetic demo catalog.',
+  ROLE_FORBIDDEN: 'Your role cannot request that operation.',
+};
+
+// Text tokens are deterministic, not raw streamed model JSON. Never speak unvalidated intent.
+export function textFrames(message) {
+  const parts = message.match(/[^.!?]+[.!?]*\s*/g) ?? [message];
+  return parts.map((token, i) => ({
+    type: 'text', token, last: i === parts.length - 1, interruptible: true,
+  }));
+}
+
+export function createRelaySession({ accountSid, consumeTicket, validateCall, interpret,
+  stage, format, send, close, maxTurns = 8, now = Date.now }) {
+  let callSid = null, phase = 'new', generation = 0, turns = 0;
+  let busy = false, lastOutcome = null, staged = false;
+  const started = now();
+  const finish = () => { phase = 'closed'; generation++; };
+  const terminate = () => { finish(); close(); };
+  const current = g => phase === 'ready' && generation === g;
+  const say = (message, g) => {
+    if (!current(g)) return;
+    for (const frame of textFrames(message)) {
+      if (!current(g)) break;
+      send(frame);
+    }
+  };
+
+  async function receive(message) {
+    if (phase === 'closed' || !message || typeof message !== 'object') return;
+    if (now() - started > 15 * 60 * 1000) { terminate(); return; }
+    if (message.type === 'setup') {
+      if (phase !== 'new' || message.accountSid !== accountSid ||
+          typeof message.callSid !== 'string' || !callPattern.test(message.callSid) ||
+          !consumeTicket(message.callSid, message.customParameters?.relayTicket)) {
+        terminate(); return;
+      }
+      phase = 'authenticating';
+      callSid = message.callSid;
+      try {
+        const ok = await validateCall(callSid);
+        if (phase !== 'authenticating') return;
+        if (!ok) { terminate(); return; }
+        phase = 'ready';
+      } catch { terminate(); }
+      return;
+    }
+    if (message.type === 'interrupt') {
+      // Stop stale speech or interpretation; a proposal already submitted may remain pending.
+      generation++;
+      return;
+    }
+    if (message.type !== 'prompt' || message.last !== true || phase !== 'ready') return;
+    const speech = typeof message.voicePrompt === 'string' ? message.voicePrompt.trim() : '';
+    const g = ++generation;
+    if (!speech || speech.length > 1000) { say('Please speak one short instruction.', g); return; }
+    if (busy) {
+      say('The previous instruction is still being checked. Please review your dashboard and repeat your request in a moment.', g);
+      return;
+    }
+    if (turns >= maxTurns) { say('The demo call limit has been reached. Please hang up and pair again.', g); return; }
+    turns++;
+    busy = true;
+    try {
+      const authorized = await validateCall(callSid);
+      if (!current(g)) return;
+      if (!authorized) { terminate(); return; }
+      // Deliberately bounded conversational context: no implicit execution or stale parameter reuse.
+      const normalized = speech.toLowerCase().replace(/[?.!]+$/g, '').trim();
+      if (/^(what (now|next|happened|did you do)|did you (save|change) it|status|what is the status)$/.test(normalized)) {
+        say(staged ? 'A proposal was prepared earlier in this call. ' + guidance :
+          lastOutcome === 'clarify' ? 'Please repeat one complete instruction, with size and lot when needed.' :
+          'Nova is ready for synthetic documentation instructions. ' + guidance, g);
+        return;
+      }
+      if (/^(cancel|stop|never mind|scratch that)$/.test(normalized)) {
+        lastOutcome = null;
+        say('No new instruction was submitted. ' + (staged ? 'Reject any pending proposal on your dashboard if you no longer want it.' : 'Please speak a new complete instruction.'), g);
+        return;
+      }
+      const intent = await interpret(speech);
+      if (!current(g)) return;
+      if (!intent || typeof intent.intent !== 'string') throw new Error('INVALID_INTENT');
+      lastOutcome = intent.intent;
+      if (!actions.has(intent.intent)) {
+        say(intent.intent === 'query_status' ? 'Nova is ready. ' + guidance : format(intent), g);
+        return;
+      }
+      // Recheck after the model returns. The bridge also reauthorizes and validates revision/role.
+      if (!await validateCall(callSid)) { if (current(g)) terminate(); return; }
+      if (!current(g)) return;
+      const result = await stage(callSid, intent);
+      if (result?.staged === true && result.executed === false) staged = true;
+      if (!current(g)) return;
+      if (result?.staged === true && result.executed === false) {
+        say('Your instruction is prepared. ' + guidance, g);
+      } else {
+        say((replies[result?.code] ?? 'The instruction could not be prepared under the current safety rules.') + ' No new record change was authorized by this call.', g);
+      }
+    } catch {
+      say('Intelligence is temporarily unavailable. Check your dashboard for any pending proposal before retrying.', g);
+    } finally { busy = false; }
+  }
+  return { receive, finish, isReady: () => phase === 'ready' };
+}
