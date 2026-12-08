@@ -1,5 +1,7 @@
 # STERILE OS — Voice-first surgical workflow simulation
 
+[**Explore the illustrated six-language showcase →**](README_SHOWCASE.md)
+
 **AI proposes. Humans authorize. The system executes.**
 
 A synthetic surgical operations workspace for the Twilio Voice AI Hackathon, Track 1 (Voice AI Agent). Nova turns spoken documentation and staff coordination requests into structured proposals. The authenticated dashboard remains the decision boundary. This is a demonstration, not a medical device or clinical system. Never enter real patient information.
