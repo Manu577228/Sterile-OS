@@ -12,7 +12,7 @@
 <p align="center"><a href="https://github.com/Manu577228/Sterile-OS/actions/workflows/verify.yml"><img alt="Build and tests" src="https://github.com/Manu577228/Sterile-OS/actions/workflows/verify.yml/badge.svg?branch=main"></a> <img alt="Twilio Voice, Relay and SMS" src="https://img.shields.io/badge/Twilio-Voice%20%2B%20Relay%20%2B%20SMS-D71920?style=flat-square"> <img alt="Groq AI" src="https://img.shields.io/badge/AI-Groq-111111?style=flat-square"> <img alt="Neon PostgreSQL" src="https://img.shields.io/badge/Database-Neon%20PostgreSQL-111111?style=flat-square"> <img alt="TypeScript" src="https://img.shields.io/badge/Language-TypeScript-111111?style=flat-square"> <img alt="Synthetic data only" src="https://img.shields.io/badge/Scope-Synthetic%20only-D71920?style=flat-square"></p>
 
 > [!IMPORTANT]
-> **A finished feature implementation is not a clinical product or a verified live call.** The voice, approval and SMS integrations are implemented in the repository; the default CI build and test command passed on December 8, 2026. Live Twilio call/SMS verification, production migration and provider configuration are separate release gates. No patient information, clinical recommendations or real implant selection belong in this simulation.
+> **Live ConversationRelay browser test calls exercised; public telephone and SMS delivery remain unvalidated.** On December 12, 2026 (IST), the deployed synthetic workspace was exercised through Twilio Client test calls, human-approved proposals and persistent cross-role coordination. Main-branch build and tests passed ([CI run 48868622879](https://github.com/Manu577228/Sterile-OS/actions/runs/48868622879)). Public-number activation, live SMS delivery and independent production migration verification remain separate release gates. No patient information, clinical recommendations or real implant selection belong in this simulation.
 
 ## Product demo
 
@@ -20,7 +20,52 @@
 
 <p align="center"><a href="https://drive.google.com/file/d/1iTUBhvpwl0gY4h4G3aaU8mRHXBICM4EE/view?usp=drive_link"><b>Watch the three-minute product demo on Google Drive</b></a></p>
 
-The video illustrates the intended Nova, telephone pairing, human-approval and SMS workflow with synthetic data. Live Twilio provider validation remains pending.
+The video illustrates the intended Nova, telephone pairing, human-approval and SMS workflow with synthetic data. The recording is illustrative; subsequent browser-based Twilio Voice and ConversationRelay tests are documented below. Public telephone and live SMS delivery have not been validated.
+
+## Live integration validation — December 12, 2026 (IST)
+
+**Tested deployment:** [Web workspace](https://sterile-os.vercel.app/) · [API health endpoint](https://sterile-os.onrender.com/health) · [Communications](https://sterile-os.vercel.app/communications). Browser-based calls were made using the Twilio Console's TwiML App test client, not a purchased public telephone number.
+
+| Capability | Observed result | Evidence type |
+| --- | --- | --- |
+| Twilio Voice / ConversationRelay | Paired browser calls exercised | Developer manual test |
+| Spoken capture and correction | Size 4 / 8842-A → size 5 / 8849-B | Manual test and ledger |
+| Phonetic lot suffixes | Alpha / Bravo accepted in tested commands | Developer manual test |
+| Human approval and synthetic verification | Latest record remains review required | Manual test and ledger |
+| Read-only status | Reports review state and pending staff count | Developer manual test |
+| Duplicate capture | Rejected when an active record exists | Developer manual test |
+| Cross-role dispatch and acknowledgement | One request acknowledged, zero pending | Dispatch dashboard |
+| Role authorization | Nurse capture request rejected | Developer manual test |
+| Pairing revocation | Active call disconnected | Developer manual test |
+| Stop instruction | No new instruction submitted; precise barge-in timing not measured | Developer manual test |
+| New simulation | Admin-created fresh workspace exercised | Developer manual test |
+| Persistent implant history | Three versions, two superseded, zero documented | Implant Ledger |
+| Durable notification job | Mock job suppressed, zero attempts, REQUEST_CLOSED | Communications dashboard |
+| Public telephone number | Not activated; provider identity review pending | External release gate |
+| Live SMS and mock delivery receipts | Zero delivered in observed run; delivery not demonstrated | External / separate test gate |
+
+### One persisted run, three independent views
+
+The developer supplied dashboard outputs at **PostgreSQL revision 6** for synthetic case SYN-0084. The same run was visible across the Implant Ledger, Team Dispatch and Communications.
+
+| Implant version | Size | Lot | State |
+| --- | --- | --- | --- |
+| V01 | 4 | 8842-A | Superseded |
+| V02 | 5 | 8849-B | Superseded |
+| V03 | 5 | 8849-B | Review required |
+
+The staff request was created at 01:37 IST and acknowledged at 01:43 IST. Its linked mock notification had `attempts=0`, no delivery receipt, and outcome `REQUEST_CLOSED`. This demonstrates durable history and suppression of an obsolete job, **not successful delivery**. Acknowledgement did not clear the synthetic conflict or authorize documentation.
+
+These are developer-observed manual tests and dashboard evidence, not independently audited production metrics. Raw actor IDs, credentials, pairing codes and provider identifiers are intentionally omitted.
+
+### Recent engineering changes
+
+- [PR #9](https://github.com/Manu577228/Sterile-OS/pull/9): normalize spoken lot formats.
+- [PR #10](https://github.com/Manu577228/Sterile-OS/pull/10) and [#11](https://github.com/Manu577228/Sterile-OS/pull/11): preserve rejection codes and improve safe voice feedback.
+- [PR #12](https://github.com/Manu577228/Sterile-OS/pull/12): phonetic recognition hints and bounded suffix normalization.
+- [PR #13](https://github.com/Manu577228/Sterile-OS/pull/13): admin-created new simulations and role-aware pairing UI.
+- [PR #14](https://github.com/Manu577228/Sterile-OS/pull/14): deterministic read-only status phrases.
+- [PR #15](https://github.com/Manu577228/Sterile-OS/pull/15): expose authenticated Communications and update deployment capability wording.
 
 ## One principle. Six languages.
 
@@ -325,7 +370,7 @@ Signed inbound voice webhooks and Relay WebSocket handshakes are distinct from t
 | 60–75s | Ask for staff review, approve dispatch | Durable action and notification outbox |
 | 75–90s | Show Communications status, then nurse acknowledgement | Delivery and acknowledgement are separate |
 
-The telephone and SMS scenes require the configured Twilio account and validated live integration. If a provider is unavailable, demonstrate the browser/synthetic flow transparently. Do not stage a mock as a real SMS or call.
+Use the existing TwiML App browser test client for the telephone scene. A purchased public number is not required for this tested path. Show actual Communications state, including suppression or queued jobs; do not imply SMS delivery. Public-number and SMS scenes require separate provider eligibility and validation.
 
 ### A complete fictional dialogue
 
@@ -396,7 +441,9 @@ The migration runner checks historical checksums. Never modify an applied migrat
 
 ### 3 — Twilio voice configuration
 
-Follow [the ConversationRelay runbook](docs/conversation-relay.md). Complete account upgrade and onboarding, configure a voice-capable number with the inbound POST webhook `https://sterile-os.onrender.com/twilio/voice`, and enable the feature flag only after prerequisites are satisfied. The backend uses signed WSS at `/twilio/relay`. Gather/Say remains the fallback when Relay is disabled.
+**Browser test path:** create or open a TwiML App with Voice Request URL `https://sterile-os.onrender.com/twilio/voice` (POST). With an eligible account and configured backend, select the Twilio Client test-call option, generate a fresh pairing code in Nova as surgeon or nurse, enter it during the call, and exercise the role-appropriate instructions. Keep human approval in the authenticated dashboard. This path was exercised with ConversationRelay enabled; public-number activation is separate.
+
+**Public-number path:** Follow [the ConversationRelay runbook](docs/conversation-relay.md). Complete account upgrade and onboarding, configure a voice-capable number with the inbound POST webhook `https://sterile-os.onrender.com/twilio/voice`, and enable the feature flag only after prerequisites are satisfied. The backend uses signed WSS at `/twilio/relay`. Gather/Say remains the fallback when Relay is disabled.
 
 ### 4 — Twilio SMS configuration
 
@@ -442,16 +489,17 @@ Use hosting secret stores for values. The [environment example](.env.example) an
 
 | Engineering evidence | Status at documented revision | Reference |
 | --- | --- | --- |
-| Main branch lockfile install | Passed | [Run 48016708595](https://github.com/Manu577228/Sterile-OS/actions/runs/48016708595) |
+| Main branch lockfile install | Passed | [Run 48868622879](https://github.com/Manu577228/Sterile-OS/actions/runs/48868622879) |
 | Full workspace build | Passed | Same CI run |
 | Default `npm test` | Passed | Same CI run |
 | ConversationRelay protocol tests | Source included in default server test glob | [Tests](apps/server/tests/conversation-relay.test.mjs) |
 | SMS worker protocol tests | Source included in default server test glob | [Tests](apps/server/tests/sms-worker.test.mjs) |
 | Dedicated database integration suite | Available; separate environment required | [Database tests](apps/server/tests/database) |
 | Dedicated AI and pairing tests | Available; scope differs from default CI command | [AI tests](apps/server/tests/ai) · [Twilio tests](apps/server/tests/twilio) |
-| Live phone and SMS delivery | Implemented source; end-to-end provider verification separate | [Relay](docs/conversation-relay.md) · [SMS](docs/twilio-sms.md) |
+| Browser Twilio Voice / ConversationRelay | Developer manual tests exercised | [Live validation](#live-integration-validation--december-12-2026-ist) |
+| Public-number calls and live SMS delivery | Implemented source; provider verification pending | [Relay](docs/conversation-relay.md) · [SMS](docs/twilio-sms.md) |
 
-Evidence revision: [e5ad8b5](https://github.com/Manu577228/Sterile-OS/commit/e5ad8b54f752cae96a4ef1cd784fde5be615dd4f). No latency percentile, medical outcome, load capacity or real delivery statistic is invented.
+CI evidence revision: [ac4e3d3](https://github.com/Manu577228/Sterile-OS/commit/ac4e3d331b35d8402e99cdbf222ba0fa703c95d2) (merged PR #15). No latency percentile, medical outcome, load capacity or real delivery statistic is invented.
 
 ### Reproduce checks
 
@@ -479,7 +527,7 @@ npm run test:database -w @sterile/server
 
 ## Six-language edition
 
-The following localized product guides cover the same implemented feature set and demo journey. Shared technical identifiers and source links remain unchanged so developers can reproduce the same workflow.
+The following localized product guides cover the same implemented feature set and demo journey. Shared technical identifiers and source links remain unchanged so developers can reproduce the same workflow. All language editions describe implemented capabilities; the current evidence and remaining release gates are in the [live validation section](#live-integration-validation--december-12-2026-ist).
 
 <a id="language-en"></a>
 
@@ -499,7 +547,7 @@ STERILE OS is a voice-first surgical workflow simulation. Nova interprets spoken
 4. Attempt confirmation and observe the block; approve a staff review request instead.
 5. When enabled, inspect SMS status; sign in as the nurse and acknowledge separately.
 
-> Only fictional data. Not for clinical use, medical advice, implant selection or real patient care. Live telephone, SMS and database deployment verification remain separate from passing CI.
+> Only fictional data. Not for clinical use, medical advice, implant selection or real patient care. Browser ConversationRelay test calls were exercised; public-number calls, live SMS and independent database migration verification remain separate from passing CI.
 
 ---
 
