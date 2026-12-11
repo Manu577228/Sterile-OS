@@ -119,6 +119,29 @@ export function createWorkspaceRouter(dependencies: Dependencies) {
     }
   });
 
+  router.post('/:id/new-simulation', async (req, res, next) => {
+    try {
+      const context = await authorize(req, res);
+      if (!context) return;
+      if (context.membership.role !== 'admin' ||
+          req.get('origin') !== new URL(process.env.BETTER_AUTH_URL!).origin) {
+        return forbidden(res);
+      }
+      if (!req.is('application/json') || !req.body || Array.isArray(req.body) ||
+          typeof req.body !== 'object' || Object.keys(req.body).length !== 0) {
+        return res.sendStatus(400);
+      }
+      const id = await access.createSimulation(context.sessionId, context.user.id);
+      if (!id) return forbidden(res);
+      return res.status(201).json({ id, role: 'admin' });
+    } catch (error) {
+      if (error instanceof Error && error.message === 'SIMULATION_RATE_LIMITED') {
+        return res.status(429).json({ error: { code: 'SIMULATION_RATE_LIMITED', message: 'Please wait before creating another simulation.' } });
+      }
+      next(error);
+    }
+  });
+
   router.get('/:id/access', async (req, res, next) => {
     try {
       const context = await authorize(req, res);
