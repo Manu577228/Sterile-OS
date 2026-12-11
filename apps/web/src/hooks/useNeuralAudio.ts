@@ -23,7 +23,7 @@ export function useNeuralAudio() {
   const stop = useCallback(() => {
     videoGeneration.current += 1;
     const video = videoRef.current;
-    if (video) {
+    if (video?.hasAttribute('src')) {
       video.onended = null;
       video.onerror = null;
       video.pause();
@@ -79,6 +79,7 @@ export function useNeuralAudio() {
           if (video && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             const generation = videoGeneration.current;
             let started = false;
+            let timer: number | undefined;
             try {
               video.src = url.replace('/nova/avni/', '/nova/videos/').replace(/\.mp3$/, '.mp4');
               video.muted = false;
@@ -92,7 +93,12 @@ export function useNeuralAudio() {
                   setError('Nova video playback interrupted. Text remains available; try Replay.');
                 }
               };
-              await video.play();
+              await Promise.race([
+                video.play(),
+                new Promise<never>((_, reject) => {
+                  timer = window.setTimeout(() => reject(new Error('Video startup timed out')), 6000);
+                }),
+              ]);
               if (videoGeneration.current !== generation) return;
               started = true;
               setVideoPlaying(true);
@@ -107,6 +113,8 @@ export function useNeuralAudio() {
               video.removeAttribute('src');
               video.load();
               // Missing/unsupported assets or blocked video: keep existing Avni audio.
+            } finally {
+              window.clearTimeout(timer);
             }
           }
           const audio = new Audio(url);
