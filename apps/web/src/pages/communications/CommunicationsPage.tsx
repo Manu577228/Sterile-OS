@@ -364,7 +364,7 @@ export default function CommunicationsPage() {
               {isExpiredLease(selected, now) && (
                 <div className="mt-4 flex items-center gap-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
                   <Clock3 size={18} />
-                  Lease expired. Eligible for recovery by the scoped mock worker.
+                  Lease expired. Recovery depends on transport; uncertain SMS submissions are not automatically resent.
                 </div>
               )}
 
