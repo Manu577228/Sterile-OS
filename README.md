@@ -191,7 +191,7 @@ flowchart LR
 
 ### Nova media architecture
 
-![Nova prerecorded media architecture: trusted response mapping, single audio channel and fallback](docs/assets/architecture/nova-video-architecture.svg)
+![Nova prerecorded media architecture: trusted response mapping, single audio channel and fallback](docs/assets/architecture/nova-video-architecture.gif)
 
 [4K vector source](docs/assets/architecture/nova-video-architecture.svg)
 
@@ -383,7 +383,7 @@ Signed inbound voice webhooks and Relay WebSocket handshakes are distinct from t
 
 ### 9. Recorded avatar lifecycle and cancellation
 
-![Nova playback lifecycle: idle, trusted response, speaking, cancellation and return to idle](docs/assets/architecture/nova-playback-lifecycle.svg)
+![Nova playback lifecycle: idle, trusted response, speaking, cancellation and return to idle](docs/assets/architecture/nova-playback-lifecycle.gif)
 
 [4K vector source](docs/assets/architecture/nova-playback-lifecycle.svg)
 
