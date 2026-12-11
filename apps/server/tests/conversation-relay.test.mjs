@@ -122,3 +122,29 @@ test('specific gateway rejections are spoken without implying execution', async 
     assert.doesNotMatch(reply, /Your instruction is prepared/);
   }
 });
+
+test('common status wording bypasses classification and never stages', async () => {
+  for (const question of ['What is the current implant status?', "What's the implant status?", 'status']) {
+    const f = fixture({interpret: async () => { throw Error('unexpected classification'); }, readStatus: async () => 'A draft is awaiting verification.'});
+    await f.session.receive(setup);
+    await f.session.receive(prompt(question));
+    assert.equal(f.staged.length, 0);
+    const reply = f.sent.map(frame => frame.token).join('');
+    assert.match(reply, /awaiting verification/);
+    assert.match(reply, /No approval is required to read it/);
+    assert.doesNotMatch(reply, /Review any pending proposal/);
+  }
+});
+test('classified status uses read-only response, while revoked calls cannot read', async () => {
+  const f = fixture({interpret: async () => ({intent:'query_status'}), readStatus: async () => 'No current implant draft.'});
+  await f.session.receive(setup);
+  await f.session.receive(prompt('how is the record doing'));
+  assert.match(f.sent.map(frame => frame.token).join(''), /No approval is required to read it/);
+  assert.equal(f.staged.length, 0);
+  let checks=0, reads=0;
+  const revoked=fixture({validateCall:async()=>++checks===1,readStatus:async()=>{reads++;return 'status';}});
+  await revoked.session.receive(setup);
+  await revoked.session.receive(prompt('status'));
+  assert.equal(reads,0);
+  assert.equal(revoked.isClosed(),true);
+});
