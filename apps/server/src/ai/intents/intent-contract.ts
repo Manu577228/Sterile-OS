@@ -52,7 +52,12 @@ export function parseVoiceIntent(value: unknown): VoiceIntent {
     throw new Error('INVALID_INTENT_FIELDS');
   }
 
-  const { intent, size, lot } = record;
+  const { intent, size } = record;
+  let { lot } = record;
+  if ((intent === 'capture' || intent === 'correct') && typeof lot === 'string') {
+    const match = /^([0-9]+)(?:\s*-\s*|\s*)([A-Za-z])$/.exec(lot.trim());
+    if (match) lot = match[1] + '-' + match[2].toUpperCase();
+  }
 
   if (typeof intent !== 'string' || !INTENT_TYPES.includes(intent as IntentType)) {
     throw new Error('INVALID_INTENT_TYPE');
