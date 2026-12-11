@@ -30,6 +30,8 @@ export function reconcileTelephoneLot(value, speech) {
   if (typeof normalized !== 'string' || typeof speech !== 'string') return normalized;
   const matches = [...speech.matchAll(/\blot(?:\s+(?:number|code))?\s+([0-9]{1,20})\s*(?:-|\bdash\b)?\s*(?:letter\s+)?(alpha|alfa|bravo)\b/gi)];
   if (matches.length !== 1) return normalized;
+  // Restrict recovery to a terminal lot phrase; do not resolve trailing alternatives.
+  if (!/^[\s.!?]*$/.test(speech.slice(matches[0].index + matches[0][0].length))) return normalized;
   const [, digits, word] = matches[0];
   const explicit = normalizeTelephoneLot(digits + ' ' + word);
   // Only fill a model-omitted suffix that the transcript actually contains.
