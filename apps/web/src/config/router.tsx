@@ -42,6 +42,8 @@ const OperatingRoomPage = lazy(() => import('@/pages/operating-room/OperatingRoo
 
 const ImplantLedgerPage = lazy(() => import('../pages/implants/ImplantLedgerPage'));
 
+const CommunicationsPage = lazy(() => import('../pages/communications/CommunicationsPage'));
+
 const TeamDispatchPage = lazy(() => import('../pages/dispatch/TeamDispatchPage'));
 
 const VoicePlaygroundPage = lazy(() => import('../pages/voice/VoicePlaygroundPage'));
@@ -76,6 +78,7 @@ export default function AppRouter() {
           <Route path="anatomy" element={<AnatomyPage />} />
           <Route path="implants" element={<ImplantLedgerPage />} />
           <Route path="dispatch" element={<TeamDispatchPage />} />
+          <Route path="communications" element={<CommunicationsPage />} />
 
           <Route path="operating-room" element={<OperatingRoomPage />} />
 
