@@ -276,6 +276,21 @@ app.post('/twilio/speech', async (req, res) => {
               'Please review it on your dashboard.';
             break;
 
+          case 'CATALOG_MISMATCH':
+            message =
+              'Those details do not match the synthetic demo catalog. ' +
+              'No changes were made. Please repeat the size and lot exactly.';
+            break;
+
+          case 'INVALID_INTENT':
+          case 'INCOMPLETE_INSTRUCTION':
+            message = 'The instruction details could not be validated. Please repeat one complete instruction.';
+            break;
+
+          case 'ROLE_FORBIDDEN':
+            message = 'Your role cannot request that operation.';
+            break;
+
           case 'INVALID_TRANSITION':
             message =
               'This instruction is not valid for the ' +

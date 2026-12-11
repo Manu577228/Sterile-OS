@@ -164,6 +164,21 @@ export async function interpretTelephoneSpeech(speech, { signal } = {}) {
       throw new Error('INVALID_INTENT_FIELDS');
     }
 
+    // Record only match flags, never raw speech or arbitrary identifiers.
+    if (intent.intent === 'capture' || intent.intent === 'correct') {
+      const expected = intent.intent === 'capture'
+        ? { size: 4, lot: '8842-A' }
+        : { size: 5, lot: '8849-B' };
+      console.log('[Nova] Synthetic catalog diagnostic:', JSON.stringify({
+        intent: intent.intent,
+        sizeMatches: intent.size === expected.size,
+        lotMatches: intent.lot === expected.lot,
+        lotDigitsMatch: intent.lot.split('-')[0] === expected.lot.split('-')[0],
+        lotSuffixMatches: intent.lot.split('-')[1] === expected.lot.split('-')[1],
+        lotLength: intent.lot.length,
+      }));
+    }
+
     console.log(
       '[Nova] Intent:', intent.intent,
       '| AI latency:',
