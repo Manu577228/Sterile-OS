@@ -94,12 +94,13 @@ export function createRelaySession({ accountSid, consumeTicket, validateCall, in
       if (!authorized) { terminate(); return; }
       // Deliberately bounded conversational context: no implicit execution or stale parameter reuse.
       const normalized = speech.toLowerCase().replace(/[?.!]+$/g, '').trim();
-      if (/^(what (now|next|happened|did you do)|did you (save|change) it|status|what is the status)$/.test(normalized)) {
-        if (readStatus && /^(status|what is the status)$/.test(normalized)) {
-          const summary = await readStatus(callSid);
-          say(summary + ' ' + guidance, g);
-          return;
-        }
+      const statusQuestion = /^(?:status|(?:what is|what's) the (?:current )?(?:implant |record |workspace )?status|(?:tell me|show me) the (?:current )?(?:implant |record |workspace )?status)$/.test(normalized);
+      if (statusQuestion) {
+        const summary = readStatus ? await readStatus(callSid) : null;
+        say(summary ? summary + ' This is a read-only status report. No approval is required to read it.' : 'Workspace status is unavailable. No record was changed.', g);
+        return;
+      }
+      if (/^(what (now|next|happened|did you do)|did you (save|change) it)$/.test(normalized)) {
         say(staged ? 'A proposal was prepared earlier in this call. ' + guidance :
           lastOutcome === 'clarify' ? 'Please repeat one complete instruction, with size and lot when needed.' :
           'Nova is ready for synthetic documentation instructions. ' + guidance, g);
@@ -116,7 +117,7 @@ export function createRelaySession({ accountSid, consumeTicket, validateCall, in
       lastOutcome = intent.intent;
       if (!actions.has(intent.intent)) {
         const summary = intent.intent === 'query_status' && readStatus ? await readStatus(callSid) : null;
-        say(summary ? summary + ' ' + guidance : intent.intent === 'query_status' ? 'Nova is ready. ' + guidance : format(intent), g);
+        say(summary ? summary + ' This is a read-only status report. No approval is required to read it.' : intent.intent === 'query_status' ? 'Workspace status is unavailable. No record was changed.' : format(intent), g);
         return;
       }
       // Recheck after the model returns. The bridge also reauthorizes and validates revision/role.
