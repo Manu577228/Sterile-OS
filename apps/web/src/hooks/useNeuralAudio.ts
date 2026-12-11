@@ -11,12 +11,26 @@ export function useNeuralAudio() {
   const [level, setLevel] = useState(0);
   const energyFrame = useRef(0);
 
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const videoGeneration = useRef(0);
+  const [videoPlaying, setVideoPlaying] = useState(false);
+
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const urlRef = useRef<string | null>(null);
 
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
 
   const stop = useCallback(() => {
+    videoGeneration.current += 1;
+    const video = videoRef.current;
+    if (video) {
+      video.onended = null;
+      video.onerror = null;
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }
+    setVideoPlaying(false);
     const utterance = utteranceRef.current;
     utteranceRef.current = null;
     if (utterance) {
@@ -60,6 +74,40 @@ export function useNeuralAudio() {
           const url = speech.audioUrl;
           if (!url || !/^\/nova\/avni\/(capture|correct|verify|confirm|dispatch|acknowledge|query|clarification|catalog|forbidden|rejected)\.mp3$/.test(url)) {
             throw new Error('Invalid Avni audio path.');
+          }
+          const video = videoRef.current;
+          if (video && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const generation = videoGeneration.current;
+            let started = false;
+            try {
+              video.src = url.replace('/nova/avni/', '/nova/videos/').replace(/\.mp3$/, '.mp4');
+              video.muted = false;
+              video.loop = false;
+              video.onended = () => {
+                if (videoGeneration.current === generation) stop();
+              };
+              video.onerror = () => {
+                if (videoGeneration.current === generation && started) {
+                  stop();
+                  setError('Nova video playback interrupted. Text remains available; try Replay.');
+                }
+              };
+              await video.play();
+              if (videoGeneration.current !== generation) return;
+              started = true;
+              setVideoPlaying(true);
+              setSpeaking(true);
+              setLevel(0.2);
+              return;
+            } catch {
+              if (videoGeneration.current !== generation) return;
+              video.onended = null;
+              video.onerror = null;
+              video.pause();
+              video.removeAttribute('src');
+              video.load();
+              // Missing/unsupported assets or blocked video: keep existing Avni audio.
+            }
           }
           const audio = new Audio(url);
           audioRef.current = audio;
@@ -200,6 +248,8 @@ export function useNeuralAudio() {
   }, [stop]);
 
   return {
+    videoRef,
+    videoPlaying,
     level,
     enabled,
     speaking,
