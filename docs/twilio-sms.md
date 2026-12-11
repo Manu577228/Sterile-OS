@@ -2,6 +2,10 @@
 
 Default off. This is an optional outbound-only notification channel, not a clinical messaging system. No patient, implant, staff identity or other sensitive details enter the SMS body. Only the explicitly configured consenting recipient receives a generic synthetic reminder. No public send endpoint and no inbound SMS acknowledgement.
 
+## Validation status — December 12, 2026 (IST)
+
+The deployed Communications view showed a persisted mock notification linked to an acknowledged nurse review request at revision 6: status Suppressed, outcome `REQUEST_CLOSED`, attempts 0, no receipt, and zero SMS or mock deliveries. This demonstrates persistence and obsolete-job suppression, not delivery. Live SMS remains unvalidated and disabled pending eligible sender activation, consent, migration verification and scoped configuration. Do not replay the closed historical request; use a fresh synthetic dispatch only after the prerequisites below are satisfied. See the [README evidence](../README.md#live-integration-validation--december-12-2026-ist).
+
 ## Setup after account upgrade
 1. Run the full build and test suite; focused unit test: `node --test apps/server/tests/sms-worker.test.mjs`. Validate migration on a disposable database, then apply new migration 010 with the existing migration script (`npm run db:migrate -w @sterile/server` using DATABASE_DIRECT_URL). Do not edit historical migrations.
 2. Confirm Twilio messaging eligibility and destination/sender restrictions, consent and opt-out obligations. Use an owned SMS-capable sender and your own consenting demo phone. Do not use real patient or staff data.
