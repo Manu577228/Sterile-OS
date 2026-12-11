@@ -76,6 +76,11 @@ export const navigation = [
         path: '/dispatch',
         icon: Send,
       },
+      {
+        title: 'Communications',
+        path: '/communications',
+        icon: MessageSquare,
+      },
       
     ],
   },
@@ -111,6 +116,7 @@ const releasePaths = new Set([
   '/implants',
   '/anatomy',
   '/dispatch',
+  '/communications',
 ]);
 
 export const navigationItems = allNavigationItems.filter(
