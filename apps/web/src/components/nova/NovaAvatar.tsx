@@ -36,7 +36,6 @@ interface NovaAvatarProps {
 
 export default function NovaAvatar({ speaking, busy, level, videoRef, videoPlaying = false }: NovaAvatarProps) {
   const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const [idleReady, setIdleReady] = useState(false);
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => setReducedMotion(query.matches);
@@ -53,18 +52,7 @@ export default function NovaAvatar({ speaking, busy, level, videoRef, videoPlayi
       <div className="relative overflow-hidden bg-neutral-50">
         <NovaFace speaking={speaking && !videoPlaying && !reducedMotion} level={energy} />
         {idleVisible && (
-          <video
-            src="/nova/videos/idle.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            aria-hidden="true"
-            onPlaying={() => setIdleReady(true)}
-            onError={() => setIdleReady(false)}
-            className={`pointer-events-none absolute inset-0 h-full w-full object-contain bg-black ${idleReady ? 'opacity-100' : 'opacity-0'}`}
-          />
+          <IdleVideo />
         )}
         {videoRef && (
           <video
@@ -125,5 +113,23 @@ export default function NovaAvatar({ speaking, busy, level, videoRef, videoPlayi
         </div>
       </div>
     </section>
+  );
+}
+
+function IdleVideo() {
+  const [ready, setReady] = useState(false);
+  return (
+    <video
+      src="/nova/videos/idle.mp4"
+      autoPlay
+      loop
+      muted
+      playsInline
+      preload="metadata"
+      aria-hidden="true"
+      onPlaying={() => setReady(true)}
+      onError={() => setReady(false)}
+      className={`pointer-events-none absolute inset-0 h-full w-full object-contain bg-black ${ready ? 'opacity-100' : 'opacity-0'}`}
+    />
   );
 }
