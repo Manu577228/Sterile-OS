@@ -55,6 +55,24 @@ export default function AccountControl() {
     }
   }
 
+  async function startSimulation() {
+    if (busy || workspace?.role !== 'admin') return;
+    if (!window.confirm('Create a new empty synthetic workspace with the same active members? Existing records will be preserved.')) return;
+    setBusy(true);
+    setError('');
+    try {
+      const response = await fetch('/api/workspaces/' + workspace.id + '/new-simulation', {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' }, body: '{}',
+      });
+      if (!response.ok) throw new Error(response.status === 429 ? 'Please wait before creating another simulation.' : 'Unable to create simulation.');
+      window.location.reload();
+    } catch (error) {
+      setError(error instanceof Error ? error.message : 'Unable to create simulation.');
+      setBusy(false);
+    }
+  }
+
   if (!session) return null;
 
   return (
@@ -109,6 +127,13 @@ export default function AccountControl() {
               ))}
             </select>
           </label>
+
+          {workspace?.role === 'admin' && (
+            <button type="button" disabled={busy} onClick={() => void startSimulation()}
+              className="mt-4 w-full rounded-lg bg-neutral-900 px-3 py-3 text-sm font-semibold text-white disabled:opacity-50">
+              Start New Simulation
+            </button>
+          )}
 
           {error && (
             <p role="alert" className="text-xs text-red-600">
