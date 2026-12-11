@@ -10,6 +10,13 @@ const replies = {
   AUTHORIZATION_CHANGED: 'Your telephone authorization has changed.',
   CATALOG_MISMATCH: 'Those details do not match the synthetic demo catalog.',
   ROLE_FORBIDDEN: 'Your role cannot request that operation.',
+  INVALID_INTENT: 'The instruction details could not be validated. Please repeat one complete instruction.',
+  INCOMPLETE_INSTRUCTION: 'Please repeat one complete instruction with size and lot when needed.',
+  UNSUPPORTED_INTENT: 'That instruction is outside this simulation.',
+  INVALID_ROLE: 'Your current role could not be validated.',
+  INVALID_REVISION: 'The workspace revision could not be validated. Refresh the dashboard.',
+  WORKSPACE_UNAVAILABLE: 'The paired workspace is unavailable. Check your dashboard.',
+  TELEPHONE_BUSY: 'Nova is processing another request. Please try again shortly.',
 };
 
 // Text tokens are deterministic, not raw streamed model JSON. Never speak unvalidated intent.
