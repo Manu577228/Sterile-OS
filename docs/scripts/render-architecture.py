@@ -3,6 +3,7 @@
 from pathlib import Path
 from io import BytesIO
 import math
+import subprocess
 import re
 import xml.etree.ElementTree as ET
 from PIL import Image, ImageDraw
@@ -10,7 +11,7 @@ import cairosvg
 
 ROOT = Path(__file__).resolve().parents[2]
 DIR = ROOT / "docs/assets/architecture"
-NAMES = ("system-architecture", "voice-to-proposal", "sms-lifecycle", "interruption-handling")
+NAMES = ("system-architecture", "voice-to-proposal", "sms-lifecycle", "interruption-handling", "nova-video-architecture", "nova-playback-lifecycle")
 WIDTH, HEIGHT = 3840, 2160
 RED = (215, 25, 32)
 FRAMES = 12
@@ -52,9 +53,26 @@ def render(name):
         assert result.size == (WIDTH, HEIGHT) and result.n_frames == FRAMES, output
     print(f"{name}: {WIDTH}x{HEIGHT}, {FRAMES} frames, {output.stat().st_size} bytes")
 
+def render_nova_previews():
+    # Authentic frames from the committed MP4s; GIFs are silent visual previews.
+    videos = ROOT / "apps/web/public/nova/videos"
+    for name in ("idle", "capture", "forbidden", "query"):
+        source = videos / (name + ".mp4")
+        output = DIR / ("nova-preview-" + name + ".gif")
+        subprocess.run([
+            "ffmpeg", "-v", "error", "-y", "-i", str(source), "-an", "-t", "6",
+            "-filter_complex",
+            "fps=12,scale=480:480:flags=lanczos,split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=bayer",
+            "-loop", "0", str(output)
+        ], check=True)
+        with Image.open(output) as result:
+            assert result.size == (480, 480) and result.n_frames > 1, output
+        print(f"{output.name}: {output.stat().st_size} bytes")
+
 if __name__ == "__main__":
     for name in NAMES:
         render(name)
+    render_nova_previews()
     readme = ROOT / "README.md"
     content = readme.read_text()
     for name in NAMES:

@@ -12,7 +12,7 @@
 <p align="center"><a href="https://github.com/Manu577228/Sterile-OS/actions/workflows/verify.yml"><img alt="Build and tests" src="https://github.com/Manu577228/Sterile-OS/actions/workflows/verify.yml/badge.svg?branch=main"></a> <img alt="Twilio Voice, Relay and SMS" src="https://img.shields.io/badge/Twilio-Voice%20%2B%20Relay%20%2B%20SMS-D71920?style=flat-square"> <img alt="Groq AI" src="https://img.shields.io/badge/AI-Groq-111111?style=flat-square"> <img alt="Neon PostgreSQL" src="https://img.shields.io/badge/Database-Neon%20PostgreSQL-111111?style=flat-square"> <img alt="TypeScript" src="https://img.shields.io/badge/Language-TypeScript-111111?style=flat-square"> <img alt="Synthetic data only" src="https://img.shields.io/badge/Scope-Synthetic%20only-D71920?style=flat-square"></p>
 
 > [!IMPORTANT]
-> **Live ConversationRelay browser test calls exercised; public telephone and SMS delivery remain unvalidated.** On December 12, 2026 (IST), the deployed synthetic workspace was exercised through Twilio Client test calls, human-approved proposals and persistent cross-role coordination. Main-branch build and tests passed ([CI run 48868622879](https://github.com/Manu577228/Sterile-OS/actions/runs/48868622879)). Public-number activation, live SMS delivery and independent production migration verification remain separate release gates. No patient information, clinical recommendations or real implant selection belong in this simulation.
+> **Live ConversationRelay browser test calls exercised; public telephone and SMS delivery remain unvalidated.** On December 12, 2026 (IST), the deployed synthetic workspace was exercised through Twilio Client test calls, human-approved proposals and persistent cross-role coordination. Main-branch build and tests passed ([CI run 48887584816](https://github.com/Manu577228/Sterile-OS/actions/runs/48887584816)). Public-number activation, live SMS delivery and independent production migration verification remain separate release gates. No patient information, clinical recommendations or real implant selection belong in this simulation.
 
 ## Product demo
 
@@ -60,12 +60,28 @@ These are developer-observed manual tests and dashboard evidence, not independen
 
 ### Recent engineering changes
 
+- [PR #17](https://github.com/Manu577228/Sterile-OS/pull/17): prerecorded Nova video playback with existing audio fallback; all twelve assets subsequently committed. Developer reported successful playback and control testing.
+
 - [PR #9](https://github.com/Manu577228/Sterile-OS/pull/9): normalize spoken lot formats.
 - [PR #10](https://github.com/Manu577228/Sterile-OS/pull/10) and [#11](https://github.com/Manu577228/Sterile-OS/pull/11): preserve rejection codes and improve safe voice feedback.
 - [PR #12](https://github.com/Manu577228/Sterile-OS/pull/12): phonetic recognition hints and bounded suffix normalization.
 - [PR #13](https://github.com/Manu577228/Sterile-OS/pull/13): admin-created new simulations and role-aware pairing UI.
 - [PR #14](https://github.com/Manu577228/Sterile-OS/pull/14): deterministic read-only status phrases.
 - [PR #15](https://github.com/Manu577228/Sterile-OS/pull/15): expose authenticated Communications and update deployment capability wording.
+
+## Nova — A visible intelligence layer
+
+Nova now uses **11 prerecorded lip-synced speaking clips and one silent idle loop**, committed as local MP4 assets. The browser plays the matching clip after an eligible structured response, not an arbitrary video selected by the language model. Embedded audio replaces the original MP3 for that playback; the MP3 and dynamic voice paths remain fallbacks.
+
+| Idle | Capture proposal | Role restriction | Read-only query |
+| --- | --- | --- | --- |
+| [Idle MP4](apps/web/public/nova/videos/idle.mp4) | [Capture MP4](apps/web/public/nova/videos/capture.mp4) | [Forbidden MP4](apps/web/public/nova/videos/forbidden.mp4) | [Query MP4](apps/web/public/nova/videos/query.mp4) |
+
+The documentation renderer publishes silent animated previews from these actual committed clips. These are prerecorded assets, not live video inference.
+
+<!-- NOVA_PREVIEWS -->
+
+[Open Voice Playground](https://sterile-os.vercel.app/voice-playground) · [All 12 videos](apps/web/public/nova/videos) · [Playback controller](apps/web/src/hooks/useNeuralAudio.ts) · [Avatar](apps/web/src/components/nova/NovaAvatar.tsx)
 
 ## One principle. Six languages.
 
@@ -173,6 +189,14 @@ flowchart LR
 
 </details>
 
+### Nova media architecture
+
+![Nova prerecorded media architecture: trusted response mapping, single audio channel and fallback](docs/assets/architecture/nova-video-architecture.svg)
+
+[4K vector source](docs/assets/architecture/nova-video-architecture.svg)
+
+The frontend maps a validated Avni response URL through an explicit 11-key allowlist. The browser attempts the matching MP4, with a six-second startup timeout and the existing MP3 as startup fallback. A video error after playback starts stops playback and leaves text available. The idle video loops silently when ready; the original portrait remains the fallback. Reduced-motion preference is checked before starting video playback. No additional runtime avatar inference service is required.
+
 ### Technology stack
 
 | Layer | Technologies | Responsibility |
@@ -209,11 +233,11 @@ docs/                     Runbooks and illustrated showcase
 .github/workflows/        Automated build and test gate
 ```
 
-<p align="center"><img src="docs/assets/readme-showcase/section-03.svg" width="100%" alt="03 — ENGINEERING ATLAS: Eight worked mechanisms, not a black box"></p>
+<p align="center"><img src="docs/assets/readme-showcase/section-03.svg" width="100%" alt="03 — ENGINEERING ATLAS: Nine worked mechanisms, not a black box"></p>
 
 ## Engineering atlas
 
-The following eight mechanisms are present in source. The illustrations are explanatory traces, not measured production traffic.
+The following nine mechanisms are present in source. The illustrations are explanatory traces, not measured production traffic.
 
 ### 1. Structured intent classification
 
@@ -357,20 +381,30 @@ Signed inbound voice webhooks and Relay WebSocket handshakes are distinct from t
 
 <p align="center"><img src="docs/assets/readme-showcase/section-04.svg" width="100%" alt="04 — THE JUDGE EXPERIENCE: One fictional case, two paths, one audit trail"></p>
 
+### 9. Recorded avatar lifecycle and cancellation
+
+![Nova playback lifecycle: idle, trusted response, speaking, cancellation and return to idle](docs/assets/architecture/nova-playback-lifecycle.svg)
+
+[4K vector source](docs/assets/architecture/nova-playback-lifecycle.svg)
+
+Replay starts the selected response again. Stop and new playback invalidate earlier video generations, clear media sources, and cancel outstanding browser speech. Mute uses the existing voice control. Dynamic responses retain audio/portrait fallback. The developer reported successful browser playback and control tests after deployment; no frame-level lip-sync benchmark, startup latency measurement or cross-browser certification is claimed. Telephone ConversationRelay is a separate audio path; the browser avatar does not mirror a telephone call.
+
 ## Judge walkthrough
 
-**The 90-second storyboard** (illustrative recording plan, not measured duration):
+**The 90-second storyboard** (recording plan, not measured duration):
 
 | Scene | What to show | What it demonstrates |
 | --- | --- | --- |
-| 00–15s | Overview, Operating Room and Nova | Product context, synthetic scope |
-| 15–30s | Login as surgeon, generate pairing code and connect a call | Authenticated telephone binding |
-| 30–45s | Ask Nova to capture size 4 / 8842-A, review and approve | Voice-to-proposal, explicit authorization |
-| 45–60s | Correct to size 5 / 8849-B, verify, attempt confirm | Deterministic discrepancy and blocked action |
-| 60–75s | Ask for staff review, approve dispatch | Durable action and notification outbox |
-| 75–90s | Show Communications status, then nurse acknowledgement | Delivery and acknowledgement are separate |
+| 00–15s | Nova idle loop, Operating Room, synthetic scope | Distinctive visual interface |
+| 15–30s | Surgeon asks for capture in Voice Playground; Nova speaks; approve explicitly | Prerecorded media is separate from live intent and authorization |
+| 30–45s | Correct to size 5 / 8849-B, verify, show review required | Deterministic synthetic conflict |
+| 45–60s | Show secure TwiML App browser test call and read-only status | Actual Twilio ConversationRelay path, separate from avatar |
+| 60–75s | Request nurse review; approve; switch to nurse and acknowledge | Cross-role authority |
+| 75–90s | Ledger, Dispatch, Communications; show suppressed obsolete notification if present | Durable history; no delivery claim |
 
-Use the existing TwiML App browser test client for the telephone scene. A purchased public number is not required for this tested path. Show actual Communications state, including suppression or queued jobs; do not imply SMS delivery. Public-number and SMS scenes require separate provider eligibility and validation.
+Use the existing TwiML App browser test client for the telephone scene. Public-number calls and live SMS remain unvalidated. Do not present the avatar's prerecorded audio as Twilio-generated speech, or mock/suppressed notification state as provider-confirmed delivery.
+
+[Full recording plan and narration](docs/nova-demo-recording.md).
 
 ### A complete fictional dialogue
 
@@ -489,7 +523,7 @@ Use hosting secret stores for values. The [environment example](.env.example) an
 
 | Engineering evidence | Status at documented revision | Reference |
 | --- | --- | --- |
-| Main branch lockfile install | Passed | [Run 48868622879](https://github.com/Manu577228/Sterile-OS/actions/runs/48868622879) |
+| Main branch lockfile install | Passed | [Run 48887584816](https://github.com/Manu577228/Sterile-OS/actions/runs/48887584816) |
 | Full workspace build | Passed | Same CI run |
 | Default `npm test` | Passed | Same CI run |
 | ConversationRelay protocol tests | Source included in default server test glob | [Tests](apps/server/tests/conversation-relay.test.mjs) |
@@ -499,7 +533,7 @@ Use hosting secret stores for values. The [environment example](.env.example) an
 | Browser Twilio Voice / ConversationRelay | Developer manual tests exercised | [Live validation](#live-integration-validation--december-12-2026-ist) |
 | Public-number calls and live SMS delivery | Implemented source; provider verification pending | [Relay](docs/conversation-relay.md) · [SMS](docs/twilio-sms.md) |
 
-CI evidence revision: [ac4e3d3](https://github.com/Manu577228/Sterile-OS/commit/ac4e3d331b35d8402e99cdbf222ba0fa703c95d2) (merged PR #15). No latency percentile, medical outcome, load capacity or real delivery statistic is invented.
+CI evidence revision: [a19e618](https://github.com/Manu577228/Sterile-OS/commit/a19e6185c28bc41c7384337007ce5eeab88c4547) ([successful build and test run](https://github.com/Manu577228/Sterile-OS/actions/runs/48887584816), after Nova assets were added). No latency percentile, medical outcome, load capacity or real delivery statistic is invented.
 
 ### Reproduce checks
 
