@@ -72,6 +72,14 @@ const capabilities = [
     action: 'Open staff dispatch',
   },
   {
+    title: 'Notification history',
+    label: 'Staff / Communications',
+    icon: Phone,
+    description: 'Inspect synthetic notification jobs, processing states and provider delivery receipts when available.',
+    path: '/communications',
+    action: 'Open communications',
+  },
+  {
     title: 'Audit and traceability',
     label: 'Audit / Operations',
     icon: ClipboardList,
@@ -124,12 +132,12 @@ const integrations = [
   {
     title: 'Twilio Voice',
     icon: Phone,
-    status: 'Pairing tested',
+    status: 'ConversationRelay browser calls tested',
   },
   {
     title: 'Staff notifications',
     icon: Users,
-    status: 'Simulation only',
+    status: 'Synthetic outbox / live SMS pending',
   },
 ];
 
@@ -369,8 +377,7 @@ export default function Overview() {
           STERILE OS is a synthetic research prototype, not a
           clinical decision-support device. Implant data and
           compatibility scenarios are illustrative. Staff
-          notifications are simulated. Live telephone conversations
-          have not been fully validated. 
+          notifications are synthetic. ConversationRelay browser test calls have been exercised with secure pairing, role checks and human-approved proposals. Public-number calls and live SMS delivery remain unvalidated.
         </p>
       </div>
 
