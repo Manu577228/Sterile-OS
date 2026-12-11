@@ -141,7 +141,8 @@ app.post('/twilio/pair', async (req, res) => {
       action: origin + '/twilio/speech',
       method: 'POST',
       language: 'en-IN',
-      speechTimeout: 2,
+      hints: 'implant,lot number,lot code,dash,letter Alpha,letter Bravo,Alpha,Bravo',
+      speechTimeout: 3,
       timeout: 6
     });
 
@@ -329,7 +330,8 @@ app.post('/twilio/speech', async (req, res) => {
       action: origin + '/twilio/speech',
       method: 'POST',
       language: 'en-IN',
-      speechTimeout: 2,
+      hints: 'implant,lot number,lot code,dash,letter Alpha,letter Bravo,Alpha,Bravo',
+      speechTimeout: 3,
       timeout: 6
     });
 
