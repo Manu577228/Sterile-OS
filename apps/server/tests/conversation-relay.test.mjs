@@ -104,3 +104,21 @@ test('authorized status query uses read-only status provider and never stages',a
   assert.deepEqual(reads,[sid]);assert.equal(f.staged.length,0);
   assert.match(f.sent.map(f=>f.token).join(''),/review required/);
 });
+
+test('specific gateway rejections are spoken without implying execution', async () => {
+  for (const [code, expected] of [
+    ['CATALOG_MISMATCH', /synthetic demo catalog/],
+    ['INVALID_INTENT', /details could not be validated/],
+    ['INCOMPLETE_INSTRUCTION', /one complete instruction/],
+    ['ROLE_FORBIDDEN', /role cannot request/],
+    ['INVALID_TRANSITION', /current workflow state/],
+  ]) {
+    const f = fixture({stage:async()=>({staged:false,executed:false,code})});
+    await f.session.receive(setup);
+    await f.session.receive(prompt('capture size 4 lot 8842-A'));
+    const reply = f.sent.map(frame=>frame.token).join('');
+    assert.match(reply, expected);
+    assert.match(reply, /No new record change was authorized/);
+    assert.doesNotMatch(reply, /Your instruction is prepared/);
+  }
+});

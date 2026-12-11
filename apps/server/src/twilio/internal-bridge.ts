@@ -211,12 +211,20 @@ export function createTelephoneBridge(
         });
       }
 
+      const code = result.status === 'rejected'
+        ? result.code
+        : result.status === 'not_proposed'
+          ? result.decision.status === 'rejected' || result.decision.status === 'clarification'
+            ? result.decision.code
+            : 'NO_PROPOSAL'
+          : 'NO_PROPOSAL';
+
+      // Log only server-defined diagnostic codes, never speech, identifiers or credentials.
+      console.warn('[Telephone] Proposal not staged:', code);
       return res.json({
         staged: false,
         executed: false,
-        code: result.status === 'rejected'
-          ? result.code
-          : 'NO_PROPOSAL'
+        code,
       });
 
     } catch (error) {
