@@ -225,3 +225,28 @@ test('blank authentication identity is denied', async () => {
 
   assert.equal(await access.resolveActor(sessionId, ' '), null);
 });
+
+test('new simulation requires admin and preserves source and active roles', async () => {
+  const source = await createWorkspace();
+  const admin = await createUser();
+  const surgeonId = await createUser();
+  const revoked = await createUser();
+  await assign(source, admin, 'admin');
+  await assign(source, surgeonId, 'surgeon');
+  await assign(source, revoked, 'observer');
+  await pool.query("UPDATE sterile.workspace_memberships SET active = FALSE, revoked_at = NOW() WHERE session_id = $1 AND user_id = $2", [source, revoked]);
+  const original = await repository.get(source);
+  assert.equal(await access.createSimulation(source, surgeonId), null);
+  // Age the test fixture's membership beyond the creation rate limit.
+  await pool.query("UPDATE sterile.workspace_memberships SET created_at = NOW() - INTERVAL '1 minute' WHERE session_id = $1 AND user_id = $2", [source, admin]);
+  const fresh = await access.createSimulation(source, admin);
+  assert.ok(fresh && fresh !== source);
+  const state = await repository.get(fresh);
+  assert.equal(state.revision, 0);
+  assert.equal(state.draft == null, true);
+  assert.deepEqual(await repository.get(source), original);
+  assert.equal((await access.getMembership(fresh, admin)).role, 'admin');
+  assert.equal((await access.getMembership(fresh, surgeonId)).role, 'surgeon');
+  assert.equal(await access.getMembership(fresh, revoked), null);
+  await assert.rejects(() => access.createSimulation(source, admin), /SIMULATION_RATE_LIMITED/);
+});
