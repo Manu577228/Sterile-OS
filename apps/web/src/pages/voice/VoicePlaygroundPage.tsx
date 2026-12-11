@@ -65,7 +65,7 @@ function VoiceWorkspace({ workspaceId, role }: { workspaceId: string; role?: str
   const [input, setInput] = useState('');
 
   const session = useVoicePlayground(workspaceId);
-  const incoming = usePendingProposal(workspaceId, !session.busy);
+  const incoming = usePendingProposal(workspaceId, !session.busy && (role === 'surgeon' || role === 'nurse'));
 
   const voice = useNeuralAudio();
 
@@ -306,10 +306,9 @@ function VoiceWorkspace({ workspaceId, role }: { workspaceId: string; role?: str
             />
           </div>
 
-          <TelephonePairing
-  key={workspaceId}
-  workspaceId={workspaceId}
-/>
+          {(role === 'surgeon' || role === 'nurse') && workspaceId && (
+            <TelephonePairing key={workspaceId} workspaceId={workspaceId} />
+          )}
 
 
 {incoming.proposal &&
