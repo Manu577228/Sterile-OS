@@ -102,7 +102,7 @@
 .nova-diagnostic-note svg { color: var(--nova-red); }
 .nova-diagnostic-note h3 { font-size: 16px; font-weight: 600; margin: 10px 0; }
 .nova-diagnostic-note p { font-size: 13px; color: var(--nova-muted); line-height: 1.6; }
-@container nova-studio (min-width: 600px) {
+@container nova-studio (min-width: 680px) {
   .nova-status-strip { grid-template-columns: repeat(4,minmax(0,1fr)); }
   .nova-status-strip > div { border-bottom: 0; border-right: 1px solid var(--nova-line); }
   .nova-status-strip > div:last-child { border-right: 0; }
@@ -111,7 +111,7 @@
   .nova-review-column > :only-child { grid-column: 1 / -1; }
   .nova-diagnostics-grid { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); }
 }
-@container nova-studio (min-width: 1040px) {
+@container nova-studio (min-width: 1080px) {
   .nova-studio-grid { grid-template-columns: minmax(240px,.88fr) minmax(340px,1.45fr) minmax(250px,.92fr); gap: 16px; }
   .nova-review-column { grid-column: auto; grid-template-columns: minmax(0,1fr); }
   .nova-conversation { min-height: 650px; }
