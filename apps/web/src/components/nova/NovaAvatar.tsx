@@ -24,14 +24,25 @@
  */
 
 import NovaFace from './NovaFace';
+import { useEffect, useState, type RefObject } from 'react';
 
 interface NovaAvatarProps {
   speaking: boolean;
   busy: boolean;
   level: number;
+  videoRef?: RefObject<HTMLVideoElement | null>;
+  videoPlaying?: boolean;
 }
 
-export default function NovaAvatar({ speaking, busy, level }: NovaAvatarProps) {
+export default function NovaAvatar({ speaking, busy, level, videoRef, videoPlaying = false }: NovaAvatarProps) {
+  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(query.matches);
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+  const idleVisible = Boolean(videoRef) && !speaking && !busy && !videoPlaying && !reducedMotion;
   const status = speaking ? 'Speaking' : busy ? 'Thinking' : 'Ready';
 
   const energy = speaking ? Math.max(0, Math.min(1, level || 0)) : 0;
@@ -39,7 +50,19 @@ export default function NovaAvatar({ speaking, busy, level }: NovaAvatarProps) {
   return (
     <section className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
       <div className="relative overflow-hidden bg-neutral-50">
-        <NovaFace speaking={speaking} level={energy} />
+        <NovaFace speaking={speaking && !videoPlaying && !reducedMotion} level={energy} />
+        {idleVisible && (
+          <IdleVideo />
+        )}
+        {videoRef && (
+          <video
+            ref={videoRef}
+            playsInline
+            preload="none"
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 h-full w-full object-contain bg-black ${videoPlaying ? 'opacity-100' : 'opacity-0'}`}
+          />
+        )}
 
         <div className="absolute left-3 top-3 z-20 flex items-center gap-2 rounded-full border border-white bg-white/90 px-3 py-1.5">
           <span
@@ -85,10 +108,28 @@ export default function NovaAvatar({ speaking, busy, level }: NovaAvatarProps) {
 
         <div className="mt-2 flex items-center justify-between">
           <span className="font-mono text-[9px] uppercase tracking-widest text-neutral-400">
-            Mithi / Malini
+            {videoPlaying ? 'Avni / recorded video' : 'Nova / voice'}
           </span>
         </div>
       </div>
     </section>
+  );
+}
+
+function IdleVideo() {
+  const [ready, setReady] = useState(false);
+  return (
+    <video
+      src="/nova/videos/idle.mp4"
+      autoPlay
+      loop
+      muted
+      playsInline
+      preload="metadata"
+      aria-hidden="true"
+      onPlaying={() => setReady(true)}
+      onError={() => setReady(false)}
+      className={`pointer-events-none absolute inset-0 h-full w-full object-contain bg-black ${ready ? 'opacity-100' : 'opacity-0'}`}
+    />
   );
 }

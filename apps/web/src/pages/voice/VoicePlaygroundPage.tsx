@@ -135,7 +135,7 @@ function VoiceWorkspace({ workspaceId, role }: { workspaceId: string; role?: str
 
       <div className="nova-workspace-grid">
         <section className="rounded-2xl border border-neutral-200 bg-white p-5">
-          <NovaAvatar speaking={voice.speaking} busy={session.busy} level={voice.level} />
+          <NovaAvatar speaking={voice.speaking} busy={session.busy} level={voice.level} videoRef={voice.videoRef} videoPlaying={voice.videoPlaying} />
 
           <div className="mb-5 space-y-3 rounded-xl border border-neutral-200 p-4">
             <p className="font-mono text-[10px] tracking-widest text-neutral-500">
@@ -182,7 +182,7 @@ function VoiceWorkspace({ workspaceId, role }: { workspaceId: string; role?: str
 
             {speech && (
               <p className="font-mono text-[10px] text-neutral-500">
-                {speech.recorded ? 'Recorded Avni audio / no live inference' : speech.cacheHit
+                {speech.recorded ? (voice.videoPlaying ? 'Recorded Nova video / no live inference' : 'Recorded Avni response / no live inference') : speech.cacheHit
                   ? 'Cached audio / 0 additional credits'
                   : `Audio generation: ${speech.latencyMs} ms`}
               </p>
