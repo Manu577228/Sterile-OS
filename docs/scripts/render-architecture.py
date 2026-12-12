@@ -77,4 +77,13 @@ if __name__ == "__main__":
     content = readme.read_text()
     for name in NAMES:
         content = re.sub(r'(!\[[^\n]+\]\(docs/assets/architecture/' + re.escape(name) + r')\.svg\)',r'\1.gif)',content)
+    preview_table = "<!-- NOVA_PREVIEWS -->\n<!-- NOVA_PREVIEWS_START -->\n" + (
+        "| Idle | Capture | Role restriction | Status |\\n"
+        "| --- | --- | --- | --- |\\n"
+        "| ![Nova idle](docs/assets/architecture/nova-preview-idle.gif) | "
+        "![Nova capture](docs/assets/architecture/nova-preview-capture.gif) | "
+        "![Nova role restriction](docs/assets/architecture/nova-preview-forbidden.gif) | "
+        "![Nova status](docs/assets/architecture/nova-preview-query.gif) |"
+    ).replace("\\n", "\n") + "\n<!-- NOVA_PREVIEWS_END -->"
+    content = re.sub(r"<!-- NOVA_PREVIEWS -->(?:\\n<!-- NOVA_PREVIEWS_START -->[\\s\\S]*?<!-- NOVA_PREVIEWS_END -->)?", lambda _: preview_table, content)
     readme.write_text(content)
