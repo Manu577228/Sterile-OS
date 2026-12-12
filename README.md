@@ -80,6 +80,11 @@ Nova now uses **11 prerecorded lip-synced speaking clips and one silent idle loo
 The documentation renderer publishes silent animated previews from these actual committed clips. These are prerecorded assets, not live video inference.
 
 <!-- NOVA_PREVIEWS -->
+<!-- NOVA_PREVIEWS_START -->
+| Idle | Capture | Role restriction | Status |
+| --- | --- | --- | --- |
+| ![Nova idle](docs/assets/architecture/nova-preview-idle.gif) | ![Nova capture](docs/assets/architecture/nova-preview-capture.gif) | ![Nova role restriction](docs/assets/architecture/nova-preview-forbidden.gif) | ![Nova status](docs/assets/architecture/nova-preview-query.gif) |
+<!-- NOVA_PREVIEWS_END -->
 
 [Open Voice Playground](https://sterile-os.vercel.app/voice-playground) · [All 12 videos](apps/web/public/nova/videos) · [Playback controller](apps/web/src/hooks/useNeuralAudio.ts) · [Avatar](apps/web/src/components/nova/NovaAvatar.tsx)
 
