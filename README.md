@@ -7,7 +7,7 @@
 <p align="center"><img src="apps/web/public/nova/nova.webp" width="110" alt="Nova, the STERILE OS voice assistant"></p>
 <p align="center">Designed and built by <a href="https://github.com/Manu577228"><b>Manu Bharadwaj</b></a><br>Twilio Voice AI Hackathon · Track 1 · Synthetic workflow simulation</p>
 
-<p align="center"><a href="https://sterile-os.vercel.app/"><b>Open STERILE OS</b></a> · <a href="#judge-quick-access">Judge access</a> · <a href="#product-demo">Watch demo</a> · <a href="#judge-walkthrough">Judge walkthrough</a> · <a href="#engineering-atlas">Engineering atlas</a> · <a href="#six-language-edition">Six languages</a> · <a href="https://sterile-os.onrender.com/health">API health</a></p>
+<p align="center"><a href="https://sterile-os.vercel.app/"><b>Open STERILE OS</b></a> · <a href="#judge-quick-access">Judge access</a> · <a href="#rbac">RBAC</a> · <a href="#product-demo">Watch demo</a> · <a href="#judge-walkthrough">Judge walkthrough</a> · <a href="#engineering-atlas">Engineering atlas</a> · <a href="#six-language-edition">Six languages</a> · <a href="https://sterile-os.onrender.com/health">API health</a></p>
 
 <p align="center"><a href="https://github.com/Manu577228/Sterile-OS/actions/workflows/verify.yml"><img alt="Build and tests" src="https://github.com/Manu577228/Sterile-OS/actions/workflows/verify.yml/badge.svg?branch=main"></a> <img alt="Twilio Voice, Relay and SMS" src="https://img.shields.io/badge/Twilio-Voice%20%2B%20Relay%20%2B%20SMS-F97316?style=flat-square"> <img alt="Groq AI" src="https://img.shields.io/badge/AI-Groq-111111?style=flat-square"> <img alt="Neon PostgreSQL" src="https://img.shields.io/badge/Database-Neon%20PostgreSQL-111111?style=flat-square"> <img alt="TypeScript" src="https://img.shields.io/badge/Language-TypeScript-111111?style=flat-square"> <img alt="Synthetic data only" src="https://img.shields.io/badge/Scope-Synthetic%20only-F97316?style=flat-square"></p>
 
@@ -35,6 +35,25 @@ Surgeon: voice proposals and authorization. Nurse: staff requests and acknowledg
 
 No medical degree required. No real patients involved. These are publicly shared synthetic demonstration accounts; do not enter real patient data or personal information. See the [judge walkthrough](#judge-walkthrough) for testing steps.
 
+<a name="rbac"></a>
+
+## <img src="docs/assets/readme-showcase/icon-shield.svg" width="22" alt=""> Role-Based Access Control (RBAC)
+
+**NOVA may understand everyone, but she does not obey everyone.** Authentication establishes identity; RBAC determines which actions that identity may perform. Workspace membership scopes access, and human approval remains a separate requirement for protected workflow changes.
+
+| Role | Intended authority |
+| --- | --- |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Surgeon | Capture and correct implant proposals, review and authorize permitted workflow actions |
+| <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> Nurse | Review and acknowledge staff requests; no surgeon-only implant capture |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Administrator | Manage the synthetic workspace and create simulations |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Observer | Read-only exploration |
+
+![Four roles and their authority boundaries](docs/assets/readme-showcase/roles-trace.svg)
+
+The server rechecks session and workspace membership when processing telephone instructions. Voice input is not an authorization credential: a paired call remains subject to role checks and the proposal lifecycle. A nurse attempting implant capture was rejected in the December 12 manual test. The table describes intended role boundaries, not a claim that every permission combination has been independently tested.
+
+[Call authorization](apps/server/src/twilio/call-authorization.ts) · [Internal bridge](apps/server/src/twilio/internal-bridge.ts) · [Live validation](#live-integration-validation--december-15-2026-ist)
+
 <a name="product-demo"></a>
 
 ## <img src="docs/assets/readme-showcase/icon-play.svg" width="22" alt=""> Product demo
@@ -42,6 +61,8 @@ No medical degree required. No real patients involved. These are publicly shared
 <p align="center"><a href="https://drive.google.com/file/d/1w97xpg0sxp--EZd_NI-i-B44GXzLZcRy/view?usp=drive_link"><img src="docs/assets/readme-showcase/demo-video.svg" width="100%" alt="Watch the STERILE OS product demonstration on Google Drive"></a></p>
 
 <p align="center"><a href="https://drive.google.com/file/d/1w97xpg0sxp--EZd_NI-i-B44GXzLZcRy/view?usp=drive_link"><b>Watch the extended product demonstration on Google Drive</b></a></p>
+
+**[Watch the official three-minute Devpost demo on YouTube](https://youtu.be/ZMiwro9SnB0)**
 
 The extended recording presents the working synthetic workspace, real telephone conversation, human approval and actual SMS delivery.
 
@@ -53,7 +74,7 @@ The extended recording presents the working synthetic workspace, real telephone 
 | <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Working application | [Hosted workspace](https://sterile-os.vercel.app/) · [API health](https://sterile-os.onrender.com/health) |
 | <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Source and license | Public repository · [MIT](LICENSE) |
 | <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Telephone testing | Provide the project dial-in number in Devpost testing instructions; synthetic demo logins are listed in Judge quick access. Never publish personal recipient numbers or infrastructure secrets. |
-| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Video | Extended Drive walkthrough above; use the separate public YouTube judging cut in Devpost (see official rules) |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Video | [Official YouTube judging demo](https://youtu.be/ZMiwro9SnB0) · Extended Drive walkthrough above |
 | <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Availability | Maintain authorized judge access throughout the official judging period |
 
 [Official hackathon rules](https://twilio.devpost.com/rules)
@@ -73,7 +94,7 @@ The extended recording presents the working synthetic workspace, real telephone 
 | <img src="docs/assets/readme-showcase/icon-code.svg" width="16" alt=""> Read-only status | Reports review state and pending staff count | Developer manual test |
 | <img src="docs/assets/readme-showcase/icon-code.svg" width="16" alt=""> Duplicate capture | Rejected when an active record exists | Developer manual test |
 | <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Cross-role dispatch and acknowledgement | December 12: one request acknowledged, zero pending | Dispatch dashboard |
-| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Role authorization | Nurse capture request rejected | Developer manual test |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Role-Based Access Control (RBAC) | Nurse capture request rejected | Developer manual test |
 | <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Pairing revocation | Active call disconnected | Developer manual test |
 | <img src="docs/assets/readme-showcase/icon-code.svg" width="16" alt=""> Stop instruction | No new instruction submitted; precise barge-in timing not measured | Developer manual test |
 | <img src="docs/assets/readme-showcase/icon-code.svg" width="16" alt=""> New simulation | Admin-created fresh workspace exercised | Developer manual test |
@@ -376,7 +397,7 @@ sequenceDiagram
 
 [Proposal registry](apps/server/src/ai/services/proposal-registry.ts) · [Executor](apps/server/src/ai/services/proposal-executor.ts) · [Authorized transaction](packages/core/src/authorized-transaction.ts)
 
-### <img src="docs/assets/readme-showcase/icon-shield.svg" width="18" alt=""> 4. One-time telephone pairing and role checks
+### <img src="docs/assets/readme-showcase/icon-shield.svg" width="18" alt=""> 4. One-time telephone pairing and RBAC checks
 
 A six-digit code expires after two minutes, and a successfully redeemed call binding expires after ten minutes. Codes are hashed in memory. A Relay ticket is random, single-use and bound to the call; signatures and the configured public origin are checked. The server rechecks session and membership when processing instructions.
 
