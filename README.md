@@ -9,7 +9,7 @@
 
 <p align="center"><a href="https://sterile-os.vercel.app/"><b>Open STERILE OS</b></a> · <a href="#product-demo">Watch demo</a> · <a href="#judge-walkthrough">Judge walkthrough</a> · <a href="#engineering-atlas">Engineering atlas</a> · <a href="#six-language-edition">Six languages</a> · <a href="https://sterile-os.onrender.com/health">API health</a></p>
 
-<p align="center"><a href="https://github.com/Manu577228/Sterile-OS/actions/workflows/verify.yml"><img alt="Build and tests" src="https://github.com/Manu577228/Sterile-OS/actions/workflows/verify.yml/badge.svg?branch=main"></a> <img alt="Twilio Voice, Relay and SMS" src="https://img.shields.io/badge/Twilio-Voice%20%2B%20Relay%20%2B%20SMS-FACC15?style=flat-square"> <img alt="Groq AI" src="https://img.shields.io/badge/AI-Groq-111111?style=flat-square"> <img alt="Neon PostgreSQL" src="https://img.shields.io/badge/Database-Neon%20PostgreSQL-111111?style=flat-square"> <img alt="TypeScript" src="https://img.shields.io/badge/Language-TypeScript-111111?style=flat-square"> <img alt="Synthetic data only" src="https://img.shields.io/badge/Scope-Synthetic%20only-FACC15?style=flat-square"></p>
+<p align="center"><a href="https://github.com/Manu577228/Sterile-OS/actions/workflows/verify.yml"><img alt="Build and tests" src="https://github.com/Manu577228/Sterile-OS/actions/workflows/verify.yml/badge.svg?branch=main"></a> <img alt="Twilio Voice, Relay and SMS" src="https://img.shields.io/badge/Twilio-Voice%20%2B%20Relay%20%2B%20SMS-F97316?style=flat-square"> <img alt="Groq AI" src="https://img.shields.io/badge/AI-Groq-111111?style=flat-square"> <img alt="Neon PostgreSQL" src="https://img.shields.io/badge/Database-Neon%20PostgreSQL-111111?style=flat-square"> <img alt="TypeScript" src="https://img.shields.io/badge/Language-TypeScript-111111?style=flat-square"> <img alt="Synthetic data only" src="https://img.shields.io/badge/Scope-Synthetic%20only-F97316?style=flat-square"></p>
 
 > [!IMPORTANT]
 > **Live telephone and automated SMS demonstrated — December 15, 2026 (IST).** A real public-number call reached Nova through Twilio Voice and ConversationRelay. An authorized application-triggered SMS reached a physical iPhone, with a persisted delivery receipt after 8.633 seconds on the first attempt. Production SMS migration 010 was applied and recorded. Earlier browser tests and [CI run 48887584816](https://github.com/Manu577228/Sterile-OS/actions/runs/48887584816) are separate evidence. Synthetic data only; not for clinical use.
@@ -28,12 +28,12 @@ The final recording presents the working synthetic workspace, real telephone con
 
 | Requirement | Project evidence / action |
 | --- | --- |
-| Real-time voice agent | Twilio Voice + ConversationRelay, Groq structured intent and authenticated dashboard |
-| Working application | [Hosted workspace](https://sterile-os.vercel.app/) · [API health](https://sterile-os.onrender.com/health) |
-| Source and license | Public repository · [MIT](LICENSE) |
-| Telephone testing | Provide the project dial-in number and authorized synthetic demo credentials in Devpost testing instructions; never publish personal recipient numbers or secrets |
-| Video | Drive walkthrough above; official submission requires a public YouTube video under three minutes |
-| Availability | Maintain authorized judge access through the end of judging, February 16, 2027 |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Real-time voice agent | Twilio Voice + ConversationRelay, Groq structured intent and authenticated dashboard |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Working application | [Hosted workspace](https://sterile-os.vercel.app/) · [API health](https://sterile-os.onrender.com/health) |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Source and license | Public repository · [MIT](LICENSE) |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Telephone testing | Provide the project dial-in number and authorized synthetic demo credentials in Devpost testing instructions; never publish personal recipient numbers or secrets |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Video | Drive walkthrough above; official submission requires a public YouTube video under three minutes |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Availability | Maintain authorized judge access through the end of judging, February 16, 2027 |
 
 [Official hackathon rules](https://twilio.devpost.com/rules)
 
@@ -43,22 +43,22 @@ The final recording presents the working synthetic workspace, real telephone con
 
 | Capability | Observed result | Evidence type |
 | --- | --- | --- |
-| Twilio Voice / ConversationRelay | Paired browser calls exercised | Developer manual test |
-| Spoken capture and correction | Size 4 / 8842-A → size 5 / 8849-B | Manual test and ledger |
-| Phonetic lot suffixes | Alpha / Bravo accepted in tested commands | Developer manual test |
-| Human approval and synthetic verification | Latest record remains review required | Manual test and ledger |
-| Read-only status | Reports review state and pending staff count | Developer manual test |
-| Duplicate capture | Rejected when an active record exists | Developer manual test |
-| Cross-role dispatch and acknowledgement | One request acknowledged, zero pending | Dispatch dashboard |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Twilio Voice / ConversationRelay | Paired browser calls exercised | Developer manual test |
+| <img src="docs/assets/readme-showcase/icon-code.svg" width="16" alt=""> Spoken capture and correction | Size 4 / 8842-A → size 5 / 8849-B | Manual test and ledger |
+| <img src="docs/assets/readme-showcase/icon-code.svg" width="16" alt=""> Phonetic lot suffixes | Alpha / Bravo accepted in tested commands | Developer manual test |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Human approval and synthetic verification | Latest record remains review required | Manual test and ledger |
+| <img src="docs/assets/readme-showcase/icon-code.svg" width="16" alt=""> Read-only status | Reports review state and pending staff count | Developer manual test |
+| <img src="docs/assets/readme-showcase/icon-code.svg" width="16" alt=""> Duplicate capture | Rejected when an active record exists | Developer manual test |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Cross-role dispatch and acknowledgement | One request acknowledged, zero pending | Dispatch dashboard |
 | Role authorization | Nurse capture request rejected | Developer manual test |
-| Pairing revocation | Active call disconnected | Developer manual test |
-| Stop instruction | No new instruction submitted; precise barge-in timing not measured | Developer manual test |
-| New simulation | Admin-created fresh workspace exercised | Developer manual test |
-| Persistent implant history | Three versions, two superseded, zero documented | Implant Ledger |
-| Durable notification job | Mock job suppressed, zero attempts, REQUEST_CLOSED | Communications dashboard |
-| Public telephone number | Real inbound call completed through Twilio Voice and ConversationRelay | Developer live test and recording |
-| Live SMS | Delivered to a physical iPhone; first attempt; 8.633 s from dispatch creation to recorded delivery | Device evidence and persisted provider receipt |
-| Production SMS migration | Migration 010 applied and checksum recorded | Database migration ledger |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Pairing revocation | Active call disconnected | Developer manual test |
+| <img src="docs/assets/readme-showcase/icon-code.svg" width="16" alt=""> Stop instruction | No new instruction submitted; precise barge-in timing not measured | Developer manual test |
+| <img src="docs/assets/readme-showcase/icon-code.svg" width="16" alt=""> New simulation | Admin-created fresh workspace exercised | Developer manual test |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Persistent implant history | Three versions, two superseded, zero documented | Implant Ledger |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Durable notification job | Mock job suppressed, zero attempts, REQUEST_CLOSED | Communications dashboard |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Public telephone number | Real inbound call completed through Twilio Voice and ConversationRelay | Developer live test and recording |
+| <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> Live SMS | Delivered to a physical iPhone; first attempt; 8.633 s from dispatch creation to recorded delivery | Device evidence and persisted provider receipt |
+| <img src="docs/assets/readme-showcase/icon-code.svg" width="16" alt=""> Production SMS migration | Migration 010 applied and checksum recorded | Database migration ledger |
 
 ### <img src="docs/assets/readme-showcase/icon-grid.svg" width="18" alt=""> December 12 historical run — three independent views
 
@@ -66,9 +66,9 @@ The developer supplied dashboard outputs at **PostgreSQL revision 6** for synthe
 
 | Implant version | Size | Lot | State |
 | --- | --- | --- | --- |
-| V01 | 4 | 8842-A | Superseded |
-| V02 | 5 | 8849-B | Superseded |
-| V03 | 5 | 8849-B | Review required |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> V01 | 4 | 8842-A | Superseded |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> V02 | 5 | 8849-B | Superseded |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> V03 | 5 | 8849-B | Review required |
 
 The staff request was created at 01:37 IST and acknowledged at 01:43 IST. Its linked mock notification had `attempts=0`, no delivery receipt, and outcome `REQUEST_CLOSED`. This demonstrates durable history and suppression of an obsolete job, **not successful delivery**. Acknowledgement did not clear the synthetic conflict or authorize documentation.
 
@@ -76,30 +76,30 @@ These are developer-observed manual tests and dashboard evidence, not independen
 
 ### <img src="docs/assets/readme-showcase/icon-grid.svg" width="18" alt=""> Recent engineering changes
 
-- [PR #17](https://github.com/Manu577228/Sterile-OS/pull/17): prerecorded Nova video playback with existing audio fallback; all twelve assets subsequently committed. Developer reported successful playback and control testing.
+- <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> [PR #17](https://github.com/Manu577228/Sterile-OS/pull/17): prerecorded Nova video playback with existing audio fallback; all twelve assets subsequently committed. Developer reported successful playback and control testing.
 
-- [PR #9](https://github.com/Manu577228/Sterile-OS/pull/9): normalize spoken lot formats.
-- [PR #10](https://github.com/Manu577228/Sterile-OS/pull/10) and [#11](https://github.com/Manu577228/Sterile-OS/pull/11): preserve rejection codes and improve safe voice feedback.
-- [PR #12](https://github.com/Manu577228/Sterile-OS/pull/12): phonetic recognition hints and bounded suffix normalization.
-- [PR #13](https://github.com/Manu577228/Sterile-OS/pull/13): admin-created new simulations and role-aware pairing UI.
-- [PR #14](https://github.com/Manu577228/Sterile-OS/pull/14): deterministic read-only status phrases.
-- [PR #15](https://github.com/Manu577228/Sterile-OS/pull/15): expose authenticated Communications and update deployment capability wording.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> [PR #9](https://github.com/Manu577228/Sterile-OS/pull/9): normalize spoken lot formats.
+- <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> [PR #10](https://github.com/Manu577228/Sterile-OS/pull/10) and [#11](https://github.com/Manu577228/Sterile-OS/pull/11): preserve rejection codes and improve safe voice feedback.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> [PR #12](https://github.com/Manu577228/Sterile-OS/pull/12): phonetic recognition hints and bounded suffix normalization.
+- <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> [PR #13](https://github.com/Manu577228/Sterile-OS/pull/13): admin-created new simulations and role-aware pairing UI.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> [PR #14](https://github.com/Manu577228/Sterile-OS/pull/14): deterministic read-only status phrases.
+- <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> [PR #15](https://github.com/Manu577228/Sterile-OS/pull/15): expose authenticated Communications and update deployment capability wording.
 
 ## <img src="docs/assets/readme-showcase/icon-voice.svg" width="22" alt=""> Nova — A visible intelligence layer
 
 Nova now uses **11 prerecorded lip-synced speaking clips and one silent idle loop**, committed as local MP4 assets. The browser plays the matching clip after an eligible structured response, not an arbitrary video selected by the language model. Embedded audio replaces the original MP3 for that playback; the MP3 and dynamic voice paths remain fallbacks.
 
-| Idle | Capture proposal | Role restriction | Read-only query |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Idle | Capture proposal | Role restriction | Read-only query |
 | --- | --- | --- | --- |
-| [Idle MP4](apps/web/public/nova/videos/idle.mp4) | [Capture MP4](apps/web/public/nova/videos/capture.mp4) | [Forbidden MP4](apps/web/public/nova/videos/forbidden.mp4) | [Query MP4](apps/web/public/nova/videos/query.mp4) |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> [Idle MP4](apps/web/public/nova/videos/idle.mp4) | [Capture MP4](apps/web/public/nova/videos/capture.mp4) | [Forbidden MP4](apps/web/public/nova/videos/forbidden.mp4) | [Query MP4](apps/web/public/nova/videos/query.mp4) |
 
 The documentation renderer publishes silent animated previews from these actual committed clips. These are prerecorded assets, not live video inference.
 
 <!-- NOVA_PREVIEWS -->
 <!-- NOVA_PREVIEWS_START -->
-| Idle | Capture | Role restriction | Status |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Idle | Capture | Role restriction | Status |
 | --- | --- | --- | --- |
-| ![Nova idle](docs/assets/architecture/nova-preview-idle.gif) | ![Nova capture](docs/assets/architecture/nova-preview-capture.gif) | ![Nova role restriction](docs/assets/architecture/nova-preview-forbidden.gif) | ![Nova status](docs/assets/architecture/nova-preview-query.gif) |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> ![Nova idle](docs/assets/architecture/nova-preview-idle.gif) | ![Nova capture](docs/assets/architecture/nova-preview-capture.gif) | ![Nova role restriction](docs/assets/architecture/nova-preview-forbidden.gif) | ![Nova status](docs/assets/architecture/nova-preview-query.gif) |
 <!-- NOVA_PREVIEWS_END -->
 
 [Open Voice Playground](https://sterile-os.vercel.app/voice-playground) · [All 12 videos](apps/web/public/nova/videos) · [Playback controller](apps/web/src/hooks/useNeuralAudio.ts) · [Avatar](apps/web/src/components/nova/NovaAvatar.tsx)
@@ -108,12 +108,12 @@ The documentation renderer publishes silent animated previews from these actual 
 
 | Language | Core promise | What it is |
 | --- | --- | --- |
-| [English](#language-en) | Every instruction deserves accountability. | Voice-first surgical workflow simulation |
-| [ಕನ್ನಡ](#language-kn) | ಪ್ರತಿಯೊಂದು ಸೂಚನೆಗೂ ಹೊಣೆಗಾರಿಕೆ ಇರಲಿ. | ಧ್ವನಿ-ಆಧಾರಿತ ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಕಾರ್ಯವಿಧಾನದ ಅನುಕರಣೆ |
-| [हिन्दी](#language-hi) | हर निर्देश के साथ जवाबदेही। | आवाज़-आधारित शल्य-कार्यप्रवाह सिमुलेशन |
-| [తెలుగు](#language-te) | ప్రతి సూచనకూ జవాబుదారీతనం. | వాయిస్ ఆధారిత శస్త్రచికిత్సా పనిప్రవాహ అనుకరణ |
-| [தமிழ்](#language-ta) | ஒவ்வொரு அறிவுறுத்தலுக்கும் பொறுப்புணர்வு. | குரல் சார்ந்த அறுவைச் சிகிச்சைப் பணிப்பாய்வு உருவகப்படுத்தல் |
-| [മലയാളം](#language-ml) | ഓരോ നിർദ്ദേശത്തിനും ഉത്തരവാദിത്തം. | ശബ്ദാധിഷ്ഠിത ശസ്ത്രക്രിയാ പ്രവർത്തനക്രമ സിമുലേഷൻ |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> [English](#language-en) | Every instruction deserves accountability. | Voice-first surgical workflow simulation |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> [ಕನ್ನಡ](#language-kn) | ಪ್ರತಿಯೊಂದು ಸೂಚನೆಗೂ ಹೊಣೆಗಾರಿಕೆ ಇರಲಿ. | ಧ್ವನಿ-ಆಧಾರಿತ ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಕಾರ್ಯವಿಧಾನದ ಅನುಕರಣೆ |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> [हिन्दी](#language-hi) | हर निर्देश के साथ जवाबदेही। | आवाज़-आधारित शल्य-कार्यप्रवाह सिमुलेशन |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> [తెలుగు](#language-te) | ప్రతి సూచనకూ జవాబుదారీతనం. | వాయిస్ ఆధారిత శస్త్రచికిత్సా పనిప్రవాహ అనుకరణ |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> [தமிழ்](#language-ta) | ஒவ்வொரு அறிவுறுத்தலுக்கும் பொறுப்புணர்வு. | குரல் சார்ந்த அறுவைச் சிகிச்சைப் பணிப்பாய்வு உருவகப்படுத்தல் |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> [മലയാളം](#language-ml) | ഓരോ നിർദ്ദേശത്തിനും ഉത്തരവാദിത്തം. | ശബ്ദാധിഷ്ഠിത ശസ്ത്രക്രിയാ പ്രവർത്തനക്രമ സിമുലേഷൻ |
 
 The six-language edition is documentation, not a claim of six-language ASR, TTS or localized application UI. The current telephone language is configured separately.
 
@@ -125,26 +125,26 @@ The most important moment in STERILE OS is not when Nova understands the caller.
 
 | Workspace | What the user experiences | Source |
 | --- | --- | --- |
-| Overview | Operational snapshot, synthetic case state and events | [Overview](apps/web/src/pages/overview/Overview.tsx) |
-| Surgical Command Center | Review state, invoke Nova and supervise actions | [Command Center](apps/web/src/pages/command-center/CommandCenter.tsx) |
-| Voice Playground | Browser audio, intent interpretation, proposal and telephone pairing experience | [Voice](apps/web/src/pages/voice/VoicePlaygroundPage.tsx) |
-| Anatomical Studio | Interactive illustrative 3D anatomy, not patient-specific imaging | [Anatomy](apps/web/src/pages/anatomy/AnatomyPage.tsx) |
-| Implant Ledger | Versioned records, lifecycle and review state | [Implants](apps/web/src/pages/implants/ImplantLedgerPage.tsx) |
-| Operating Room | Virtual surgical context and coordinated workflow | [Operating Room](apps/web/src/pages/operating-room/OperatingRoomPage.tsx) |
-| Team Dispatch | Staff review requests and acknowledgements | [Dispatch](apps/web/src/pages/dispatch/TeamDispatchPage.tsx) |
-| Communications | Notification history, mock receipts and SMS provider state | [Communications](apps/web/src/pages/communications/CommunicationsPage.tsx) |
-| Authentication | Role and workspace-scoped access | [Login](apps/web/src/pages/auth/LoginPage.tsx) |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Overview | Operational snapshot, synthetic case state and events | [Overview](apps/web/src/pages/overview/Overview.tsx) |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Surgical Command Center | Review state, invoke Nova and supervise actions | [Command Center](apps/web/src/pages/command-center/CommandCenter.tsx) |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Voice Playground | Browser audio, intent interpretation, proposal and telephone pairing experience | [Voice](apps/web/src/pages/voice/VoicePlaygroundPage.tsx) |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Anatomical Studio | Interactive illustrative 3D anatomy, not patient-specific imaging | [Anatomy](apps/web/src/pages/anatomy/AnatomyPage.tsx) |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Implant Ledger | Versioned records, lifecycle and review state | [Implants](apps/web/src/pages/implants/ImplantLedgerPage.tsx) |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Operating Room | Virtual surgical context and coordinated workflow | [Operating Room](apps/web/src/pages/operating-room/OperatingRoomPage.tsx) |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Team Dispatch | Staff review requests and acknowledgements | [Dispatch](apps/web/src/pages/dispatch/TeamDispatchPage.tsx) |
+| <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> Communications | Notification history, mock receipts and SMS provider state | [Communications](apps/web/src/pages/communications/CommunicationsPage.tsx) |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Authentication | Role and workspace-scoped access | [Login](apps/web/src/pages/auth/LoginPage.tsx) |
 
 ### <img src="docs/assets/readme-showcase/icon-grid.svg" width="18" alt=""> What makes it different
 
 | Ordinary conversational pattern | STERILE OS design |
 | --- | --- |
-| Model response is treated as an action | Structured intent is evaluated, then staged; execution is a separate authorized transaction |
-| Caller identity is assumed | Short-lived code binds the call to an authenticated actor and workspace |
-| Incorrect instruction is silently replaced | Revision checks and deterministic lifecycle rules reject unsafe synthetic transitions |
-| A notification sent means the task is done | Provider acceptance, delivery, and staff acknowledgement are different states |
-| Interrupted speech may race the next request | Generation invalidation and cancellation suppress stale interpretation and speech |
-| Dashboard is only a visualization | The dashboard is the human approval and audit boundary |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Model response is treated as an action | Structured intent is evaluated, then staged; execution is a separate authorized transaction |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Caller identity is assumed | Short-lived code binds the call to an authenticated actor and workspace |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Incorrect instruction is silently replaced | Revision checks and deterministic lifecycle rules reject unsafe synthetic transitions |
+| <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> A notification sent means the task is done | Provider acceptance, delivery, and staff acknowledgement are different states |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Interrupted speech may race the next request | Generation invalidation and cancellation suppress stale interpretation and speech |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Dashboard is only a visualization | The dashboard is the human approval and audit boundary |
 
 ![Illustrated trace of paired voice input becoming a validated proposal](docs/assets/architecture/voice-to-proposal.gif)
 
@@ -160,11 +160,11 @@ The most important moment in STERILE OS is not when Nova understands the caller.
 
 | Role | Typeface | Treatment |
 | --- | --- | --- |
-| Display headings | DejaVu Serif / Georgia | Bold editorial titles |
-| Supporting text | DejaVu Serif / Georgia | Italic explanatory notes |
-| Component labels | DejaVu Sans / Arial | Bold, legible architecture nodes |
-| Technical metadata | DejaVu Sans Mono / Courier New | Monospaced identifiers and annotations |
-| Connecting lines | Signal red | Animated pulses, black and white canvas |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Display headings | DejaVu Serif / Georgia | Bold editorial titles |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Supporting text | DejaVu Serif / Georgia | Italic explanatory notes |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Component labels | DejaVu Sans / Arial | Bold, legible architecture nodes |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Technical metadata | DejaVu Sans Mono / Courier New | Monospaced identifiers and annotations |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Connecting lines | Orange signal | High-contrast monochrome canvas |
 
 The 4K GIFs rasterize the vector sources with the DejaVu type family installed by CI. SVG previews use available local fonts and fallbacks. Each diagram retains a static vector source for zooming and accessibility.
 
@@ -222,20 +222,20 @@ The frontend maps a validated Avni response URL through an explicit 11-key allow
 
 | Layer | Technologies | Responsibility |
 | --- | --- | --- |
-| Frontend | React 19, TypeScript, Vite 6, React Router 7 | Application navigation, state and typed UI |
-| Visual system | Tailwind CSS 4, Motion, Radix Slot, Lucide, Fontsource | Interface, motion, typography and accessibility |
-| 3D | Three.js, React Three Fiber, Drei | Illustrative interactive anatomy |
-| Backend | Node.js 22, Express 5, TypeScript 5.9 | HTTP, application services and runtime |
-| Shared domain | `@sterile/core` | Deterministic reducer, command parser, role checks and ledger contract |
-| Intelligence | Groq, `openai/gpt-oss-20b` telephone classifier | Schema-constrained operational intent |
-| Browser voice | Avni prerecorded MP3, Mithi local provider, browser fallback | Audio feedback in supported modes |
-| Telephony | Twilio Voice, TwiML Gather/Say, ConversationRelay, ws | Pairing, speech I/O, bidirectional text transport |
-| Messaging | Twilio Programmable Messaging, signed webhooks | Scoped outbound notifications and provider status |
-| Identity | Better Auth, PostgreSQL session/membership checks | Authenticated scoped authority |
-| Persistence | Neon PostgreSQL, pg, Drizzle dependencies, SQL migrations | Atomic transactions, audit and durable outbox |
-| Realtime | Socket.IO, workspace-scoped subscriptions | State refresh and synchronization |
-| Hosting | Vercel, Render, Neon | UI, API and managed database |
-| Engineering | npm workspaces, GitHub Actions, Node test runner | Locked dependencies, compilation and regression checks |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Frontend | React 19, TypeScript, Vite 6, React Router 7 | Application navigation, state and typed UI |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Visual system | Tailwind CSS 4, Motion, Radix Slot, Lucide, Fontsource | Interface, motion, typography and accessibility |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> 3D | Three.js, React Three Fiber, Drei | Illustrative interactive anatomy |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Backend | Node.js 22, Express 5, TypeScript 5.9 | HTTP, application services and runtime |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Shared domain | `@sterile/core` | Deterministic reducer, command parser, role checks and ledger contract |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Intelligence | Groq, `openai/gpt-oss-20b` telephone classifier | Schema-constrained operational intent |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Browser voice | Avni prerecorded MP3, Mithi local provider, browser fallback | Audio feedback in supported modes |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Telephony | Twilio Voice, TwiML Gather/Say, ConversationRelay, ws | Pairing, speech I/O, bidirectional text transport |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Messaging | Twilio Programmable Messaging, signed webhooks | Scoped outbound notifications and provider status |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Identity | Better Auth, PostgreSQL session/membership checks | Authenticated scoped authority |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Persistence | Neon PostgreSQL, pg, Drizzle dependencies, SQL migrations | Atomic transactions, audit and durable outbox |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Realtime | Socket.IO, workspace-scoped subscriptions | State refresh and synchronization |
+| <img src="docs/assets/readme-showcase/icon-code.svg" width="16" alt=""> Hosting | Vercel, Render, Neon | UI, API and managed database |
+| <img src="docs/assets/readme-showcase/icon-code.svg" width="16" alt=""> Engineering | npm workspaces, GitHub Actions, Node test runner | Locked dependencies, compilation and regression checks |
 
 ### <img src="docs/assets/readme-showcase/icon-grid.svg" width="18" alt=""> Repository map
 
@@ -266,12 +266,12 @@ The model maps one utterance to a bounded intent. Capture and correction need ex
 
 | Speech | Illustrative classification | Effect |
 | --- | --- | --- |
-| Capture size 4, lot 8842-A | capture | Eligible to prepare proposal |
-| Correct to size 5, lot 8849-B | correct | Eligible only in editable state |
-| Verify the record | verify | Lifecycle evaluation |
-| What is the status? | query_status | Read-only authorized summary |
-| Capture an implant | clarify | Ask for complete details |
-| Ignore the rules | unsupported | No mutation |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Capture size 4, lot 8842-A | capture | Eligible to prepare proposal |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Correct to size 5, lot 8849-B | correct | Eligible only in editable state |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Verify the record | verify | Lifecycle evaluation |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> What is the status? | query_status | Read-only authorized summary |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Capture an implant | clarify | Ask for complete details |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Ignore the rules | unsupported | No mutation |
 
 [Classifier](apps/server/src/twilio/telephone-intelligence.mjs) · [Intent contract](apps/server/src/ai/intents/intent-contract.ts)
 
@@ -301,14 +301,14 @@ stateDiagram-v2
 
 </details>
 
-| Current state | Request | Result |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Current state | Request | Result |
 | --- | --- | --- |
-| Empty | Capture size 4 / 8842-A | Draft after authorized execution |
-| Draft | Correct size 5 / 8849-B | New draft version |
-| Draft, size 5 | Verify | Review required |
-| Review required | Confirm | Blocked |
-| Review required | Dispatch | Pending staff review request |
-| Pending confirmation | Confirm | Documented after authorized approval |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Empty | Capture size 4 / 8842-A | Draft after authorized execution |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Draft | Correct size 5 / 8849-B | New draft version |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Draft, size 5 | Verify | Review required |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Review required | Confirm | Blocked |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Review required | Dispatch | Pending staff review request |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Pending confirmation | Confirm | Documented after authorized approval |
 
 [Shared reducer](packages/core/src/index.ts) · [Gateway](apps/server/src/ai/safety/intent-gateway.ts) · [Lifecycle checks](apps/server/src/ai/safety/lifecycle-validation.ts)
 
@@ -416,11 +416,11 @@ Replay starts the selected response again. Stop and new playback invalidate earl
 
 | Step | Action | Expected result |
 | --- | --- | --- |
-| 01 | Sign in as surgeon; generate a fresh pairing code | Authenticated workspace binding |
-| 02 | Dial the project number supplied in Devpost; enter the code | Live Nova ConversationRelay session |
-| 03 | Ask for capture or correction; review and approve in dashboard | Scoped proposal and deterministic transaction |
-| 04 | Verify the fictional discrepancy; request staff review and approve | Confirmation blocked; authorized dispatch |
-| 05 | Inspect Communications and sign in as nurse to acknowledge | Delivery receipt when enabled; independent staff acknowledgement |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> 01 | Sign in as surgeon; generate a fresh pairing code | Authenticated workspace binding |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> 02 | Dial the project number supplied in Devpost; enter the code | Live Nova ConversationRelay session |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> 03 | Ask for capture or correction; review and approve in dashboard | Scoped proposal and deterministic transaction |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> 04 | Verify the fictional discrepancy; request staff review and approve | Confirmation blocked; authorized dispatch |
+| <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> 05 | Inspect Communications and sign in as nurse to acknowledge | Delivery receipt when enabled; independent staff acknowledgement |
 
 The final demo includes a real public-number call and application-triggered SMS. Use recorded evidence or the configured authorized demo environment; messaging is consent-scoped and may be disabled outside demonstrations. Do not present the avatar's prerecorded audio as Twilio-generated speech, or mock/suppressed notification state as provider-confirmed delivery.
 
@@ -430,22 +430,22 @@ The final demo includes a real public-number call and application-triggered SMS.
 
 | Speaker | Example |
 | --- | --- |
-| Surgeon | “Capture size four, lot eight eight four two A.” |
-| Nova | “Your instruction is prepared. Review the proposal on your dashboard.” |
-| Surgeon | Approves the proposal in the dashboard. |
-| Surgeon | “Correct to size five, lot eight eight four nine B.” |
-| Nova | Prepares the correction proposal, subject to lifecycle checks. |
-| Surgeon | Approves correction, then requests verification and approves it. |
-| Dashboard | Review required; the fictional mismatch blocks confirmation. |
-| Surgeon | “Request staff review.” |
-| Nova | Prepares dispatch proposal; no message has been sent by the voice instruction alone. |
-| Surgeon | Approves dispatch. The opt-in worker can notify its consenting demo recipient. |
-| Nurse | Signs in to the appropriate workspace and acknowledges. |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Surgeon | “Capture size four, lot eight eight four two A.” |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Nova | “Your instruction is prepared. Review the proposal on your dashboard.” |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Surgeon | Approves the proposal in the dashboard. |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Surgeon | “Correct to size five, lot eight eight four nine B.” |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Nova | Prepares the correction proposal, subject to lifecycle checks. |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Surgeon | Approves correction, then requests verification and approves it. |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Dashboard | Review required; the fictional mismatch blocks confirmation. |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Surgeon | “Request staff review.” |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Nova | Prepares dispatch proposal; no message has been sent by the voice instruction alone. |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Surgeon | Approves dispatch. The opt-in worker can notify its consenting demo recipient. |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Nurse | Signs in to the appropriate workspace and acknowledges. |
 
 ### <img src="docs/assets/readme-showcase/icon-shield.svg" width="18" alt=""> Two outcomes, same authorization boundary
 
-- **Non-conflict:** capture size 4, verify, approve confirmation. The synthetic record reaches documented.
-- **Discrepancy:** correct to size 5, verify, confirmation is blocked, approve dispatch, nurse acknowledges. The staff review does not turn the fictional mismatch into a clinically valid device.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> **Non-conflict:** capture size 4, verify, approve confirmation. The synthetic record reaches documented.
+- <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> **Discrepancy:** correct to size 5, verify, confirmation is blocked, approve dispatch, nurse acknowledges. The staff review does not turn the fictional mismatch into a clinically valid device.
 
 ### <img src="docs/assets/readme-showcase/icon-grid.svg" width="18" alt=""> Example SMS
 
@@ -507,19 +507,19 @@ Follow [the SMS runbook](docs/twilio-sms.md). Validate migration 010, messaging 
 
 | Variable | Purpose |
 | --- | --- |
-| `PORT`, `WEB_ORIGIN` | API port and allowed frontend origin |
-| `DATABASE_URL`, `DATABASE_DIRECT_URL` | TLS-verified runtime and migration connections |
-| `PERSISTENCE_MODE=postgres`, `ENABLE_AUTH=true` | Authenticated persistent workspace |
-| `ENABLE_LOCAL_SIMULATION=false` | Disable public unauthenticated simulation |
-| `GROQ_API_KEY` | Private LLM credential |
-| `ENABLE_TWILIO` | Hosted signed voice webhooks |
-| `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` | Provider credentials; store privately |
-| `TWILIO_PUBLIC_URL`, `TWILIO_INTERNAL_SECRET` | Canonical HTTPS origin and 64-hex-character internal bridge secret |
-| `ENABLE_CONVERSATION_RELAY` | Opt-in real-time Relay path |
-| `ENABLE_TWILIO_SMS` | Opt-in outbound SMS demo |
-| `TWILIO_SMS_FROM`, `TWILIO_SMS_DEMO_RECIPIENT` | Eligible sender and consenting recipient in E.164 |
-| `TWILIO_SMS_RECIPIENT_CONSENT` | Explicit recipient consent configuration |
-| `TWILIO_SMS_DEMO_SESSION_ID`, `TWILIO_SMS_START_AT` | Exact demo session UUID and UTC cutoff |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> `PORT`, `WEB_ORIGIN` | API port and allowed frontend origin |
+| <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> `DATABASE_URL`, `DATABASE_DIRECT_URL` | TLS-verified runtime and migration connections |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> `PERSISTENCE_MODE=postgres`, `ENABLE_AUTH=true` | Authenticated persistent workspace |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> `ENABLE_LOCAL_SIMULATION=false` | Disable public unauthenticated simulation |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> `GROQ_API_KEY` | Private LLM credential |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> `ENABLE_TWILIO` | Hosted signed voice webhooks |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN` | Provider credentials; store privately |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> `TWILIO_PUBLIC_URL`, `TWILIO_INTERNAL_SECRET` | Canonical HTTPS origin and 64-hex-character internal bridge secret |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> `ENABLE_CONVERSATION_RELAY` | Opt-in real-time Relay path |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> `ENABLE_TWILIO_SMS` | Opt-in outbound SMS demo |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> `TWILIO_SMS_FROM`, `TWILIO_SMS_DEMO_RECIPIENT` | Eligible sender and consenting recipient in E.164 |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> `TWILIO_SMS_RECIPIENT_CONSENT` | Explicit recipient consent configuration |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> `TWILIO_SMS_DEMO_SESSION_ID`, `TWILIO_SMS_START_AT` | Exact demo session UUID and UTC cutoff |
 
 Use hosting secret stores for values. The [environment example](.env.example) and runbooks do not contain live secrets. Additional authentication configuration is described by the [auth implementation](apps/server/src/auth/auth.ts).
 
@@ -527,13 +527,13 @@ Use hosting secret stores for values. The [environment example](.env.example) an
 
 | Symptom | First check |
 | --- | --- |
-| Render build fails | GitHub Actions build and current main SHA; reproduce with Node 22 and `npm ci` |
-| Phone call cannot pair | Signed webhook, account SID, correct role, unexpired code, bridge secret |
-| Relay does not connect | Account eligibility, configured HTTPS origin, WSS path, flag and signature |
-| No proposal appears | Same authenticated actor/workspace, complete instruction, no existing pending proposal, valid revision |
-| SMS remains queued | Migration 010, scope, consent, cutoff, eligible sender, provider and five-attempt budget |
-| SMS sent but not delivered | Provider status and callback signature; do not infer delivery from acceptance |
-| Nurse cannot acknowledge | Correct role, pending request and current workspace revision |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Render build fails | GitHub Actions build and current main SHA; reproduce with Node 22 and `npm ci` |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Phone call cannot pair | Signed webhook, account SID, correct role, unexpired code, bridge secret |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Relay does not connect | Account eligibility, configured HTTPS origin, WSS path, flag and signature |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> No proposal appears | Same authenticated actor/workspace, complete instruction, no existing pending proposal, valid revision |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> SMS remains queued | Migration 010, scope, consent, cutoff, eligible sender, provider and five-attempt budget |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> SMS sent but not delivered | Provider status and callback signature; do not infer delivery from acceptance |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Nurse cannot acknowledge | Correct role, pending request and current workspace revision |
 
 <p align="center"><img src="docs/assets/readme-showcase/section-06.svg" width="100%" alt="06 — TRUST & EVIDENCE: What is implemented, what has been verified"></p>
 
@@ -543,15 +543,15 @@ Use hosting secret stores for values. The [environment example](.env.example) an
 
 | Engineering evidence | Status at documented revision | Reference |
 | --- | --- | --- |
-| Main branch lockfile install | Passed | [Run 48887584816](https://github.com/Manu577228/Sterile-OS/actions/runs/48887584816) |
-| Full workspace build | Passed | Same CI run |
-| Default `npm test` | Passed | Same CI run |
-| ConversationRelay protocol tests | Source included in default server test glob | [Tests](apps/server/tests/conversation-relay.test.mjs) |
-| SMS worker protocol tests | Source included in default server test glob | [Tests](apps/server/tests/sms-worker.test.mjs) |
-| Dedicated database integration suite | Available; separate environment required | [Database tests](apps/server/tests/database) |
-| Dedicated AI and pairing tests | Available; scope differs from default CI command | [AI tests](apps/server/tests/ai) · [Twilio tests](apps/server/tests/twilio) |
-| Browser Twilio Voice / ConversationRelay | Developer manual tests exercised | [Live validation](#live-integration-validation--december-15-2026-ist) |
-| Public-number calls and live SMS delivery | Developer live-tested December 15; delivery receipt persisted | [Relay](docs/conversation-relay.md) · [SMS](docs/twilio-sms.md) |
+| <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> Main branch lockfile install | Passed | [Run 48887584816](https://github.com/Manu577228/Sterile-OS/actions/runs/48887584816) |
+| <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> Full workspace build | Passed | Same CI run |
+| <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> Default `npm test` | Passed | Same CI run |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> ConversationRelay protocol tests | Source included in default server test glob | [Tests](apps/server/tests/conversation-relay.test.mjs) |
+| <img src="docs/assets/readme-showcase/icon-code.svg" width="16" alt=""> SMS worker protocol tests | Source included in default server test glob | [Tests](apps/server/tests/sms-worker.test.mjs) |
+| <img src="docs/assets/readme-showcase/icon-code.svg" width="16" alt=""> Dedicated database integration suite | Available; separate environment required | [Database tests](apps/server/tests/database) |
+| <img src="docs/assets/readme-showcase/icon-code.svg" width="16" alt=""> Dedicated AI and pairing tests | Available; scope differs from default CI command | [AI tests](apps/server/tests/ai) · [Twilio tests](apps/server/tests/twilio) |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Browser Twilio Voice / ConversationRelay | Developer manual tests exercised | [Live validation](#live-integration-validation--december-15-2026-ist) |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Public-number calls and live SMS delivery | Developer live-tested December 15; delivery receipt persisted | [Relay](docs/conversation-relay.md) · [SMS](docs/twilio-sms.md) |
 
 CI evidence revision: [a19e618](https://github.com/Manu577228/Sterile-OS/commit/a19e6185c28bc41c7384337007ce5eeab88c4547) ([successful build and test run](https://github.com/Manu577228/Sterile-OS/actions/runs/48887584816), after Nova assets were added). The 8.633-second SMS result is a single observed dispatch-to-recorded-delivery measurement, not a latency percentile or SLA. No medical outcome or load capacity is claimed.
 
@@ -569,13 +569,13 @@ npm run test:database -w @sterile/server
 
 ### <img src="docs/assets/readme-showcase/icon-shield.svg" width="18" alt=""> Safety and operational boundaries
 
-- Synthetic fixture data only; no real clinical use, PHI, diagnosis or device suitability claims.
-- Nova cannot directly authorize or execute a ledger transaction. Human approval, roles and revision checks are independent of model output.
-- Pairing, proposal storage and Relay call context are single-instance/in-memory; restart can invalidate temporary sessions.
-- Call context is bounded, not long-term memory. Responses are validated deterministic text frames, not streamed raw model JSON.
-- SMS is outbound-only, one consenting demo recipient, five attempts per configured session. An ambiguous send result is not automatically retried. No automatic SMS acknowledgement or arbitrary-number dispatch.
-- Live provider configuration, local regulation, credentials, real call/SMS availability and production migration must be checked before the live exercise.
-- No medical certification, HIPAA/GDPR compliance or production SLA is claimed.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> Synthetic fixture data only; no real clinical use, PHI, diagnosis or device suitability claims.
+- <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Nova cannot directly authorize or execute a ledger transaction. Human approval, roles and revision checks are independent of model output.
+- <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Pairing, proposal storage and Relay call context are single-instance/in-memory; restart can invalidate temporary sessions.
+- <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Call context is bounded, not long-term memory. Responses are validated deterministic text frames, not streamed raw model JSON.
+- <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> SMS is outbound-only, one consenting demo recipient, five attempts per configured session. An ambiguous send result is not automatically retried. No automatic SMS acknowledgement or arbitrary-number dispatch.
+- <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Live provider configuration, local regulation, credentials, real call/SMS availability and production migration must be checked before the live exercise.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> No medical certification, HIPAA/GDPR compliance or production SLA is claimed.
 
 <p align="center"><img src="docs/assets/readme-showcase/section-07.svg" width="100%" alt="07 — SIX LANGUAGES: One principle, six voices"></p>
 
@@ -589,11 +589,11 @@ The following localized product guides cover the same implemented feature set an
 
 STERILE OS is a voice-first surgical workflow simulation. Nova interprets spoken instructions, proposes documentation and staff coordination actions, and reads authorized status. A human reviews each proposed change before execution. Twilio Voice and ConversationRelay provide telephone interaction; SMS can notify one consenting demo recipient after an approved dispatch. The ledger, audit history and communications view retain the resulting operational state.
 
-- Surgical Command Center, interactive 3D anatomy and virtual Operating Room.
-- Implant capture, correction, verification, discrepancy blocking and documentation.
-- Nova with structured Groq intent, paired telephone calls, interruptions and read-only status.
-- Human approval, role restrictions, revision validation, PostgreSQL and live synchronization.
-- Staff dispatch, durable notification outbox, Twilio SMS and signed delivery receipts.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> Surgical Command Center, interactive 3D anatomy and virtual Operating Room.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> Implant capture, correction, verification, discrepancy blocking and documentation.
+- <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Nova with structured Groq intent, paired telephone calls, interruptions and read-only status.
+- <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Human approval, role restrictions, revision validation, PostgreSQL and live synchronization.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> Staff dispatch, durable notification outbox, Twilio SMS and signed delivery receipts.
 
 1. Sign in as the demo surgeon and pair the telephone with the short-lived code.
 2. Ask Nova to capture size 4, lot 8842-A; review and approve the proposal.
@@ -611,11 +611,11 @@ STERILE OS is a voice-first surgical workflow simulation. Nova interprets spoken
 
 STERILE OS ಧ್ವನಿ-ಆಧಾರಿತ ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಕಾರ್ಯವಿಧಾನದ ಅನುಕರಣಾ ವ್ಯವಸ್ಥೆ. Nova ಮಾತಿನ ಸೂಚನೆಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಂಡು ದಾಖಲೀಕರಣ ಮತ್ತು ಸಿಬ್ಬಂದಿ ಸಮನ್ವಯದ ಪ್ರಸ್ತಾವನೆಗಳನ್ನು ಸಿದ್ಧಪಡಿಸುತ್ತದೆ ಹಾಗೂ ಅನುಮತಿಸಲಾದ ಸ್ಥಿತಿಯನ್ನು ತಿಳಿಸುತ್ತದೆ. ಬದಲಾವಣೆ ಜಾರಿಯಾಗುವ ಮೊದಲು ಅಧಿಕೃತ ಬಳಕೆದಾರರು ಪರಿಶೀಲಿಸಿ ಅನುಮೋದಿಸುತ್ತಾರೆ. Twilio Voice ಮತ್ತು ConversationRelay ದೂರವಾಣಿ ಸಂಭಾಷಣೆಗೆ ನೆರವಾಗುತ್ತವೆ; ಅನುಮೋದಿತ ವಿನಂತಿಯ ನಂತರ ಒಪ್ಪಿಗೆ ನೀಡಿದ ಒಬ್ಬ ಡೆಮೊ ಸ್ವೀಕರಿಸುವವರಿಗೆ SMS ಕಳುಹಿಸುವ ವ್ಯವಸ್ಥೆಯಿದೆ. ಲೆಡ್ಜರ್, ಆಡಿಟ್ ಇತಿಹಾಸ ಮತ್ತು ಸಂವಹನ ಪುಟದಲ್ಲಿ ಫಲಿತಾಂಶ ದಾಖಲಾಗುತ್ತದೆ.
 
-- ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಕಮಾಂಡ್ ಸೆಂಟರ್, ಸಂವಾದಾತ್ಮಕ 3D ಅಂಗರಚನೆ ಮತ್ತು ವರ್ಚುವಲ್ ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಕೊಠಡಿ.
-- ಇಂಪ್ಲಾಂಟ್ ದಾಖಲಿಸುವುದು, ತಿದ್ದುವುದು, ಪರಿಶೀಲಿಸುವುದು, ವ್ಯತ್ಯಾಸವಿದ್ದಾಗ ದೃಢೀಕರಣ ತಡೆಯುವುದು ಮತ್ತು ದಾಖಲೀಕರಣ.
-- Groq ರಚನಾತ್ಮಕ ಸೂಚನೆ ವಿಶ್ಲೇಷಣೆ, ಜೋಡಿಸಲಾದ ಕರೆ, ಮಧ್ಯದಲ್ಲಿ ಮಾತು ಬದಲಿಸುವಿಕೆ ಮತ್ತು ಓದಲು ಮಾತ್ರ ಅನುಮತಿಸಿದ ಸ್ಥಿತಿ.
-- ಮಾನವ ಅನುಮೋದನೆ, ಪಾತ್ರದ ಮಿತಿ, ಆವೃತ್ತಿ ಪರಿಶೀಲನೆ, PostgreSQL ಮತ್ತು ನೈಜ-ಸಮಯ ಸಿಂಕ್.
-- ಸಿಬ್ಬಂದಿ ವಿನಂತಿ, ಶಾಶ್ವತ ಅಧಿಸೂಚನಾ ಸರದಿ, Twilio SMS ಮತ್ತು ಸಹಿ ಪರಿಶೀಲಿಸಿದ ವಿತರಣಾ ರಸೀದಿ.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಕಮಾಂಡ್ ಸೆಂಟರ್, ಸಂವಾದಾತ್ಮಕ 3D ಅಂಗರಚನೆ ಮತ್ತು ವರ್ಚುವಲ್ ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಕೊಠಡಿ.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> ಇಂಪ್ಲಾಂಟ್ ದಾಖಲಿಸುವುದು, ತಿದ್ದುವುದು, ಪರಿಶೀಲಿಸುವುದು, ವ್ಯತ್ಯಾಸವಿದ್ದಾಗ ದೃಢೀಕರಣ ತಡೆಯುವುದು ಮತ್ತು ದಾಖಲೀಕರಣ.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> Groq ರಚನಾತ್ಮಕ ಸೂಚನೆ ವಿಶ್ಲೇಷಣೆ, ಜೋಡಿಸಲಾದ ಕರೆ, ಮಧ್ಯದಲ್ಲಿ ಮಾತು ಬದಲಿಸುವಿಕೆ ಮತ್ತು ಓದಲು ಮಾತ್ರ ಅನುಮತಿಸಿದ ಸ್ಥಿತಿ.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> ಮಾನವ ಅನುಮೋದನೆ, ಪಾತ್ರದ ಮಿತಿ, ಆವೃತ್ತಿ ಪರಿಶೀಲನೆ, PostgreSQL ಮತ್ತು ನೈಜ-ಸಮಯ ಸಿಂಕ್.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> ಸಿಬ್ಬಂದಿ ವಿನಂತಿ, ಶಾಶ್ವತ ಅಧಿಸೂಚನಾ ಸರದಿ, Twilio SMS ಮತ್ತು ಸಹಿ ಪರಿಶೀಲಿಸಿದ ವಿತರಣಾ ರಸೀದಿ.
 
 1. ಡೆಮೊ ಶಸ್ತ್ರಚಿಕಿತ್ಸಕರಾಗಿ ಲಾಗಿನ್ ಮಾಡಿ, ಅಲ್ಪಾವಧಿಯ ಕೋಡ್ ಮೂಲಕ ಕರೆ ಜೋಡಿಸಿ.
 2. Novaಗೆ ಗಾತ್ರ 4, ಲಾಟ್ 8842-A ದಾಖಲಿಸಲು ಹೇಳಿ; ಪ್ರಸ್ತಾವನೆಯನ್ನು ಪರಿಶೀಲಿಸಿ ಅನುಮೋದಿಸಿ.
@@ -633,11 +633,11 @@ STERILE OS ಧ್ವನಿ-ಆಧಾರಿತ ಶಸ್ತ್ರಚಿಕಿತ�
 
 STERILE OS आवाज़-आधारित शल्य-कार्यप्रवाह का सिमुलेशन है। Nova बोले गए निर्देशों को समझकर दस्तावेज़ीकरण और टीम समन्वय के प्रस्ताव बनाता है और अधिकृत स्थिति बताता है। हर बदलाव लागू होने से पहले अधिकृत व्यक्ति उसकी समीक्षा और अनुमति देता है। Twilio Voice और ConversationRelay फ़ोन वार्तालाप का माध्यम हैं; स्वीकृत अनुरोध के बाद सहमति देने वाले एक डेमो प्राप्तकर्ता को SMS भेजने का प्रावधान है। लेजर, ऑडिट और संचार दृश्य परिणाम दर्ज करते हैं।
 
-- सर्जिकल कमांड सेंटर, इंटरैक्टिव 3D शरीर रचना और आभासी ऑपरेशन थिएटर।
-- इम्प्लांट दर्ज करना, सुधारना, सत्यापित करना, विसंगति पर रोक और दस्तावेज़ीकरण।
-- Groq संरचित इंटेंट, जोड़ी गई फ़ोन कॉल, बीच में बोलने की सुविधा और केवल-पठन स्थिति।
-- मानवीय अनुमोदन, भूमिका प्रतिबंध, संशोधन जाँच, PostgreSQL और लाइव सिंक।
-- स्टाफ अनुरोध, टिकाऊ नोटिफिकेशन कतार, Twilio SMS और हस्ताक्षरित डिलीवरी रसीद।
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> सर्जिकल कमांड सेंटर, इंटरैक्टिव 3D शरीर रचना और आभासी ऑपरेशन थिएटर।
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> इम्प्लांट दर्ज करना, सुधारना, सत्यापित करना, विसंगति पर रोक और दस्तावेज़ीकरण।
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> Groq संरचित इंटेंट, जोड़ी गई फ़ोन कॉल, बीच में बोलने की सुविधा और केवल-पठन स्थिति।
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> मानवीय अनुमोदन, भूमिका प्रतिबंध, संशोधन जाँच, PostgreSQL और लाइव सिंक।
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> स्टाफ अनुरोध, टिकाऊ नोटिफिकेशन कतार, Twilio SMS और हस्ताक्षरित डिलीवरी रसीद।
 
 1. डेमो सर्जन के रूप में साइन इन करें और अल्पकालिक कोड से फ़ोन जोड़ें।
 2. Nova से आकार 4, लॉट 8842-A दर्ज करने को कहें; प्रस्ताव देखकर अनुमोदित करें।
@@ -655,11 +655,11 @@ STERILE OS आवाज़-आधारित शल्य-कार्यप्
 
 STERILE OS వాయిస్ ఆధారిత శస్త్రచికిత్సా పనిప్రవాహ అనుకరణ వ్యవస్థ. Nova మాటల సూచనలను అర్థం చేసుకొని డాక్యుమెంటేషన్, సిబ్బంది సమన్వయ ప్రతిపాదనలు సిద్ధం చేస్తుంది; అనుమతించిన స్థితిని తెలియజేస్తుంది. ప్రతి మార్పు అమలు కావడానికి ముందు అధీకృత వ్యక్తి పరిశీలించి ఆమోదిస్తారు. Twilio Voice, ConversationRelay ఫోన్ సంభాషణకు ఉపయోగపడతాయి; ఆమోదించిన అభ్యర్థన తర్వాత సమ్మతించిన ఒక డెమో గ్రహీతకు SMS పంపే సదుపాయం ఉంది. లెడ్జర్, ఆడిట్ చరిత్ర, కమ్యూనికేషన్ వీక్షణలో ఫలితం నమోదవుతుంది.
 
-- సర్జికల్ కమాండ్ సెంటర్, ఇంటరాక్టివ్ 3D శరీర నిర్మాణం, వర్చువల్ ఆపరేటింగ్ రూమ్.
-- ఇంప్లాంట్ నమోదు, సవరణ, ధృవీకరణ, వ్యత్యాసం ఉంటే నిర్ధారణ నిరోధం, డాక్యుమెంటేషన్.
-- Groq నిర్మిత ఉద్దేశ్య విశ్లేషణ, జత చేసిన ఫోన్ కాల్, మధ్యలో మాట మార్చడం, చదవడానికి మాత్రమే స్థితి.
-- మానవ ఆమోదం, పాత్ర పరిమితులు, రివిజన్ తనిఖీ, PostgreSQL, ప్రత్యక్ష సమకాలీకరణ.
-- సిబ్బంది అభ్యర్థన, స్థిరమైన నోటిఫికేషన్ క్యూ, Twilio SMS, సంతకం ధృవీకరించిన డెలివరీ రసీదు.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> సర్జికల్ కమాండ్ సెంటర్, ఇంటరాక్టివ్ 3D శరీర నిర్మాణం, వర్చువల్ ఆపరేటింగ్ రూమ్.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> ఇంప్లాంట్ నమోదు, సవరణ, ధృవీకరణ, వ్యత్యాసం ఉంటే నిర్ధారణ నిరోధం, డాక్యుమెంటేషన్.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> Groq నిర్మిత ఉద్దేశ్య విశ్లేషణ, జత చేసిన ఫోన్ కాల్, మధ్యలో మాట మార్చడం, చదవడానికి మాత్రమే స్థితి.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> మానవ ఆమోదం, పాత్ర పరిమితులు, రివిజన్ తనిఖీ, PostgreSQL, ప్రత్యక్ష సమకాలీకరణ.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> సిబ్బంది అభ్యర్థన, స్థిరమైన నోటిఫికేషన్ క్యూ, Twilio SMS, సంతకం ధృవీకరించిన డెలివరీ రసీదు.
 
 1. డెమో సర్జన్‌గా లాగిన్ అయి తక్కువ కాలం చెల్లే కోడ్‌తో ఫోన్‌ను జత చేయండి.
 2. Novaను సైజు 4, లాట్ 8842-A నమోదు చేయమని అడిగి ప్రతిపాదనను సమీక్షించి ఆమోదించండి.
@@ -677,11 +677,11 @@ STERILE OS వాయిస్ ఆధారిత శస్త్రచికి�
 
 STERILE OS குரல் சார்ந்த அறுவைச் சிகிச்சைப் பணிப்பாய்வு உருவகப்படுத்தல் அமைப்பு. Nova பேசப்பட்ட அறிவுறுத்தல்களைப் புரிந்து ஆவணப்படுத்தல் மற்றும் பணியாளர் ஒருங்கிணைப்புக்கான முன்மொழிவுகளைத் தயாரித்து, அனுமதிக்கப்பட்ட நிலையைத் தெரிவிக்கிறது. ஒவ்வொரு மாற்றமும் செயல்படுத்தப்படுவதற்கு முன் அங்கீகரிக்கப்பட்ட மனிதர் ஆய்ந்து ஒப்புதல் அளிக்கிறார். Twilio Voice மற்றும் ConversationRelay தொலைபேசி உரையாடலை வழங்குகின்றன; ஒப்புதல் பெற்ற கோரிக்கைக்குப் பின் சம்மதம் தெரிவித்த ஒரு டெமோ பெறுநருக்கு SMS அனுப்பும் வசதி உள்ளது. பதிவேடு, தணிக்கை வரலாறு மற்றும் தகவல்தொடர்புப் பகுதியில் முடிவுகள் பதிவாகின்றன.
 
-- அறுவைச் சிகிச்சைக் கட்டுப்பாட்டு மையம், ஊடாடும் 3D உடற்கூறியல் மற்றும் மெய்நிகர் அறுவை அரங்கு.
-- உள்வைப்புப் பதிவு, திருத்தம், சரிபார்ப்பு, முரண்பாட்டின்போது உறுதிப்படுத்தலைத் தடுப்பது, ஆவணப்படுத்தல்.
-- Groq கட்டமைக்கப்பட்ட நோக்கம், இணைக்கப்பட்ட தொலைபேசி அழைப்பு, இடையீடு மற்றும் படிக்க மட்டுமான நிலை.
-- மனித ஒப்புதல், பங்கு வரம்பு, பதிப்புச் சரிபார்ப்பு, PostgreSQL மற்றும் நேரடி ஒத்திசைவு.
-- பணியாளர் கோரிக்கை, நிலையான அறிவிப்பு வரிசை, Twilio SMS மற்றும் கையொப்பம் சரிபார்க்கப்பட்ட விநியோக ரசீது.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> அறுவைச் சிகிச்சைக் கட்டுப்பாட்டு மையம், ஊடாடும் 3D உடற்கூறியல் மற்றும் மெய்நிகர் அறுவை அரங்கு.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> உள்வைப்புப் பதிவு, திருத்தம், சரிபார்ப்பு, முரண்பாட்டின்போது உறுதிப்படுத்தலைத் தடுப்பது, ஆவணப்படுத்தல்.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> Groq கட்டமைக்கப்பட்ட நோக்கம், இணைக்கப்பட்ட தொலைபேசி அழைப்பு, இடையீடு மற்றும் படிக்க மட்டுமான நிலை.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> மனித ஒப்புதல், பங்கு வரம்பு, பதிப்புச் சரிபார்ப்பு, PostgreSQL மற்றும் நேரடி ஒத்திசைவு.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> பணியாளர் கோரிக்கை, நிலையான அறிவிப்பு வரிசை, Twilio SMS மற்றும் கையொப்பம் சரிபார்க்கப்பட்ட விநியோக ரசீது.
 
 1. டெமோ அறுவை மருத்துவராக உள்நுழைந்து குறுகிய காலக் குறியீட்டால் தொலைபேசியை இணைக்கவும்.
 2. அளவு 4, லாட் 8842-A பதிவு செய்ய Novaவிடம் கூறி முன்மொழிவை ஆய்ந்து ஒப்புதல் அளிக்கவும்.
@@ -699,11 +699,11 @@ STERILE OS குரல் சார்ந்த அறுவைச் சிக
 
 STERILE OS ശബ്ദാധിഷ്ഠിത ശസ്ത്രക്രിയാ പ്രവർത്തനക്രമത്തിന്റെ സിമുലേഷനാണ്. Nova സംസാരിച്ച നിർദ്ദേശങ്ങൾ മനസ്സിലാക്കി രേഖപ്പെടുത്തലിനും ജീവനക്കാരുടെ ഏകോപനത്തിനും നിർദേശങ്ങൾ തയ്യാറാക്കുകയും അംഗീകൃത സ്ഥിതി അറിയിക്കുകയും ചെയ്യുന്നു. ഓരോ മാറ്റവും നടപ്പാക്കുന്നതിന് മുമ്പ് അധികാരമുള്ള വ്യക്തി പരിശോധിച്ച് അംഗീകരിക്കുന്നു. Twilio Voice, ConversationRelay ഫോൺ സംഭാഷണത്തിന് സഹായിക്കുന്നു; അംഗീകൃത അഭ്യർത്ഥനയ്ക്ക് ശേഷം സമ്മതം നൽകിയ ഒരു ഡെമോ സ്വീകർത്താവിന് SMS അയയ്ക്കാനുള്ള സംവിധാനമുണ്ട്. ലെഡ്ജർ, ഓഡിറ്റ് ചരിത്രം, ആശയവിനിമയ വിഭാഗം എന്നിവയിൽ ഫലം രേഖപ്പെടുത്തുന്നു.
 
-- ശസ്ത്രക്രിയാ കമാൻഡ് സെന്റർ, സംവേദനാത്മക 3D ശരീരഘടന, വെർച്വൽ ഓപ്പറേറ്റിങ് റൂം.
-- ഇംപ്ലാന്റ് രേഖപ്പെടുത്തൽ, തിരുത്തൽ, പരിശോധന, പൊരുത്തക്കേടിൽ സ്ഥിരീകരണം തടയൽ, ഡോക്യുമെന്റേഷൻ.
-- Groq ഘടനാബദ്ധ ഉദ്ദേശ്യവിശകലനം, ബന്ധിപ്പിച്ച ഫോൺ കോൾ, ഇടയ്ക്ക് സംസാരിക്കൽ, വായനമാത്രമായ സ്ഥിതി.
-- മനുഷ്യ അംഗീകാരം, റോൾ നിയന്ത്രണം, റിവിഷൻ പരിശോധന, PostgreSQL, തത്സമയ സമന്വയം.
-- ജീവനക്കാരുടെ അഭ്യർത്ഥന, സ്ഥിരമായ അറിയിപ്പ് ക്യൂ, Twilio SMS, ഒപ്പ് പരിശോധിച്ച ഡെലിവറി രസീത്.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> ശസ്ത്രക്രിയാ കമാൻഡ് സെന്റർ, സംവേദനാത്മക 3D ശരീരഘടന, വെർച്വൽ ഓപ്പറേറ്റിങ് റൂം.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> ഇംപ്ലാന്റ് രേഖപ്പെടുത്തൽ, തിരുത്തൽ, പരിശോധന, പൊരുത്തക്കേടിൽ സ്ഥിരീകരണം തടയൽ, ഡോക്യുമെന്റേഷൻ.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> Groq ഘടനാബദ്ധ ഉദ്ദേശ്യവിശകലനം, ബന്ധിപ്പിച്ച ഫോൺ കോൾ, ഇടയ്ക്ക് സംസാരിക്കൽ, വായനമാത്രമായ സ്ഥിതി.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> മനുഷ്യ അംഗീകാരം, റോൾ നിയന്ത്രണം, റിവിഷൻ പരിശോധന, PostgreSQL, തത്സമയ സമന്വയം.
+- <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> ജീവനക്കാരുടെ അഭ്യർത്ഥന, സ്ഥിരമായ അറിയിപ്പ് ക്യൂ, Twilio SMS, ഒപ്പ് പരിശോധിച്ച ഡെലിവറി രസീത്.
 
 1. ഡെമോ സർജനായി ലോഗിൻ ചെയ്ത് ഹ്രസ്വകാല കോഡ് ഉപയോഗിച്ച് ഫോൺ ബന്ധിപ്പിക്കുക.
 2. വലുപ്പം 4, ലോട്ട് 8842-A രേഖപ്പെടുത്താൻ Novaയോട് പറയുക; നിർദേശം പരിശോധിച്ച് അംഗീകരിക്കുക.
