@@ -14,7 +14,9 @@
 > [!IMPORTANT]
 > **Live telephone and automated SMS demonstrated — December 15, 2026 (IST).** A real public-number call reached Nova through Twilio Voice and ConversationRelay. An authorized application-triggered SMS reached a physical iPhone, with a persisted delivery receipt after 8.633 seconds on the first attempt. Production SMS migration 010 was applied and recorded. Earlier browser tests and [CI run 48887584816](https://github.com/Manu577228/Sterile-OS/actions/runs/48887584816) are separate evidence. Synthetic data only; not for clinical use.
 
-## Product demo
+<p align="center"><img src="docs/assets/readme-showcase/icon-voice.svg" width="24" alt=""> <b>Real phone call</b> &nbsp; · &nbsp; <img src="docs/assets/readme-showcase/icon-check.svg" width="24" alt=""> <b>SMS delivered</b> &nbsp; · &nbsp; <img src="docs/assets/readme-showcase/icon-shield.svg" width="24" alt=""> <b>Human approval</b> &nbsp; · &nbsp; <a href="LICENSE">MIT License</a></p>
+
+## <img src="docs/assets/readme-showcase/icon-play.svg" width="22" alt=""> Product demo
 
 <p align="center"><a href="https://drive.google.com/file/d/1w97xpg0sxp--EZd_NI-i-B44GXzLZcRy/view?usp=drive_link"><img src="docs/assets/readme-showcase/demo-video.svg" width="100%" alt="Watch the STERILE OS product demonstration on Google Drive"></a></p>
 
@@ -22,7 +24,20 @@
 
 The final recording presents the working synthetic workspace, real telephone conversation, human approval and actual SMS delivery.
 
-## Live integration validation — December 15, 2026 (IST)
+### Track 1 submission and judge access
+
+| Requirement | Project evidence / action |
+| --- | --- |
+| Real-time voice agent | Twilio Voice + ConversationRelay, Groq structured intent and authenticated dashboard |
+| Working application | [Hosted workspace](https://sterile-os.vercel.app/) · [API health](https://sterile-os.onrender.com/health) |
+| Source and license | Public repository · [MIT](LICENSE) |
+| Telephone testing | Provide the project dial-in number and authorized synthetic demo credentials in Devpost testing instructions; never publish personal recipient numbers or secrets |
+| Video | Drive walkthrough above; official submission requires a public YouTube video under three minutes |
+| Availability | Maintain authorized judge access through the end of judging, February 16, 2027 |
+
+[Official hackathon rules](https://twilio.devpost.com/rules)
+
+## <img src="docs/assets/readme-showcase/icon-check.svg" width="22" alt=""> Live integration validation — December 15, 2026 (IST)
 
 **Tested deployment:** [Web workspace](https://sterile-os.vercel.app/) · [API health endpoint](https://sterile-os.onrender.com/health) · [Communications](https://sterile-os.vercel.app/communications). December 12 browser-client tests are retained as historical evidence; December 15 adds a real public-number call and application-triggered SMS.
 
@@ -45,7 +60,7 @@ The final recording presents the working synthetic workspace, real telephone con
 | Live SMS | Delivered to a physical iPhone; first attempt; 8.633 s from dispatch creation to recorded delivery | Device evidence and persisted provider receipt |
 | Production SMS migration | Migration 010 applied and checksum recorded | Database migration ledger |
 
-### December 12 historical run — three independent views
+### <img src="docs/assets/readme-showcase/icon-grid.svg" width="18" alt=""> December 12 historical run — three independent views
 
 The developer supplied dashboard outputs at **PostgreSQL revision 6** for synthetic case SYN-0084. The same run was visible across the Implant Ledger, Team Dispatch and Communications.
 
@@ -59,7 +74,7 @@ The staff request was created at 01:37 IST and acknowledged at 01:43 IST. Its li
 
 These are developer-observed manual tests and dashboard evidence, not independently audited production metrics. Raw actor IDs, credentials, pairing codes and provider identifiers are intentionally omitted.
 
-### Recent engineering changes
+### <img src="docs/assets/readme-showcase/icon-grid.svg" width="18" alt=""> Recent engineering changes
 
 - [PR #17](https://github.com/Manu577228/Sterile-OS/pull/17): prerecorded Nova video playback with existing audio fallback; all twelve assets subsequently committed. Developer reported successful playback and control testing.
 
@@ -70,7 +85,7 @@ These are developer-observed manual tests and dashboard evidence, not independen
 - [PR #14](https://github.com/Manu577228/Sterile-OS/pull/14): deterministic read-only status phrases.
 - [PR #15](https://github.com/Manu577228/Sterile-OS/pull/15): expose authenticated Communications and update deployment capability wording.
 
-## Nova — A visible intelligence layer
+## <img src="docs/assets/readme-showcase/icon-voice.svg" width="22" alt=""> Nova — A visible intelligence layer
 
 Nova now uses **11 prerecorded lip-synced speaking clips and one silent idle loop**, committed as local MP4 assets. The browser plays the matching clip after an eligible structured response, not an arbitrary video selected by the language model. Embedded audio replaces the original MP3 for that playback; the MP3 and dynamic voice paths remain fallbacks.
 
@@ -89,7 +104,7 @@ The documentation renderer publishes silent animated previews from these actual 
 
 [Open Voice Playground](https://sterile-os.vercel.app/voice-playground) · [All 12 videos](apps/web/public/nova/videos) · [Playback controller](apps/web/src/hooks/useNeuralAudio.ts) · [Avatar](apps/web/src/components/nova/NovaAvatar.tsx)
 
-## One principle. Six languages.
+## <img src="docs/assets/readme-showcase/icon-book.svg" width="22" alt=""> One principle. Six languages.
 
 | Language | Core promise | What it is |
 | --- | --- | --- |
@@ -104,7 +119,7 @@ The six-language edition is documentation, not a claim of six-language ASR, TTS 
 
 <p align="center"><img src="docs/assets/readme-showcase/section-01.svg" width="100%" alt="01 — THE PRODUCT: From speech to an accountable workflow"></p>
 
-## The product
+## <img src="docs/assets/readme-showcase/icon-grid.svg" width="22" alt=""> The product
 
 The most important moment in STERILE OS is not when Nova understands the caller. It is when the system decides whether the request may become a proposal — and when a human, not the model, authorizes the transaction. The platform brings the simulated operating room, documentation ledger, staff coordination and communications into one traceable workspace.
 
@@ -120,7 +135,7 @@ The most important moment in STERILE OS is not when Nova understands the caller.
 | Communications | Notification history, mock receipts and SMS provider state | [Communications](apps/web/src/pages/communications/CommunicationsPage.tsx) |
 | Authentication | Role and workspace-scoped access | [Login](apps/web/src/pages/auth/LoginPage.tsx) |
 
-### What makes it different
+### <img src="docs/assets/readme-showcase/icon-grid.svg" width="18" alt=""> What makes it different
 
 | Ordinary conversational pattern | STERILE OS design |
 | --- | --- |
@@ -138,7 +153,7 @@ The most important moment in STERILE OS is not when Nova understands the caller.
 
 <p align="center"><img src="docs/assets/readme-showcase/section-02.svg" width="100%" alt="02 — SYSTEM ARCHITECTURE: Voice, intelligence, human approval and committed state"></p>
 
-## System architecture
+## <img src="docs/assets/readme-showcase/icon-layers.svg" width="22" alt=""> System architecture
 
 <details>
 <summary><b>Visual intelligence — typography and motion</b></summary>
@@ -195,7 +210,7 @@ flowchart LR
 
 </details>
 
-### Nova media architecture
+### <img src="docs/assets/readme-showcase/icon-voice.svg" width="18" alt=""> Nova media architecture
 
 ![Nova prerecorded media architecture: trusted response mapping, single audio channel and fallback](docs/assets/architecture/nova-video-architecture.gif)
 
@@ -203,7 +218,7 @@ flowchart LR
 
 The frontend maps a validated Avni response URL through an explicit 11-key allowlist. The browser attempts the matching MP4, with a six-second startup timeout and the existing MP3 as startup fallback. A video error after playback starts stops playback and leaves text available. The idle video loops silently when ready; the original portrait remains the fallback. Reduced-motion preference is checked before starting video playback. No additional runtime avatar inference service is required.
 
-### Technology stack
+### <img src="docs/assets/readme-showcase/icon-grid.svg" width="18" alt=""> Technology stack
 
 | Layer | Technologies | Responsibility |
 | --- | --- | --- |
@@ -222,7 +237,7 @@ The frontend maps a validated Avni response URL through an explicit 11-key allow
 | Hosting | Vercel, Render, Neon | UI, API and managed database |
 | Engineering | npm workspaces, GitHub Actions, Node test runner | Locked dependencies, compilation and regression checks |
 
-### Repository map
+### <img src="docs/assets/readme-showcase/icon-grid.svg" width="18" alt=""> Repository map
 
 ```text
 apps/
@@ -241,11 +256,11 @@ docs/                     Runbooks and illustrated showcase
 
 <p align="center"><img src="docs/assets/readme-showcase/section-03.svg" width="100%" alt="03 — ENGINEERING ATLAS: Nine worked mechanisms, not a black box"></p>
 
-## Engineering atlas
+## <img src="docs/assets/readme-showcase/icon-code.svg" width="22" alt=""> Engineering atlas
 
 The following nine mechanisms are present in source. The illustrations are explanatory traces, not measured production traffic.
 
-### 1. Structured intent classification
+### <img src="docs/assets/readme-showcase/icon-grid.svg" width="18" alt=""> 1. Structured intent classification
 
 The model maps one utterance to a bounded intent. Capture and correction need explicit size and lot; ambiguity is routed to clarification. No arbitrary model-generated command is executed.
 
@@ -260,7 +275,7 @@ The model maps one utterance to a bounded intent. Capture and correction need ex
 
 [Classifier](apps/server/src/twilio/telephone-intelligence.mjs) · [Intent contract](apps/server/src/ai/intents/intent-contract.ts)
 
-### 2. Human-approval gateway and finite-state machine
+### <img src="docs/assets/readme-showcase/icon-shield.svg" width="18" alt=""> 2. Human-approval gateway and finite-state machine
 
 <details>
 <summary>Detailed technical diagram (Mermaid)</summary>
@@ -297,7 +312,7 @@ stateDiagram-v2
 
 [Shared reducer](packages/core/src/index.ts) · [Gateway](apps/server/src/ai/safety/intent-gateway.ts) · [Lifecycle checks](apps/server/src/ai/safety/lifecycle-validation.ts)
 
-### 3. Revision-aware approval and transactional consistency
+### <img src="docs/assets/readme-showcase/icon-shield.svg" width="18" alt=""> 3. Revision-aware approval and transactional consistency
 
 A proposal captures the expected workspace revision. A later approval is checked against current identity, permissions and revision. If another action changed the record, the stale proposal cannot silently overwrite it. The shared reducer defines the transition; PostgreSQL preserves committed history. The in-memory proposal registry has a two-minute TTL and capacity of 1,000 entries, so staging is deliberately different from durable execution.
 
@@ -326,7 +341,7 @@ sequenceDiagram
 
 [Proposal registry](apps/server/src/ai/services/proposal-registry.ts) · [Executor](apps/server/src/ai/services/proposal-executor.ts) · [Authorized transaction](packages/core/src/authorized-transaction.ts)
 
-### 4. One-time telephone pairing and role checks
+### <img src="docs/assets/readme-showcase/icon-shield.svg" width="18" alt=""> 4. One-time telephone pairing and role checks
 
 A six-digit code expires after two minutes, and a successfully redeemed call binding expires after ten minutes. Codes are hashed in memory. A Relay ticket is random, single-use and bound to the call; signatures and the configured public origin are checked. The server rechecks session and membership when processing instructions.
 
@@ -334,7 +349,7 @@ A six-digit code expires after two minutes, and a successfully redeemed call bin
 
 [Pairing store](apps/server/src/twilio/pairing-store.ts) · [Call authorization](apps/server/src/twilio/call-authorization.ts) · [Internal bridge](apps/server/src/twilio/internal-bridge.ts)
 
-### 5. Interruption-aware turn scheduling
+### <img src="docs/assets/readme-showcase/icon-voice.svg" width="18" alt=""> 5. Interruption-aware turn scheduling
 
 ![Illustrative interruption and replacement prompt trace](docs/assets/architecture/interruption-handling.gif)
 
@@ -344,7 +359,7 @@ The latest final prompt can replace an in-flight classification. An AbortControl
 
 [Relay session](apps/server/src/twilio/relay-session.mjs) · [ConversationRelay adapter](apps/server/src/twilio/conversation-relay.mjs)
 
-### 6. Durable outbox and bounded delivery
+### <img src="docs/assets/readme-showcase/icon-grid.svg" width="18" alt=""> 6. Durable outbox and bounded delivery
 
 ![Illustrated notification outbox and delivery status trace](docs/assets/architecture/sms-lifecycle.gif)
 
@@ -373,13 +388,13 @@ stateDiagram-v2
 
 [SMS worker](apps/server/src/outbox/sms-worker.mjs) · [SMS repository and callback](apps/server/src/outbox/twilio-sms.mjs) · [Migration 010](apps/server/db/migrations/010_twilio_sms.sql)
 
-### 7. Authenticated read-only status and live dashboard
+### <img src="docs/assets/readme-showcase/icon-shield.svg" width="18" alt=""> 7. Authenticated read-only status and live dashboard
 
 The telephone status bridge resolves identity and workspace on the server, reads the current synthetic record and returns only its lifecycle status and pending request count. The UI uses workspace-scoped Socket.IO and ledger reads. Communications also refreshes while connected and visible. Status questions do not create proposals.
 
 [Telephone bridge](apps/server/src/twilio/bridge-client.mjs) · [Ledger reader](apps/server/src/repositories/postgres-ledger-reader.ts) · [Communications page](apps/web/src/pages/communications/CommunicationsPage.tsx)
 
-### 8. Provider authenticity and duplicate resistance
+### <img src="docs/assets/readme-showcase/icon-shield.svg" width="18" alt=""> 8. Provider authenticity and duplicate resistance
 
 Signed inbound voice webhooks and Relay WebSocket handshakes are distinct from the signed SMS status callbacks. A known SMS SID cannot be replaced by a different one, and older nonterminal callbacks cannot downgrade a newer state. Timeouts can remain uncertain, rather than falsely claiming delivery or repeating an expensive external effect. Single-instance call memory and bounded demo delivery are intentional scope decisions.
 
@@ -387,7 +402,7 @@ Signed inbound voice webhooks and Relay WebSocket handshakes are distinct from t
 
 <p align="center"><img src="docs/assets/readme-showcase/section-04.svg" width="100%" alt="04 — THE JUDGE EXPERIENCE: One fictional case, two paths, one audit trail"></p>
 
-### 9. Recorded avatar lifecycle and cancellation
+### <img src="docs/assets/readme-showcase/icon-voice.svg" width="18" alt=""> 9. Recorded avatar lifecycle and cancellation
 
 ![Nova playback lifecycle: idle, trusted response, speaking, cancellation and return to idle](docs/assets/architecture/nova-playback-lifecycle.gif)
 
@@ -395,24 +410,23 @@ Signed inbound voice webhooks and Relay WebSocket handshakes are distinct from t
 
 Replay starts the selected response again. Stop and new playback invalidate earlier video generations, clear media sources, and cancel outstanding browser speech. Mute uses the existing voice control. Dynamic responses retain audio/portrait fallback. The developer reported successful browser playback and control tests after deployment; no frame-level lip-sync benchmark, startup latency measurement or cross-browser certification is claimed. Telephone ConversationRelay is a separate audio path; the browser avatar does not mirror a telephone call.
 
-## Judge walkthrough
+## <img src="docs/assets/readme-showcase/icon-play.svg" width="22" alt=""> Judge walkthrough
 
-**The 90-second storyboard** (recording plan, not measured duration):
+**Judge testing sequence** — use a fresh synthetic workspace and authorized demo account.
 
-| Scene | What to show | What it demonstrates |
+| Step | Action | Expected result |
 | --- | --- | --- |
-| 00–15s | Nova idle loop, Operating Room, synthetic scope | Distinctive visual interface |
-| 15–30s | Surgeon asks for capture in Voice Playground; Nova speaks; approve explicitly | Prerecorded media is separate from live intent and authorization |
-| 30–45s | Correct to size 5 / 8849-B, verify, show review required | Deterministic synthetic conflict |
-| 45–60s | Show secure TwiML App browser test call and read-only status | Actual Twilio ConversationRelay path, separate from avatar |
-| 60–75s | Request nurse review; approve; switch to nurse and acknowledge | Cross-role authority |
-| 75–90s | Ledger, Dispatch, Communications; show suppressed obsolete notification if present | Durable history; no delivery claim |
+| 01 | Sign in as surgeon; generate a fresh pairing code | Authenticated workspace binding |
+| 02 | Dial the project number supplied in Devpost; enter the code | Live Nova ConversationRelay session |
+| 03 | Ask for capture or correction; review and approve in dashboard | Scoped proposal and deterministic transaction |
+| 04 | Verify the fictional discrepancy; request staff review and approve | Confirmation blocked; authorized dispatch |
+| 05 | Inspect Communications and sign in as nurse to acknowledge | Delivery receipt when enabled; independent staff acknowledgement |
 
 The final demo includes a real public-number call and application-triggered SMS. Use recorded evidence or the configured authorized demo environment; messaging is consent-scoped and may be disabled outside demonstrations. Do not present the avatar's prerecorded audio as Twilio-generated speech, or mock/suppressed notification state as provider-confirmed delivery.
 
 [Full recording plan and narration](docs/nova-demo-recording.md).
 
-### A complete fictional dialogue
+### <img src="docs/assets/readme-showcase/icon-grid.svg" width="18" alt=""> A complete fictional dialogue
 
 | Speaker | Example |
 | --- | --- |
@@ -428,20 +442,20 @@ The final demo includes a real public-number call and application-triggered SMS.
 | Surgeon | Approves dispatch. The opt-in worker can notify its consenting demo recipient. |
 | Nurse | Signs in to the appropriate workspace and acknowledges. |
 
-### Two outcomes, same authorization boundary
+### <img src="docs/assets/readme-showcase/icon-shield.svg" width="18" alt=""> Two outcomes, same authorization boundary
 
 - **Non-conflict:** capture size 4, verify, approve confirmation. The synthetic record reaches documented.
 - **Discrepancy:** correct to size 5, verify, confirmation is blocked, approve dispatch, nurse acknowledges. The staff review does not turn the fictional mismatch into a clinically valid device.
 
-### Example SMS
+### <img src="docs/assets/readme-showcase/icon-grid.svg" width="18" alt=""> Example SMS
 
 > STERILE OS simulation: A staff review is requested. Sign in to your Sterile OS dashboard to review and acknowledge. No patient data.
 
 <p align="center"><img src="docs/assets/readme-showcase/section-05.svg" width="100%" alt="05 — REPRODUCE THE SYSTEM: Install, configure, verify and deploy"></p>
 
-## Reproduce the system
+## <img src="docs/assets/readme-showcase/icon-code.svg" width="22" alt=""> Reproduce the system
 
-### 1 — Install and run the local exercise
+### <img src="docs/assets/readme-showcase/icon-code.svg" width="18" alt=""> 1 — Install and run the local exercise
 
 Install Git, Node.js 22 and npm. From a terminal:
 
@@ -467,7 +481,7 @@ npm run dev -w @sterile/web
 
 Open [localhost:5173](http://localhost:5173) and check [localhost:4000/health](http://localhost:4000/health). The memory mode is local-only; not all authenticated/persistent functionality is available there. Do not expose it publicly.
 
-### 2 — Persistent authenticated workspace
+### <img src="docs/assets/readme-showcase/icon-shield.svg" width="18" alt=""> 2 — Persistent authenticated workspace
 
 Configure the existing database and authentication settings in a private environment. Use a disposable database to validate migrations first, and the dedicated migration connection string for the migration runner.
 
@@ -479,17 +493,17 @@ npm run db:verify -w @sterile/server
 
 The migration runner checks historical checksums. Never modify an applied migration. Use the project's provisioning scripts for authorized demo users. Avoid running destructive or data-writing tests against production.
 
-### 3 — Twilio voice configuration
+### <img src="docs/assets/readme-showcase/icon-voice.svg" width="18" alt=""> 3 — Twilio voice configuration
 
-**Browser test path:** create or open a TwiML App with Voice Request URL `https://sterile-os.onrender.com/twilio/voice` (POST). With an eligible account and configured backend, select the Twilio Client test-call option, generate a fresh pairing code in Nova as surgeon or nurse, enter it during the call, and exercise the role-appropriate instructions. Keep human approval in the authenticated dashboard. This path was exercised with ConversationRelay enabled; public-number activation is separate.
+**Browser test path:** create or open a TwiML App with Voice Request URL `https://sterile-os.onrender.com/twilio/voice` (POST). With an eligible account and configured backend, select the Twilio Client test-call option, generate a fresh pairing code in Nova as surgeon or nurse, enter it during the call, and exercise the role-appropriate instructions. Keep human approval in the authenticated dashboard. This path was exercised with ConversationRelay enabled on December 12; the public-number path was subsequently live-tested on December 15.
 
 **Public-number path:** Follow [the ConversationRelay runbook](docs/conversation-relay.md). Complete account upgrade and onboarding, configure a voice-capable number with the inbound POST webhook `https://sterile-os.onrender.com/twilio/voice`, and enable the feature flag only after prerequisites are satisfied. The backend uses signed WSS at `/twilio/relay`. Gather/Say remains the fallback when Relay is disabled.
 
-### 4 — Twilio SMS configuration
+### <img src="docs/assets/readme-showcase/icon-code.svg" width="18" alt=""> 4 — Twilio SMS configuration
 
 Follow [the SMS runbook](docs/twilio-sms.md). Validate migration 010, messaging sender and destination eligibility, recipient consent and the exact synthetic session scope. Use a fresh UTC start time so historical jobs are not sent. The feature is off by default. The worker is capped at five attempted messages per configured session; it never automatically resends an uncertain submission.
 
-### 5 — Configuration reference
+### <img src="docs/assets/readme-showcase/icon-code.svg" width="18" alt=""> 5 — Configuration reference
 
 | Variable | Purpose |
 | --- | --- |
@@ -509,7 +523,7 @@ Follow [the SMS runbook](docs/twilio-sms.md). Validate migration 010, messaging 
 
 Use hosting secret stores for values. The [environment example](.env.example) and runbooks do not contain live secrets. Additional authentication configuration is described by the [auth implementation](apps/server/src/auth/auth.ts).
 
-### 6 — Troubleshooting
+### <img src="docs/assets/readme-showcase/icon-code.svg" width="18" alt=""> 6 — Troubleshooting
 
 | Symptom | First check |
 | --- | --- |
@@ -523,7 +537,7 @@ Use hosting secret stores for values. The [environment example](.env.example) an
 
 <p align="center"><img src="docs/assets/readme-showcase/section-06.svg" width="100%" alt="06 — TRUST & EVIDENCE: What is implemented, what has been verified"></p>
 
-## Trust & evidence
+## <img src="docs/assets/readme-showcase/icon-shield.svg" width="22" alt=""> Trust & evidence
 
 ![Verified CI steps: dependency install, build, test and success](docs/assets/readme-showcase/evidence-trace.svg)
 
@@ -539,9 +553,9 @@ Use hosting secret stores for values. The [environment example](.env.example) an
 | Browser Twilio Voice / ConversationRelay | Developer manual tests exercised | [Live validation](#live-integration-validation--december-15-2026-ist) |
 | Public-number calls and live SMS delivery | Developer live-tested December 15; delivery receipt persisted | [Relay](docs/conversation-relay.md) · [SMS](docs/twilio-sms.md) |
 
-CI evidence revision: [a19e618](https://github.com/Manu577228/Sterile-OS/commit/a19e6185c28bc41c7384337007ce5eeab88c4547) ([successful build and test run](https://github.com/Manu577228/Sterile-OS/actions/runs/48887584816), after Nova assets were added). No latency percentile, medical outcome, load capacity or real delivery statistic is invented.
+CI evidence revision: [a19e618](https://github.com/Manu577228/Sterile-OS/commit/a19e6185c28bc41c7384337007ce5eeab88c4547) ([successful build and test run](https://github.com/Manu577228/Sterile-OS/actions/runs/48887584816), after Nova assets were added). The 8.633-second SMS result is a single observed dispatch-to-recorded-delivery measurement, not a latency percentile or SLA. No medical outcome or load capacity is claimed.
 
-### Reproduce checks
+### <img src="docs/assets/readme-showcase/icon-code.svg" width="18" alt=""> Reproduce checks
 
 ```sh
 npm run build
@@ -553,7 +567,7 @@ npm run ai:test -w @sterile/server
 npm run test:database -w @sterile/server
 ```
 
-### Safety and operational boundaries
+### <img src="docs/assets/readme-showcase/icon-shield.svg" width="18" alt=""> Safety and operational boundaries
 
 - Synthetic fixture data only; no real clinical use, PHI, diagnosis or device suitability claims.
 - Nova cannot directly authorize or execute a ledger transaction. Human approval, roles and revision checks are independent of model output.
@@ -565,13 +579,13 @@ npm run test:database -w @sterile/server
 
 <p align="center"><img src="docs/assets/readme-showcase/section-07.svg" width="100%" alt="07 — SIX LANGUAGES: One principle, six voices"></p>
 
-## Six-language edition
+## <img src="docs/assets/readme-showcase/icon-book.svg" width="22" alt=""> Six-language edition
 
 The following localized product guides cover the same implemented feature set and demo journey. Shared technical identifiers and source links remain unchanged so developers can reproduce the same workflow. All language editions describe implemented capabilities; the current integration evidence and operational boundaries are in the [live validation section](#live-integration-validation--december-15-2026-ist).
 
 <a id="language-en"></a>
 
-### English — Every instruction deserves accountability.
+### <img src="docs/assets/readme-showcase/icon-grid.svg" width="18" alt=""> English — Every instruction deserves accountability.
 
 STERILE OS is a voice-first surgical workflow simulation. Nova interprets spoken instructions, proposes documentation and staff coordination actions, and reads authorized status. A human reviews each proposed change before execution. Twilio Voice and ConversationRelay provide telephone interaction; SMS can notify one consenting demo recipient after an approved dispatch. The ledger, audit history and communications view retain the resulting operational state.
 
@@ -593,7 +607,7 @@ STERILE OS is a voice-first surgical workflow simulation. Nova interprets spoken
 
 <a id="language-kn"></a>
 
-### ಕನ್ನಡ — ಪ್ರತಿಯೊಂದು ಸೂಚನೆಗೂ ಹೊಣೆಗಾರಿಕೆ ಇರಲಿ.
+### <img src="docs/assets/readme-showcase/icon-grid.svg" width="18" alt=""> ಕನ್ನಡ — ಪ್ರತಿಯೊಂದು ಸೂಚನೆಗೂ ಹೊಣೆಗಾರಿಕೆ ಇರಲಿ.
 
 STERILE OS ಧ್ವನಿ-ಆಧಾರಿತ ಶಸ್ತ್ರಚಿಕಿತ್ಸಾ ಕಾರ್ಯವಿಧಾನದ ಅನುಕರಣಾ ವ್ಯವಸ್ಥೆ. Nova ಮಾತಿನ ಸೂಚನೆಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಂಡು ದಾಖಲೀಕರಣ ಮತ್ತು ಸಿಬ್ಬಂದಿ ಸಮನ್ವಯದ ಪ್ರಸ್ತಾವನೆಗಳನ್ನು ಸಿದ್ಧಪಡಿಸುತ್ತದೆ ಹಾಗೂ ಅನುಮತಿಸಲಾದ ಸ್ಥಿತಿಯನ್ನು ತಿಳಿಸುತ್ತದೆ. ಬದಲಾವಣೆ ಜಾರಿಯಾಗುವ ಮೊದಲು ಅಧಿಕೃತ ಬಳಕೆದಾರರು ಪರಿಶೀಲಿಸಿ ಅನುಮೋದಿಸುತ್ತಾರೆ. Twilio Voice ಮತ್ತು ConversationRelay ದೂರವಾಣಿ ಸಂಭಾಷಣೆಗೆ ನೆರವಾಗುತ್ತವೆ; ಅನುಮೋದಿತ ವಿನಂತಿಯ ನಂತರ ಒಪ್ಪಿಗೆ ನೀಡಿದ ಒಬ್ಬ ಡೆಮೊ ಸ್ವೀಕರಿಸುವವರಿಗೆ SMS ಕಳುಹಿಸುವ ವ್ಯವಸ್ಥೆಯಿದೆ. ಲೆಡ್ಜರ್, ಆಡಿಟ್ ಇತಿಹಾಸ ಮತ್ತು ಸಂವಹನ ಪುಟದಲ್ಲಿ ಫಲಿತಾಂಶ ದಾಖಲಾಗುತ್ತದೆ.
 
@@ -615,7 +629,7 @@ STERILE OS ಧ್ವನಿ-ಆಧಾರಿತ ಶಸ್ತ್ರಚಿಕಿತ�
 
 <a id="language-hi"></a>
 
-### हिन्दी — हर निर्देश के साथ जवाबदेही।
+### <img src="docs/assets/readme-showcase/icon-grid.svg" width="18" alt=""> हिन्दी — हर निर्देश के साथ जवाबदेही।
 
 STERILE OS आवाज़-आधारित शल्य-कार्यप्रवाह का सिमुलेशन है। Nova बोले गए निर्देशों को समझकर दस्तावेज़ीकरण और टीम समन्वय के प्रस्ताव बनाता है और अधिकृत स्थिति बताता है। हर बदलाव लागू होने से पहले अधिकृत व्यक्ति उसकी समीक्षा और अनुमति देता है। Twilio Voice और ConversationRelay फ़ोन वार्तालाप का माध्यम हैं; स्वीकृत अनुरोध के बाद सहमति देने वाले एक डेमो प्राप्तकर्ता को SMS भेजने का प्रावधान है। लेजर, ऑडिट और संचार दृश्य परिणाम दर्ज करते हैं।
 
@@ -637,7 +651,7 @@ STERILE OS आवाज़-आधारित शल्य-कार्यप्
 
 <a id="language-te"></a>
 
-### తెలుగు — ప్రతి సూచనకూ జవాబుదారీతనం.
+### <img src="docs/assets/readme-showcase/icon-grid.svg" width="18" alt=""> తెలుగు — ప్రతి సూచనకూ జవాబుదారీతనం.
 
 STERILE OS వాయిస్ ఆధారిత శస్త్రచికిత్సా పనిప్రవాహ అనుకరణ వ్యవస్థ. Nova మాటల సూచనలను అర్థం చేసుకొని డాక్యుమెంటేషన్, సిబ్బంది సమన్వయ ప్రతిపాదనలు సిద్ధం చేస్తుంది; అనుమతించిన స్థితిని తెలియజేస్తుంది. ప్రతి మార్పు అమలు కావడానికి ముందు అధీకృత వ్యక్తి పరిశీలించి ఆమోదిస్తారు. Twilio Voice, ConversationRelay ఫోన్ సంభాషణకు ఉపయోగపడతాయి; ఆమోదించిన అభ్యర్థన తర్వాత సమ్మతించిన ఒక డెమో గ్రహీతకు SMS పంపే సదుపాయం ఉంది. లెడ్జర్, ఆడిట్ చరిత్ర, కమ్యూనికేషన్ వీక్షణలో ఫలితం నమోదవుతుంది.
 
@@ -659,7 +673,7 @@ STERILE OS వాయిస్ ఆధారిత శస్త్రచికి�
 
 <a id="language-ta"></a>
 
-### தமிழ் — ஒவ்வொரு அறிவுறுத்தலுக்கும் பொறுப்புணர்வு.
+### <img src="docs/assets/readme-showcase/icon-grid.svg" width="18" alt=""> தமிழ் — ஒவ்வொரு அறிவுறுத்தலுக்கும் பொறுப்புணர்வு.
 
 STERILE OS குரல் சார்ந்த அறுவைச் சிகிச்சைப் பணிப்பாய்வு உருவகப்படுத்தல் அமைப்பு. Nova பேசப்பட்ட அறிவுறுத்தல்களைப் புரிந்து ஆவணப்படுத்தல் மற்றும் பணியாளர் ஒருங்கிணைப்புக்கான முன்மொழிவுகளைத் தயாரித்து, அனுமதிக்கப்பட்ட நிலையைத் தெரிவிக்கிறது. ஒவ்வொரு மாற்றமும் செயல்படுத்தப்படுவதற்கு முன் அங்கீகரிக்கப்பட்ட மனிதர் ஆய்ந்து ஒப்புதல் அளிக்கிறார். Twilio Voice மற்றும் ConversationRelay தொலைபேசி உரையாடலை வழங்குகின்றன; ஒப்புதல் பெற்ற கோரிக்கைக்குப் பின் சம்மதம் தெரிவித்த ஒரு டெமோ பெறுநருக்கு SMS அனுப்பும் வசதி உள்ளது. பதிவேடு, தணிக்கை வரலாறு மற்றும் தகவல்தொடர்புப் பகுதியில் முடிவுகள் பதிவாகின்றன.
 
@@ -681,7 +695,7 @@ STERILE OS குரல் சார்ந்த அறுவைச் சிக
 
 <a id="language-ml"></a>
 
-### മലയാളം — ഓരോ നിർദ്ദേശത്തിനും ഉത്തരവാദിത്തം.
+### <img src="docs/assets/readme-showcase/icon-grid.svg" width="18" alt=""> മലയാളം — ഓരോ നിർദ്ദേശത്തിനും ഉത്തരവാദിത്തം.
 
 STERILE OS ശബ്ദാധിഷ്ഠിത ശസ്ത്രക്രിയാ പ്രവർത്തനക്രമത്തിന്റെ സിമുലേഷനാണ്. Nova സംസാരിച്ച നിർദ്ദേശങ്ങൾ മനസ്സിലാക്കി രേഖപ്പെടുത്തലിനും ജീവനക്കാരുടെ ഏകോപനത്തിനും നിർദേശങ്ങൾ തയ്യാറാക്കുകയും അംഗീകൃത സ്ഥിതി അറിയിക്കുകയും ചെയ്യുന്നു. ഓരോ മാറ്റവും നടപ്പാക്കുന്നതിന് മുമ്പ് അധികാരമുള്ള വ്യക്തി പരിശോധിച്ച് അംഗീകരിക്കുന്നു. Twilio Voice, ConversationRelay ഫോൺ സംഭാഷണത്തിന് സഹായിക്കുന്നു; അംഗീകൃത അഭ്യർത്ഥനയ്ക്ക് ശേഷം സമ്മതം നൽകിയ ഒരു ഡെമോ സ്വീകർത്താവിന് SMS അയയ്ക്കാനുള്ള സംവിധാനമുണ്ട്. ലെഡ്ജർ, ഓഡിറ്റ് ചരിത്രം, ആശയവിനിമയ വിഭാഗം എന്നിവയിൽ ഫലം രേഖപ്പെടുത്തുന്നു.
 
@@ -700,7 +714,7 @@ STERILE OS ശബ്ദാധിഷ്ഠിത ശസ്ത്രക്രി�
 > സാങ്കൽപ്പിക വിവരങ്ങൾ മാത്രം. വൈദ്യപരമായ ഉപയോഗം, ഉപദേശം, ഇംപ്ലാന്റ് തിരഞ്ഞെടുപ്പ് അല്ലെങ്കിൽ യഥാർത്ഥ രോഗിപരിചരണത്തിനല്ല. തത്സമയ കോൾ, SMS, ഡാറ്റാബേസ് വിന്യാസ പരിശോധന CIയിൽ നിന്ന് വ്യത്യസ്തമാണ്.
 
 
-## Learn more
+## <img src="docs/assets/readme-showcase/icon-book.svg" width="22" alt=""> Learn more
 
 [ConversationRelay runbook](docs/conversation-relay.md) · [SMS runbook](docs/twilio-sms.md) · [Repository CI](https://github.com/Manu577228/Sterile-OS/actions/workflows/verify.yml) · [Twilio ConversationRelay documentation](https://www.twilio.com/docs/voice/conversationrelay) · [Twilio messaging status documentation](https://www.twilio.com/docs/messaging/guides/track-outbound-message-status)
 
