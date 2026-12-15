@@ -139,10 +139,17 @@ export async function interpretUtterance(
   );
 
   if (!response.ok) {
-    throw new AIRequestError(
-      response.status,
-      errorMessages[response.status] ?? 'AI request failed.',
-    );
+    let message = errorMessages[response.status] ?? 'AI request failed.';
+    if (response.status === 409) {
+      const payload = await response.json().catch(() => null);
+      if (payload?.error?.code === 'INVALID_TRANSITION' &&
+          typeof payload.error.message === 'string' &&
+          payload.error.message.trim().length > 0 &&
+          payload.error.message.length <= 300) {
+        message = payload.error.message;
+      }
+    }
+    throw new AIRequestError(response.status, message);
   }
 
   const result = await response.json();
