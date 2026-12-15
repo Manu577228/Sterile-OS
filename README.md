@@ -30,7 +30,7 @@
 
 ---
 
-## Judge fast-track
+## <img src="docs/assets/readme-icons/target.svg" width="24" height="24" alt="">Judge fast-track
 
 Everything you need to evaluate this project in a few minutes.
 
@@ -44,7 +44,7 @@ Everything you need to evaluate this project in a few minutes.
 | Read the source and license | This repository · [MIT](LICENSE) |
 | See the architecture | [Architecture](#architecture) |
 
-### Demo accounts
+### <img src="docs/assets/readme-icons/users.svg" width="18" height="18" alt="">Demo accounts
 
 Start with the **Surgeon** account. These are publicly shared, synthetic demonstration accounts: do not enter real patient data or personal information.
 
@@ -59,7 +59,7 @@ Start with the **Surgeon** account. These are publicly shared, synthetic demonst
 
 ---
 
-## What it is
+## <img src="docs/assets/readme-icons/guide.svg" width="24" height="24" alt="">What it is
 
 A voice agent that can change a record can also change it *wrongly*. STERILE OS is a surgical workflow **simulation** built around one rule: the AI never gets to execute anything.
 
@@ -69,7 +69,7 @@ A voice agent that can change a record can also change it *wrongly*. STERILE OS 
 | **Who is it for?** | Operating-room teams, simulated here as four roles: surgeon, nurse, administrator and observer. Each role has its own authority. |
 | **How does it use Twilio?** | Twilio Voice and **ConversationRelay** carry the live call. Twilio Programmable Messaging sends an SMS after an approved staff dispatch and reports signed delivery receipts. See [How Twilio powers it](#how-twilio-powers-it). |
 
-### The idea in one line
+### <img src="docs/assets/readme-icons/guide.svg" width="18" height="18" alt="">The idea in one line
 
 ```text
 Call → pair to an authenticated user → speak → Groq structured intent → role, lifecycle and revision checks
@@ -80,7 +80,7 @@ The important moment is not when Nova understands the caller. It is when the sys
 
 ---
 
-## See it work
+## <img src="docs/assets/readme-icons/play.svg" width="24" height="24" alt="">See it work
 
 **[Watch the official 3-minute demo on YouTube](https://youtu.be/ZMiwro9SnB0)**: a real phone call, human approval, and an actual SMS delivered to an iPhone.
 
@@ -111,7 +111,7 @@ A complete fictional exchange:
 
 ---
 
-## How Twilio powers it
+## <img src="docs/assets/readme-icons/voice.svg" width="24" height="24" alt="">How Twilio powers it
 
 | Twilio product | Role in STERILE OS | Source |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ The browser avatar's prerecorded audio is **not** Twilio-generated speech, and t
 
 ---
 
-## Judging criteria map
+## <img src="docs/assets/readme-icons/target.svg" width="24" height="24" alt="">Judging criteria map
 
 | Criterion | Where to see it |
 | --- | --- |
@@ -137,7 +137,7 @@ The browser avatar's prerecorded audio is **not** Twilio-generated speech, and t
 
 ---
 
-## Architecture
+## <img src="docs/assets/readme-icons/architecture.svg" width="24" height="24" alt="">Architecture
 
 ![System architecture: voice and browser paths converge at human authorization](docs/assets/architecture/system-architecture.gif)
 
@@ -172,7 +172,7 @@ flowchart LR
 
 </details>
 
-### Three design invariants
+### <img src="docs/assets/readme-icons/shield.svg" width="18" height="18" alt="">Three design invariants
 
 1. **The model never executes.** Structured intent is evaluated and staged as a proposal. Execution is a separate, human-authorized transaction.
 2. **Identity is bound, not assumed.** A six-digit pairing code (valid 2 minutes) binds a phone call to an authenticated actor and workspace. The server rechecks session and membership on every instruction. Voice is never a credential.
@@ -180,7 +180,7 @@ flowchart LR
 
 ---
 
-## Engineering highlights
+## <img src="docs/assets/readme-icons/code.svg" width="24" height="24" alt="">Engineering highlights
 
 Nine mechanisms, all present in source. The illustrations are explanatory traces, not measured production traffic.
 
@@ -236,13 +236,13 @@ The size-5 rule is a fictional demonstration rule, not a clinical compatibility 
 
 </details>
 
-### Nova, the visible layer
+### <img src="docs/assets/readme-icons/voice.svg" width="18" height="18" alt="">Nova, the visible layer
 
 Nova's browser presence uses **11 prerecorded, lip-synced speaking clips and one silent idle loop**, committed as MP4 assets in [`apps/web/public/nova/videos`](apps/web/public/nova/videos). The browser plays the clip that matches an eligible structured response, never an arbitrary video chosen by the language model. These are prerecorded assets, not live video inference. [Open the Voice Playground](https://sterile-os.vercel.app/voice-playground).
 
 ---
 
-## Role-based access control
+## <img src="docs/assets/readme-icons/shield.svg" width="24" height="24" alt="">Role-based access control
 
 **Nova may understand everyone, but she does not obey everyone.** Authentication establishes identity. RBAC decides what that identity may do. Human approval is a separate requirement on top.
 
@@ -259,11 +259,11 @@ A nurse attempting implant capture by voice was rejected in manual testing on De
 
 ---
 
-## Live evidence
+## <img src="docs/assets/readme-icons/check.svg" width="24" height="24" alt="">Live evidence
 
 These are developer-observed manual tests and dashboard evidence, not independently audited production metrics. Raw actor IDs, credentials, pairing codes and provider identifiers are intentionally omitted.
 
-### December 15, 2026: real phone call and live SMS
+### <img src="docs/assets/readme-icons/check.svg" width="18" height="18" alt="">December 15, 2026: real phone call and live SMS
 
 | Capability | Observed result |
 | --- | --- |
@@ -274,7 +274,7 @@ These are developer-observed manual tests and dashboard evidence, not independen
 
 The 8.633-second figure is a single observation, not a latency percentile or a guarantee.
 
-### December 12, 2026: browser-client tests (historical)
+### <img src="docs/assets/readme-icons/check.svg" width="18" height="18" alt="">December 12, 2026: browser-client tests (historical)
 
 | Capability | Result |
 | --- | --- |
@@ -301,7 +301,7 @@ The staff request was created at 01:37 IST and acknowledged at 01:43 IST. Its li
 
 </details>
 
-### Automated checks
+### <img src="docs/assets/readme-icons/check.svg" width="18" height="18" alt="">Automated checks
 
 ![Verified CI steps: install, build, test, success](docs/assets/readme-showcase/evidence-trace.svg)
 
@@ -314,7 +314,7 @@ The staff request was created at 01:37 IST and acknowledged at 01:43 IST. Its li
 
 ---
 
-## Test it yourself
+## <img src="docs/assets/readme-icons/check.svg" width="24" height="24" alt="">Test it yourself
 
 Use a fresh synthetic workspace and the Surgeon account.
 
@@ -340,9 +340,9 @@ The extended demo shows a real public-number call and an application-triggered S
 
 ---
 
-## Run it yourself
+## <img src="docs/assets/readme-icons/code.svg" width="24" height="24" alt="">Run it yourself
 
-### 1. Local exercise
+### <img src="docs/assets/readme-icons/code.svg" width="18" height="18" alt="">1. Local exercise
 
 Requires Git, Node.js 22 and npm.
 
@@ -363,7 +363,7 @@ npm run dev -w @sterile/web
 
 Open [localhost:5173](http://localhost:5173) and check [localhost:4000/health](http://localhost:4000/health). Memory mode is local-only and does not provide every authenticated or persistent feature. Do not expose it publicly.
 
-### 2. Persistent, authenticated workspace
+### <img src="docs/assets/readme-icons/code.svg" width="18" height="18" alt="">2. Persistent, authenticated workspace
 
 Configure the database and auth settings in a private environment. Validate migrations on a disposable database first.
 
@@ -375,16 +375,16 @@ npm run db:verify -w @sterile/server
 
 The runner checks historical checksums. Never modify an applied migration. Avoid destructive or data-writing tests against production.
 
-### 3. Twilio Voice and ConversationRelay
+### <img src="docs/assets/readme-icons/voice.svg" width="18" height="18" alt="">3. Twilio Voice and ConversationRelay
 
 - **Browser test path:** create or open a TwiML App with Voice Request URL `https://sterile-os.onrender.com/twilio/voice` (POST). Generate a pairing code in Nova, enter it during the call, and approve in the dashboard.
 - **Public-number path:** follow the [ConversationRelay runbook](docs/conversation-relay.md). Configure a voice-capable number with the inbound POST webhook above, and enable the feature flag only after prerequisites are met. The backend uses signed WSS at `/twilio/relay`. Gather/Say remains the fallback when Relay is disabled.
 
-### 4. Twilio SMS
+### <img src="docs/assets/readme-icons/voice.svg" width="18" height="18" alt="">4. Twilio SMS
 
 Follow the [SMS runbook](docs/twilio-sms.md). Validate migration 010, sender and destination eligibility, recipient consent and the exact synthetic session scope. Use a fresh UTC start time so historical jobs are not sent. The feature is off by default and capped at five attempted messages per configured session.
 
-### 5. Configuration reference
+### <img src="docs/assets/readme-icons/code.svg" width="18" height="18" alt="">5. Configuration reference
 
 Store values in your hosting secret store. See [`.env.example`](.env.example) and the [auth implementation](apps/server/src/auth/auth.ts).
 
@@ -421,7 +421,7 @@ Store values in your hosting secret store. See [`.env.example`](.env.example) an
 
 ---
 
-## Tech stack
+## <img src="docs/assets/readme-icons/layers.svg" width="24" height="24" alt="">Tech stack
 
 | Layer | Technologies |
 | --- | --- |
@@ -458,7 +458,7 @@ docs/                     Runbooks and illustrated showcase
 
 </details>
 
-### The product surface
+### <img src="docs/assets/readme-icons/layers.svg" width="18" height="18" alt="">The product surface
 
 | Workspace | What you can do | Source |
 | --- | --- | --- |
@@ -473,7 +473,7 @@ docs/                     Runbooks and illustrated showcase
 
 ---
 
-## Scope, safety and honesty
+## <img src="docs/assets/readme-icons/shield.svg" width="24" height="24" alt="">Scope, safety and honesty
 
 - **Synthetic data only.** No real clinical use, PHI, diagnosis or device-suitability claims.
 - **Nova cannot authorize or execute a transaction.** Human approval, roles and revision checks are independent of model output.
@@ -486,7 +486,7 @@ docs/                     Runbooks and illustrated showcase
 
 ---
 
-## More languages
+## <img src="docs/assets/readme-icons/globe.svg" width="24" height="24" alt="">More languages
 
 The product guide is also available in Kannada, Hindi, Telugu, Tamil and Malayalam: **[docs/languages.md](docs/languages.md)**. This is documentation only; it is not a claim of multilingual speech recognition, speech synthesis or a localized app UI.
 
