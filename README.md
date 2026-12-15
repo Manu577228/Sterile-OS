@@ -9,22 +9,22 @@
 
 <p align="center"><a href="https://sterile-os.vercel.app/"><b>Open STERILE OS</b></a> · <a href="#product-demo">Watch demo</a> · <a href="#judge-walkthrough">Judge walkthrough</a> · <a href="#engineering-atlas">Engineering atlas</a> · <a href="#six-language-edition">Six languages</a> · <a href="https://sterile-os.onrender.com/health">API health</a></p>
 
-<p align="center"><a href="https://github.com/Manu577228/Sterile-OS/actions/workflows/verify.yml"><img alt="Build and tests" src="https://github.com/Manu577228/Sterile-OS/actions/workflows/verify.yml/badge.svg?branch=main"></a> <img alt="Twilio Voice, Relay and SMS" src="https://img.shields.io/badge/Twilio-Voice%20%2B%20Relay%20%2B%20SMS-D71920?style=flat-square"> <img alt="Groq AI" src="https://img.shields.io/badge/AI-Groq-111111?style=flat-square"> <img alt="Neon PostgreSQL" src="https://img.shields.io/badge/Database-Neon%20PostgreSQL-111111?style=flat-square"> <img alt="TypeScript" src="https://img.shields.io/badge/Language-TypeScript-111111?style=flat-square"> <img alt="Synthetic data only" src="https://img.shields.io/badge/Scope-Synthetic%20only-D71920?style=flat-square"></p>
+<p align="center"><a href="https://github.com/Manu577228/Sterile-OS/actions/workflows/verify.yml"><img alt="Build and tests" src="https://github.com/Manu577228/Sterile-OS/actions/workflows/verify.yml/badge.svg?branch=main"></a> <img alt="Twilio Voice, Relay and SMS" src="https://img.shields.io/badge/Twilio-Voice%20%2B%20Relay%20%2B%20SMS-FACC15?style=flat-square"> <img alt="Groq AI" src="https://img.shields.io/badge/AI-Groq-111111?style=flat-square"> <img alt="Neon PostgreSQL" src="https://img.shields.io/badge/Database-Neon%20PostgreSQL-111111?style=flat-square"> <img alt="TypeScript" src="https://img.shields.io/badge/Language-TypeScript-111111?style=flat-square"> <img alt="Synthetic data only" src="https://img.shields.io/badge/Scope-Synthetic%20only-FACC15?style=flat-square"></p>
 
 > [!IMPORTANT]
-> **Live ConversationRelay browser test calls exercised; public telephone and SMS delivery remain unvalidated.** On December 12, 2026 (IST), the deployed synthetic workspace was exercised through Twilio Client test calls, human-approved proposals and persistent cross-role coordination. Main-branch build and tests passed ([CI run 48887584816](https://github.com/Manu577228/Sterile-OS/actions/runs/48887584816)). Public-number activation, live SMS delivery and independent production migration verification remain separate release gates. No patient information, clinical recommendations or real implant selection belong in this simulation.
+> **Live telephone and automated SMS demonstrated — December 15, 2026 (IST).** A real public-number call reached Nova through Twilio Voice and ConversationRelay. An authorized application-triggered SMS reached a physical iPhone, with a persisted delivery receipt after 8.633 seconds on the first attempt. Production SMS migration 010 was applied and recorded. Earlier browser tests and [CI run 48887584816](https://github.com/Manu577228/Sterile-OS/actions/runs/48887584816) are separate evidence. Synthetic data only; not for clinical use.
 
 ## Product demo
 
-<p align="center"><a href="https://drive.google.com/file/d/1iTUBhvpwl0gY4h4G3aaU8mRHXBICM4EE/view?usp=drive_link"><img src="docs/assets/readme-showcase/demo-video.svg" width="100%" alt="Watch the STERILE OS product demonstration on Google Drive"></a></p>
+<p align="center"><a href="https://drive.google.com/file/d/1w97xpg0sxp--EZd_NI-i-B44GXzLZcRy/view?usp=drive_link"><img src="docs/assets/readme-showcase/demo-video.svg" width="100%" alt="Watch the STERILE OS product demonstration on Google Drive"></a></p>
 
-<p align="center"><a href="https://drive.google.com/file/d/1iTUBhvpwl0gY4h4G3aaU8mRHXBICM4EE/view?usp=drive_link"><b>Watch the three-minute product demo on Google Drive</b></a></p>
+<p align="center"><a href="https://drive.google.com/file/d/1w97xpg0sxp--EZd_NI-i-B44GXzLZcRy/view?usp=drive_link"><b>Watch the final Track 1 demo on Google Drive</b></a></p>
 
-The video illustrates the intended Nova, telephone pairing, human-approval and SMS workflow with synthetic data. The recording is illustrative; subsequent browser-based Twilio Voice and ConversationRelay tests are documented below. Public telephone and live SMS delivery have not been validated.
+The final recording presents the working synthetic workspace, real telephone conversation, human approval and actual SMS delivery.
 
-## Live integration validation — December 12, 2026 (IST)
+## Live integration validation — December 15, 2026 (IST)
 
-**Tested deployment:** [Web workspace](https://sterile-os.vercel.app/) · [API health endpoint](https://sterile-os.onrender.com/health) · [Communications](https://sterile-os.vercel.app/communications). Browser-based calls were made using the Twilio Console's TwiML App test client, not a purchased public telephone number.
+**Tested deployment:** [Web workspace](https://sterile-os.vercel.app/) · [API health endpoint](https://sterile-os.onrender.com/health) · [Communications](https://sterile-os.vercel.app/communications). December 12 browser-client tests are retained as historical evidence; December 15 adds a real public-number call and application-triggered SMS.
 
 | Capability | Observed result | Evidence type |
 | --- | --- | --- |
@@ -41,10 +41,11 @@ The video illustrates the intended Nova, telephone pairing, human-approval and S
 | New simulation | Admin-created fresh workspace exercised | Developer manual test |
 | Persistent implant history | Three versions, two superseded, zero documented | Implant Ledger |
 | Durable notification job | Mock job suppressed, zero attempts, REQUEST_CLOSED | Communications dashboard |
-| Public telephone number | Not activated; provider identity review pending | External release gate |
-| Live SMS and mock delivery receipts | Zero delivered in observed run; delivery not demonstrated | External / separate test gate |
+| Public telephone number | Real inbound call completed through Twilio Voice and ConversationRelay | Developer live test and recording |
+| Live SMS | Delivered to a physical iPhone; first attempt; 8.633 s from dispatch creation to recorded delivery | Device evidence and persisted provider receipt |
+| Production SMS migration | Migration 010 applied and checksum recorded | Database migration ledger |
 
-### One persisted run, three independent views
+### December 12 historical run — three independent views
 
 The developer supplied dashboard outputs at **PostgreSQL revision 6** for synthetic case SYN-0084. The same run was visible across the Implant Ledger, Team Dispatch and Communications.
 
@@ -407,7 +408,7 @@ Replay starts the selected response again. Stop and new playback invalidate earl
 | 60–75s | Request nurse review; approve; switch to nurse and acknowledge | Cross-role authority |
 | 75–90s | Ledger, Dispatch, Communications; show suppressed obsolete notification if present | Durable history; no delivery claim |
 
-Use the existing TwiML App browser test client for the telephone scene. Public-number calls and live SMS remain unvalidated. Do not present the avatar's prerecorded audio as Twilio-generated speech, or mock/suppressed notification state as provider-confirmed delivery.
+The final demo includes a real public-number call and application-triggered SMS. Use recorded evidence or the configured authorized demo environment; messaging is consent-scoped and may be disabled outside demonstrations. Do not present the avatar's prerecorded audio as Twilio-generated speech, or mock/suppressed notification state as provider-confirmed delivery.
 
 [Full recording plan and narration](docs/nova-demo-recording.md).
 
@@ -535,8 +536,8 @@ Use hosting secret stores for values. The [environment example](.env.example) an
 | SMS worker protocol tests | Source included in default server test glob | [Tests](apps/server/tests/sms-worker.test.mjs) |
 | Dedicated database integration suite | Available; separate environment required | [Database tests](apps/server/tests/database) |
 | Dedicated AI and pairing tests | Available; scope differs from default CI command | [AI tests](apps/server/tests/ai) · [Twilio tests](apps/server/tests/twilio) |
-| Browser Twilio Voice / ConversationRelay | Developer manual tests exercised | [Live validation](#live-integration-validation--december-12-2026-ist) |
-| Public-number calls and live SMS delivery | Implemented source; provider verification pending | [Relay](docs/conversation-relay.md) · [SMS](docs/twilio-sms.md) |
+| Browser Twilio Voice / ConversationRelay | Developer manual tests exercised | [Live validation](#live-integration-validation--december-15-2026-ist) |
+| Public-number calls and live SMS delivery | Developer live-tested December 15; delivery receipt persisted | [Relay](docs/conversation-relay.md) · [SMS](docs/twilio-sms.md) |
 
 CI evidence revision: [a19e618](https://github.com/Manu577228/Sterile-OS/commit/a19e6185c28bc41c7384337007ce5eeab88c4547) ([successful build and test run](https://github.com/Manu577228/Sterile-OS/actions/runs/48887584816), after Nova assets were added). No latency percentile, medical outcome, load capacity or real delivery statistic is invented.
 
@@ -566,7 +567,7 @@ npm run test:database -w @sterile/server
 
 ## Six-language edition
 
-The following localized product guides cover the same implemented feature set and demo journey. Shared technical identifiers and source links remain unchanged so developers can reproduce the same workflow. All language editions describe implemented capabilities; the current evidence and remaining release gates are in the [live validation section](#live-integration-validation--december-12-2026-ist).
+The following localized product guides cover the same implemented feature set and demo journey. Shared technical identifiers and source links remain unchanged so developers can reproduce the same workflow. All language editions describe implemented capabilities; the current integration evidence and operational boundaries are in the [live validation section](#live-integration-validation--december-15-2026-ist).
 
 <a id="language-en"></a>
 
