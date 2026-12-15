@@ -7,7 +7,7 @@
 <p align="center"><img src="apps/web/public/nova/nova.webp" width="110" alt="Nova, the STERILE OS voice assistant"></p>
 <p align="center">Designed and built by <a href="https://github.com/Manu577228"><b>Manu Bharadwaj</b></a><br>Twilio Voice AI Hackathon · Track 1 · Synthetic workflow simulation</p>
 
-<p align="center"><a href="https://sterile-os.vercel.app/"><b>Open STERILE OS</b></a> · <a href="#product-demo">Watch demo</a> · <a href="#judge-walkthrough">Judge walkthrough</a> · <a href="#engineering-atlas">Engineering atlas</a> · <a href="#six-language-edition">Six languages</a> · <a href="https://sterile-os.onrender.com/health">API health</a></p>
+<p align="center"><a href="https://sterile-os.vercel.app/"><b>Open STERILE OS</b></a> · <a href="#judge-quick-access">Judge access</a> · <a href="#product-demo">Watch demo</a> · <a href="#judge-walkthrough">Judge walkthrough</a> · <a href="#engineering-atlas">Engineering atlas</a> · <a href="#six-language-edition">Six languages</a> · <a href="https://sterile-os.onrender.com/health">API health</a></p>
 
 <p align="center"><a href="https://github.com/Manu577228/Sterile-OS/actions/workflows/verify.yml"><img alt="Build and tests" src="https://github.com/Manu577228/Sterile-OS/actions/workflows/verify.yml/badge.svg?branch=main"></a> <img alt="Twilio Voice, Relay and SMS" src="https://img.shields.io/badge/Twilio-Voice%20%2B%20Relay%20%2B%20SMS-F97316?style=flat-square"> <img alt="Groq AI" src="https://img.shields.io/badge/AI-Groq-111111?style=flat-square"> <img alt="Neon PostgreSQL" src="https://img.shields.io/badge/Database-Neon%20PostgreSQL-111111?style=flat-square"> <img alt="TypeScript" src="https://img.shields.io/badge/Language-TypeScript-111111?style=flat-square"> <img alt="Synthetic data only" src="https://img.shields.io/badge/Scope-Synthetic%20only-F97316?style=flat-square"></p>
 
@@ -15,6 +15,25 @@
 > **Live telephone and automated SMS demonstrated — December 15, 2026 (IST).** A real public-number call reached Nova through Twilio Voice and ConversationRelay. An authorized application-triggered SMS reached a physical iPhone, with a persisted delivery receipt after 8.633 seconds on the first attempt. Production SMS migration 010 was applied and recorded. Earlier browser tests and [CI run 48887584816](https://github.com/Manu577228/Sterile-OS/actions/runs/48887584816) are separate evidence. Synthetic data only; not for clinical use.
 
 <p align="center"><img src="docs/assets/readme-showcase/icon-voice.svg" width="24" alt=""> <b>Real phone call</b> &nbsp; · &nbsp; <img src="docs/assets/readme-showcase/icon-check.svg" width="24" alt=""> <b>SMS delivered</b> &nbsp; · &nbsp; <img src="docs/assets/readme-showcase/icon-shield.svg" width="24" alt=""> <b>Human approval</b> &nbsp; · &nbsp; <a href="LICENSE">MIT License</a></p>
+
+<a name="judge-quick-access"></a>
+
+## <img src="docs/assets/readme-showcase/icon-shield.svg" width="22" alt=""> Judge quick access
+
+**[Launch STERILE OS](https://sterile-os.vercel.app/)** — no installation required. Start with the surgeon account.
+
+| Demo identity | Email | Password |
+| --- | --- | --- |
+| <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Synthetic Surgeon | `surgeon@sterile.example` | `-4vlumeg9xR64avJ9Yyb3b2z2JG7aF3h` |
+| <img src="docs/assets/readme-showcase/icon-check.svg" width="16" alt=""> Synthetic Nurse | `nurse@sterile.example` | `l1cDlY8lqcgi4m5Uc3xpHUquswK8H3BW` |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Workspace Administrator | `admin@sterile.example` | `759iWIE33BlZQaSHAC1ukJPh65bO9j4m` |
+| <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Demonstration Observer | `observer@sterile.example` | `LGhI5gmtRv569yrAUVtxz399GI8miSL8` |
+
+**Workspace:** `973fde7c-e77f-41c3-8bf8-761ed8b76f32`
+
+Surgeon: voice proposals and authorization. Nurse: staff requests and acknowledgement. Administrator: workspace management. Observer: read-only exploration.
+
+No medical degree required. No real patients involved. These are publicly shared synthetic demonstration accounts; do not enter real patient data or personal information. See the [judge walkthrough](#judge-walkthrough) for testing steps.
 
 <a name="product-demo"></a>
 
@@ -33,7 +52,7 @@ The extended recording presents the working synthetic workspace, real telephone 
 | <img src="docs/assets/readme-showcase/icon-voice.svg" width="16" alt=""> Real-time voice agent | Twilio Voice + ConversationRelay, Groq structured intent and authenticated dashboard |
 | <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Working application | [Hosted workspace](https://sterile-os.vercel.app/) · [API health](https://sterile-os.onrender.com/health) |
 | <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Source and license | Public repository · [MIT](LICENSE) |
-| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Telephone testing | Provide the project dial-in number and authorized synthetic demo credentials in Devpost testing instructions; never publish personal recipient numbers or secrets |
+| <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Telephone testing | Provide the project dial-in number in Devpost testing instructions; synthetic demo logins are listed in Judge quick access. Never publish personal recipient numbers or infrastructure secrets. |
 | <img src="docs/assets/readme-showcase/icon-grid.svg" width="16" alt=""> Video | Extended Drive walkthrough above; use the separate public YouTube judging cut in Devpost (see official rules) |
 | <img src="docs/assets/readme-showcase/icon-shield.svg" width="16" alt=""> Availability | Maintain authorized judge access throughout the official judging period |
 
@@ -78,7 +97,7 @@ The staff request was created at 01:37 IST and acknowledged at 01:43 IST. Its li
 
 The December 15 delivery record had transport `twilio_sms`, status `delivered`, one attempt and a recorded receipt. Dispatch creation: 08:34:14.206 UTC; recorded delivery: 08:34:22.839 UTC. This is a single observed result, not a general performance guarantee.
 
-These are developer-observed manual tests and dashboard evidence, not independently audited production metrics. Raw actor IDs, credentials, pairing codes and provider identifiers are intentionally omitted.
+These are developer-observed manual tests and dashboard evidence, not independently audited production metrics. Raw actor IDs, private credentials, pairing codes and provider identifiers are intentionally omitted from the evidence records.
 
 ### <img src="docs/assets/readme-showcase/icon-grid.svg" width="18" alt=""> Recent engineering changes
 
