@@ -4,7 +4,7 @@ Synthetic data only. No clinical use. This adapter keeps the current signed Twil
 
 ## Deployed browser-call validation — December 12, 2026 (IST)
 
-The developer exercised Twilio Client browser test calls from an existing TwiML App with the voice webhook configured at `https://sterile-os.onrender.com/twilio/voice` (POST), and later with ConversationRelay enabled. No purchased public telephone number was used. Tested actions included secure pairing, capture/correction using Alpha and Bravo suffixes, read-only status, cross-role staff coordination, unauthorized nurse capture rejection, stop-command recognition and active-call disconnection on revocation. Exact barge-in latency was not measured. Public-number calls remain unvalidated pending provider identity review. See the [README evidence](../PROJECT_GUIDE.md#live-integration-validation--december-12-2026-ist).
+The developer exercised Twilio Client browser test calls from an existing TwiML App with the voice webhook configured at `https://sterile-os.onrender.com/twilio/voice` (POST), and later with ConversationRelay enabled. No purchased public telephone number was used. Tested actions included secure pairing, capture/correction using Alpha and Bravo suffixes, read-only status, cross-role staff coordination, unauthorized nurse capture rejection, stop-command recognition and active-call disconnection on revocation. Exact barge-in latency was not measured. Public-number calls remain unvalidated pending provider identity review. See the [README evidence](../README.md#live-integration-validation--december-12-2026-ist).
 
 ## Before receiving the promo code
 - From the repository root: npm ci; npm run build; npm test.
